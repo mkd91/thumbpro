@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Section, SectionHeader, Card, cn } from '../components/UI';
+import { TrendingUp, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { Section, SectionHeader, cn } from '../components/UI';
 import { allProjects, successCases } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
 
 const Portfolio = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   
   const [activeCategory, setActiveCategory] = useState(t.portfolio.filterAll);
   const [currentPage, setCurrentPage] = useState(0);
@@ -141,11 +141,7 @@ const Portfolio = () => {
                       loading="lazy"
                     />
                     
-                    <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                      <span className="px-2 py-1 text-[10px] md:text-xs font-bold text-white bg-black/60 backdrop-blur-md border border-white/10 rounded-lg shadow-sm">
-                        {item.category}
-                      </span>
-                    </div>
+                    {/* USUNIĘTO: Badge z nazwą kategorii w rogu */}
                   </motion.div>
                 ))}
               </motion.div>
@@ -209,42 +205,38 @@ const Portfolio = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {successCases && successCases.map((caseStudy, index) => (
-            // TUTAJ ZMIENIAMY KOMPONENT CARD NA MOTION.DIV DLA ANIMACJI
             <motion.div 
               key={caseStudy.id || Math.random()} 
               
-              // ZMIANA 1: Wejście - delikatne przybliżenie (skala) zamiast ruchu Y
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }} // Opóźnienie kaskadowe
+              transition={{ duration: 0.5, delay: index * 0.1 }}
 
-              // ZMIANA 2: Hover - Glow identyczny jak w innych sekcjach
               whileHover={{ 
                 scale: 1.02,
                 boxShadow: "0 20px 40px -15px rgba(139, 92, 246, 0.25), 0 0 25px -5px rgba(6, 182, 212, 0.15)",
                 transition: { duration: 0.3 }
               }}
 
-              className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg dark:shadow-none transition-colors duration-300 cursor-default"
+              className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg dark:shadow-none transition-colors duration-300 cursor-default flex flex-col"
             >
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative aspect-video w-full overflow-hidden shrink-0 bg-slate-900">
                 <img 
                   src={caseStudy.img} 
                   alt={caseStudy.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" // Tutaj zostawiamy hover na obrazku (zoom)
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute top-3 right-3 bg-black/60 backdrop-blur text-xs font-bold px-2 py-1 rounded text-white">
-                  {caseStudy.game}
-                </div>
+                
+                {/* USUNIĘTO: Badge z nazwą gry w rogu */}
               </div>
 
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-grow">
                 <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-6 hover:text-primary transition-colors">
                   {caseStudy.title}
                 </h4>
 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-4 mb-8">
                   {caseStudy.stats && caseStudy.stats.map((stat, i) => (
                     <div key={i} className="flex items-center justify-between text-sm border-b border-slate-100 dark:border-white/5 pb-2 last:border-0 last:pb-0 transition-colors">
                       <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
@@ -264,6 +256,17 @@ const Portfolio = () => {
                     </div>
                   ))}
                 </div>
+
+                <a 
+                  href={caseStudy.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto w-full py-3 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 font-bold hover:bg-violet-600 hover:text-white dark:hover:bg-violet-600 transition-all duration-300 flex items-center justify-center gap-2 group/btn"
+                >
+                  <ExternalLink size={18} className="group-hover/btn:scale-110 transition-transform" />
+                  {language === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}
+                </a>
+
               </div>
             </motion.div>
           ))}

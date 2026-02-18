@@ -1,20 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Zap, Box, Crown } from 'lucide-react';
+import { Star, Rocket, Gem, Crown, Check } from 'lucide-react';
 import { Section, SectionHeader, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 
 const Services = () => {
   const { t } = useLanguage();
 
-  // Funkcja obsługująca kliknięcie "Zamów"
   const handleOrder = (packageName) => {
-    // 1. Wysyłamy zdarzenie "wybór pakietu"
-    // To taki nasz wewnętrzny sygnał, który Contact.jsx usłyszy
     const event = new CustomEvent('selectPackage', { detail: packageName });
     window.dispatchEvent(event);
 
-    // 2. Przewijamy do kontaktu
     const contactSection = document.getElementById('kontakt');
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
@@ -23,37 +19,40 @@ const Services = () => {
 
   const servicesData = [
     {
-      title: t.services.express.title,
-      price: "€25",
-      description: t.services.express.desc,
-      icon: <Zap className="text-violet-500" size={24} />,
-      features: t.services.express.features,
-      buttonText: t.services.express.btn,
+      key: 'starter',
+      title: t.services.starter.title,
+      price: t.services.starter.price,
+      oldPrice: t.services.starter.oldPrice,
+      description: t.services.starter.desc,
+      icon: <Star className="text-violet-500" size={24} />,
+      features: t.services.starter.features,
+      buttonText: t.services.starter.btn,
       popular: false
     },
     {
-      title: t.services.basic.title,
-      price: "€115",
-      oldPrice: "€150",
-      description: t.services.basic.desc,
-      icon: <Box className="text-violet-500" size={24} />,
-      features: t.services.basic.features,
-      buttonText: t.services.basic.btn,
-      popular: false
-    },
-    {
-      title: t.services.pro.title,
-      price: "€189",
-      oldPrice: "€250",
-      description: t.services.pro.desc,
-      icon: <Zap className="text-violet-400" size={24} />,
-      features: t.services.pro.features,
-      buttonText: t.services.pro.btn,
+      key: 'growth',
+      title: t.services.growth.title,
+      price: t.services.growth.price,
+      oldPrice: t.services.growth.oldPrice,
+      description: t.services.growth.desc,
+      icon: <Rocket className="text-violet-400" size={24} />,
+      features: t.services.growth.features,
+      buttonText: t.services.growth.btn,
       popular: true
     },
     {
-      // Tutaj trick: Tytuł jest obiektem React, więc dla funkcji handleOrder
-      // musimy podać czysty tekst "Pack ThumbPro+" ręcznie
+      key: 'studio',
+      title: t.services.studio.title,
+      price: t.services.studio.price,
+      oldPrice: t.services.studio.oldPrice,
+      description: t.services.studio.desc,
+      icon: <Gem className="text-violet-500" size={24} />,
+      features: t.services.studio.features,
+      buttonText: t.services.studio.btn,
+      popular: false
+    },
+    {
+      key: 'sub',
       title: (
         <>
           Pack{' '}
@@ -62,10 +61,10 @@ const Services = () => {
           </span>
         </>
       ),
-      rawTitle: "Pack ThumbPro+", // Dodatkowe pole dla funkcji handleOrder
-      price: "Consultar",
+      rawTitle: "Pack ThumbPro+",
+      price: t.services.sub.price,
       description: t.services.sub.desc,
-      icon: <Crown className="text-violet-500" size={24} />,
+      icon: <Crown className="text-amber-400" size={24} />,
       features: t.services.sub.features,
       buttonText: t.services.sub.btn,
       popular: false
@@ -97,13 +96,13 @@ const Services = () => {
                 "group relative flex flex-col p-8 rounded-3xl transition-all duration-300 cursor-default",
                 "bg-white dark:bg-[#0f1115]", 
                 service.popular 
-                  ? "border-violet-500/50 shadow-[0_0_25px_rgba(139,92,246,0.15)] z-10" 
+                  ? "border-violet-500/50 shadow-[0_0_25px_rgba(139,92,246,0.15)] z-10 scale-105"
                   : "border border-slate-200 dark:border-white/5 shadow-xl dark:shadow-none hover:border-violet-500/30"
               )}
             >
               {service.popular && (
-                <div className="absolute -top-4 right-8 bg-violet-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow-lg z-20">
-                  Popular
+                <div className="absolute -top-4 right-0 left-0 mx-auto w-max bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow-lg z-20">
+                  Most Popular
                 </div>
               )}
 
@@ -114,34 +113,45 @@ const Services = () => {
               </div>
 
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 transition-colors">
-                {/* Renderujemy normalny tytuł (z gradientem dla Pro+) */}
                 {service.title}
               </h3>
               
-              <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 transition-colors">{service.description}</p>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 transition-colors min-h-[40px]">
+                {service.description}
+              </p>
 
-              <div className="mb-8 font-black text-slate-900 dark:text-white transition-colors">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl">{service.price}</span>
-                  {service.oldPrice && (
-                    <span className="text-lg text-slate-400 dark:text-slate-500 line-through font-normal">{service.oldPrice}</span>
-                  )}
-                </div>
+              {/* --- ZMIENIONA SEKCJA CENY --- */}
+              <div className="mb-8 flex items-baseline gap-3 flex-wrap">
+                {/* Cena aktualna */}
+                <span className={cn(
+                  "font-black text-slate-900 dark:text-white transition-colors",
+                  isNaN(parseInt(service.price.charAt(0))) && service.price.charAt(0) !== '$' ? "text-3xl" : "text-4xl"
+                )}>
+                  {service.price}
+                </span>
+
+                {/* Stara cena - stylizacja: szary tekst, grubsze fioletowe przekreślenie */}
+                {service.oldPrice && (
+                  <span className="text-slate-400 dark:text-slate-600 text-lg font-bold line-through decoration-violet-500 decoration-2 opacity-80">
+                    {service.oldPrice}
+                  </span>
+                )}
               </div>
+              {/* ----------------------------- */}
 
               <ul className="space-y-4 mb-10 flex-grow">
                 {service.features && service.features.map((feature, fIndex) => (
                   <li key={fIndex} className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200 transition-colors">
-                    <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0 shadow-[0_0_5px_rgba(139,92,246,0.5)]" />
-                    {feature}
+                    <div className="mt-1 shrink-0 text-violet-500">
+                      <Check size={16} />
+                    </div>
+                    <span>{feature}</span>
                   </li>
                 ))}
               </ul>
 
               <motion.button 
-                // ZMIANA: Przekazujemy rawTitle (jeśli istnieje) lub zwykły tytuł
                 onClick={() => handleOrder(service.rawTitle || service.title)}
-                
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className={cn(

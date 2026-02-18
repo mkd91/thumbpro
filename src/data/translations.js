@@ -1,6 +1,7 @@
 export const translations = {
+  // --- HISZPAŃSKI (ES) ---
   es: {
-nav: {
+    nav: {
       portfolio: "Portfolio",
       services: "Servicios",
       faq: "FAQ",
@@ -21,6 +22,9 @@ nav: {
       thumbnails: "Miniaturas Creadas",
       years: "Años de Experiencia"
     },
+    brands: {
+      text: "Creando miniaturas para los mejores juegos del momento",
+    },
     portfolio: {
       title: "Portfolio",
       subtitle: "Galería completa de mis trabajos recientes.",
@@ -36,31 +40,110 @@ nav: {
         impressions: "Impresiones"
       }
     },
-    services: {
+    workflow: {
+      title: "Cómo trabajamos",
+      subtitle: "Un flujo de trabajo simple y probado en 3 pasos",
+      steps: [
+        {
+          title: "1. Estrategia",
+          desc: "Analizamos tu canal, audiencia y objetivos para crear un estilo visual que destaque en tu nicho."
+        },
+        {
+          title: "2. Diseño y Entrega",
+          desc: "Creamos miniaturas de alto impacto basadas en principios de CTR. Entrega rápida y lista para subir."
+        },
+        {
+          title: "3. Análisis y Optimización",
+          desc: "Monitoreamos el rendimiento y ajustamos los diseños futuros para asegurar el crecimiento constante."
+        }
+      ],
+      bottomText: "Planes simples. Resultados potentes.",
+      bottomSub: "Elige el paquete que mejor se adapte a tu flujo de trabajo."
+    },
+    // --- NOWE PAKIETY (ES) ---
+services: {
       title: "Servicios",
       subtitle: "Elige el plan que mejor se adapte a tus necesidades",
-      express: {
-        title: "Miniatura Express",
-        desc: "1 miniatura personalizowana",
-        btn: "Solicitar"
+      starter: {
+        title: "Starter",
+        price: "€150",
+        desc: "Para subidas ocasionales o para probar nuestro estilo.",
+        btn: "Solicitar",
+        features: [
+          "5 miniaturas",
+          "Entrega en 48 h",
+          "Revisiones incluidas",
+          "Soporte directo por correo electrónico"
+        ]
       },
-      basic: {
-        title: "Pack Básico",
-        desc: "5 miniaturas personalizadas",
-        btn: "Solicitar"
+      growth: {
+        title: "Growth",
+        price: "€280",
+        oldPrice: "€300",
+        desc: "Para creadores constantes con publicaciones semanales.",
+        btn: "Solicitar",
+        features: [
+          "10 miniaturas al mes",
+          "Entrega en 24–48 h (flujo diario)",
+          "Feedback personalizado y revisiones",
+          "Análisis de contenido y títulos",
+          "A/B testing limitado (3 miniaturas)",
+          "Soporte prioritario"
+        ]
       },
-      pro: {
-        title: "Pack Pro",
-        desc: "10 miniaturas diferentes",
-        btn: "Solicitar"
+      studio: {
+        title: "Studio",
+        price: "€750",
+        oldPrice: "€900",
+        desc: "Cobertura completa de miniaturas para canales profesionales.",
+        btn: "Solicitar",
+        features: [
+          "30 miniaturas al mes",
+          "Entrega en 24–48 h (flujo diario)",
+          "Feedback personalizado y revisiones",
+          "Análisis completo de contenido",
+          "A/B testing incluido",
+          "Soporte de diseño dedicado"
+        ]
       },
       sub: {
-        // Tytuł jest generowany dynamicznie w kodzie (Pack ThumbPro+)
-        desc: "Miniaturas ilimitadas",
-        btn: "Consultar"
+        // Tytuł 4 pakietu jest generowany w kodzie (Pack ThumbPro+)
+        price: "Consultar",
+        desc: "Diseñado para creadores que quieren crecer sin límites.",
+        btn: "Consultar",
+        features: [
+          "Miniaturas ilimitadas",
+          "Prioridad máxima",
+          "Entrega en 24h",
+          "Diseño de logo y branding a medida",
+          "Soporte directo prioritario",
+          "Landing page premium personalizada",
+          "y mucho más..."
+        ]
       }
     },
-   faq: {
+    testimonials: {
+      title: "Lo que dicen nuestros clientes",
+      subtitle: "Testimonios reales de creadores que han confiado en nuestro trabajo",
+      reviews: [
+        {
+          name: "StarWraith",
+          role: "Streamer y Youtuber",
+          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
+        },
+        {
+          name: "Toniki",
+          role: "Streamer y Youtuber",
+          text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo."
+        },
+        {
+          name: "Black Valorant en Español",
+          role: "Youtuber y Streamer",
+          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
+        }
+      ]
+    },
+    faq: {
       title: "Preguntas Frecuentes",
       subtitle: "Resuelve tus dudas sobre mis servicios.",
       questions: [
@@ -90,9 +173,6 @@ nav: {
         }
       ]
     },
-    footer: {
-      rights: "Todos los derechos reservados."
-    },
     contact: {
       badge: "👋 Hablemos de negocios",
       title1: "¿Listo para llevar tu canal",
@@ -115,62 +195,14 @@ nav: {
       },
       disclaimer: "Al enviar este formulario aceptas nuestra política de privacidad."
     },
-
-services: {
-      title: "Servicios",
-      subtitle: "Elige el plan que mejor se adapte a tus necesidades",
-      express: {
-        title: "Miniatura Express",
-        desc: "1 miniatura personalizowana",
-        btn: "Solicitar",
-        features: ["Diseño personalizado", "Revisiones ilimitadas", "Entrega en 24 horas", "Archivos en alta resolución"]
-      },
-      basic: {
-        title: "Pack Básico",
-        desc: "5 miniaturas personalizadas",
-        btn: "Solicitar",
-        features: ["Diseño personalizado", "Revisiones ilimitadas", "Entrega: 1 miniatura/día", "Archivos en alta resolución"]
-      },
-      pro: {
-        title: "Pack Pro",
-        desc: "10 miniaturas diferentes",
-        btn: "Solicitar",
-        features: ["Diseño personalizado", "Revisiones ilimitadas", "Variantes incluidas", "Entrega: 1 miniatura/día", "Gestión de contenido"]
-      },
-      sub: {
-        desc: "Diseñado para creadores que quieren crecer", // Zaktualizowany opis
-        btn: "Consultar",
-        features: ["Miniaturas ilimitadas", "Prioridad máxima", "Entrega en 24h", "Diseño de logo y branding a medida", "Soporte directo prioritario", "Landing page premium personalizada", "y mucho más..."]
-      }
-    },
-    testimonials: {
-      title: "Lo que dicen nuestros clientes",
-      subtitle: "Testimonios reales de creadores que han confiado en nuestro trabajo",
-      reviews: [
-        {
-          name: "StarWraith",
-          role: "Streamer y Youtuber",
-          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
-        },
-        {
-          name: "Toniki",
-          role: "Streamer y Youtuber",
-          text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo."
-        },
-        {
-          name: "Black Valorant en Español",
-          role: "Youtuber y Streamer",
-          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
-        }
-      ]
-    },
+    footer: {
+      rights: "Todos los derechos reservados."
+    }
   },
 
-  
-  
-  // --- ANGIELSKI ---
+  // --- ANGIELSKI (EN) ---
   en: {
-nav: {
+    nav: {
       portfolio: "Portfolio",
       services: "Services",
       faq: "FAQ",
@@ -185,11 +217,14 @@ nav: {
       btnPrimary: "View Portfolio",
       btnSecondary: "Contact Me"
     },
-   stats: {
+    stats: {
       clients: "Happy Clients",
       projects: "Completed Projects",
       thumbnails: "Thumbnails Created",
       years: "Years of Experience"
+    },
+    brands: {
+      text: "Crafting thumbnails for today's top games",
     },
     portfolio: {
       title: "Portfolio",
@@ -206,30 +241,109 @@ nav: {
         impressions: "Impressions"
       }
     },
-    services: {
+    workflow: {
+      title: "How It Works",
+      subtitle: "A simple, proven 3-step workflow",
+      steps: [
+        {
+          title: "1. Strategy Call",
+          desc: "We learn about your channel, goals, and audience to craft a custom thumbnail approach that fits your niche."
+        },
+        {
+          title: "2. Design & Delivery",
+          desc: "Our team creates scroll-stopping thumbnails based on performance-driven principles delivered fast."
+        },
+        {
+          title: "3. Analyze & Optimize",
+          desc: "We track performance, test variations, and refine designs to improve CTR and help your channel grow."
+        }
+      ],
+      bottomText: "Simple Plans. Powerful Results.",
+      bottomSub: "Pick the thumbnail package that fits your content flow."
+    },
+    // --- NEW PACKAGES (EN) ---
+services: {
       title: "Services",
       subtitle: "Choose the plan that fits your needs",
-      express: {
-        title: "Express Thumbnail",
-        desc: "1 custom thumbnail",
-        btn: "Order Now"
+      starter: {
+        title: "Starter",
+        price: "$175",
+        desc: "For occasional uploads or testing our style.",
+        btn: "Order Now",
+        features: [
+          "5 thumbnails",
+          "48h delivery",
+          "Revisions included",
+          "Direct email support"
+        ]
       },
-      basic: {
-        title: "Basic Pack",
-        desc: "5 custom thumbnails",
-        btn: "Order Now"
+      growth: {
+        title: "Growth",
+        price: "$330",
+        oldPrice: "$350",
+        desc: "For consistent weekly creators.",
+        btn: "Order Now",
+        features: [
+          "10 thumbnails per month",
+          "24–48h delivery (daily turnaround)",
+          "Custom feedback & revisions",
+          "Content & title analysis",
+          "Limited A/B testing (up to 3)",
+          "Priority support"
+        ]
       },
-      pro: {
-        title: "Pro Pack",
-        desc: "10 different thumbnails",
-        btn: "Order Now"
+      studio: {
+        title: "Studio",
+        price: "$885",
+        oldPrice: "$1050",
+        desc: "Full thumbnail coverage for serious channels.",
+        btn: "Order Now",
+        features: [
+          "30 thumbnails per month",
+          "24–48h delivery (daily turnaround)",
+          "Custom feedback & revisions",
+          "Full content & packaging analysis",
+          "A/B testing included",
+          "Dedicated design support"
+        ]
       },
       sub: {
-        desc: "Unlimited thumbnails",
-        btn: "Consult"
+        price: "Consult",
+        desc: "Designed for creators who want to grow without limits.",
+        btn: "Consult",
+        features: [
+          "Unlimited thumbnails",
+          "Top priority",
+          "24h delivery",
+          "Custom logo & branding design",
+          "Priority direct support",
+          "Premium custom landing page",
+          "and much more..."
+        ]
       }
     },
-  faq: {
+    testimonials: {
+      title: "What Our Clients Say",
+      subtitle: "Real testimonials from creators who trusted our work",
+      reviews: [
+        {
+          name: "StarWraith",
+          role: "Streamer & Youtuber",
+          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
+        },
+        {
+          name: "Toniki",
+          role: "Streamer & Youtuber",
+          text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now."
+        },
+        {
+          name: "Black Valorant en Español",
+          role: "Youtuber & Streamer",
+          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
+        }
+      ]
+    },
+    faq: {
       title: "Frequently Asked Questions",
       subtitle: "Answers to common questions about my services.",
       questions: [
@@ -259,10 +373,7 @@ nav: {
         }
       ]
     },
-    footer: {
-      rights: "All rights reserved."
-    },
-   contact: {
+    contact: {
       badge: "👋 Let's talk business",
       title1: "Ready to take your channel",
       title2: "to the next level?",
@@ -284,54 +395,8 @@ nav: {
       },
       disclaimer: "By sending this form you accept our privacy policy."
     },
-
-services: {
-      title: "Services",
-      subtitle: "Choose the plan that fits your needs",
-      express: {
-        title: "Express Thumbnail",
-        desc: "1 custom thumbnail",
-        btn: "Order Now",
-        features: ["Custom design", "Unlimited revisions", "24h delivery", "High resolution files"]
-      },
-      basic: {
-        title: "Basic Pack",
-        desc: "5 custom thumbnails",
-        btn: "Order Now",
-        features: ["Custom design", "Unlimited revisions", "Delivery: 1 thumbnail/day", "High resolution files"]
-      },
-      pro: {
-        title: "Pro Pack",
-        desc: "10 different thumbnails",
-        btn: "Order Now",
-        features: ["Custom design", "Unlimited revisions", "Variants included", "Delivery: 1 thumbnail/day", "Content management"]
-      },
-      sub: {
-        desc: "Designed for creators who want to grow",
-        btn: "Consult",
-        features: ["Unlimited thumbnails", "Top priority", "24h delivery", "Custom logo & branding design", "Priority direct support", "Premium custom landing page", "and much more..."]
-      }
-    },
-    testimonials: {
-      title: "What Our Clients Say",
-      subtitle: "Real testimonials from creators who trusted our work",
-      reviews: [
-        {
-          name: "StarWraith",
-          role: "Streamer & Youtuber",
-          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
-        },
-        {
-          name: "Toniki",
-          role: "Streamer & Youtuber",
-          text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now."
-        },
-        {
-          name: "Black Valorant en Español",
-          role: "Youtuber & Streamer",
-          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
-        }
-      ]
-    },
+    footer: {
+      rights: "All rights reserved."
+    }
   }
 };

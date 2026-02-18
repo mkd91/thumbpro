@@ -24,7 +24,7 @@ const Testimonials = () => {
   const staticData = [
     {
       handle: "@StarWraith",
-      image: "/projects/StarWraith.jpg",
+      image: "/projects/StarWraith.webp",
       rating: 5,
       socials: [
         { icon: Youtube, url: "https://www.youtube.com/@iamStarWraith" },
@@ -34,7 +34,7 @@ const Testimonials = () => {
     },
     {
       handle: "@Toniki",
-      image: "/projects/toniki_avatar.jpg",
+      image: "/projects/toniki_avatar.webp",
       rating: 5,
       socials: [
         { icon: Youtube, url: "https://www.youtube.com/@Toniki" },
@@ -44,7 +44,7 @@ const Testimonials = () => {
     },
     {
       handle: "@Black",
-      image: "/projects/black.jpg",
+      image: "/projects/black.webp",
       rating: 5,
       socials: [
         { icon: Youtube, url: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol" },
@@ -73,7 +73,7 @@ const Testimonials = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }} // Lekki margines, żeby animacja startowała później
-                transition={{ duration: 0.7, ease: "easeOut", delay: index * 0.15 }} // Płynne, wolniejsze przejście z opóźnieniem dla każdej karty
+                transition={{ duration: 0.1, ease: "easeOut", delay: index * 0.1 }} // Płynne, wolniejsze przejście z opóźnieniem dla każdej karty
                 
                 // ZMIANA 2: Hover - delikatny glow w kolorach strony
                 whileHover={{ 

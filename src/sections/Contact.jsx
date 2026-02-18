@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'; // Dodane useEffect
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Instagram, Send, CheckCircle2 } from 'lucide-react';
 import { Section, Button } from '../components/UI';
@@ -18,16 +18,16 @@ const XLogo = ({ size = 22, className }) => (
 );
 
 const Contact = () => {
-  const { t, language } = useLanguage(); // Pobieramy 'language' żeby wiedzieć czy po ES czy EN pisać
+  const { t, language } = useLanguage(); 
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [isFocused, setIsFocused] = useState(null);
+  const [isSending, setIsSending] = useState(false); // Stan ładowania (wysyłanie)
 
-  // ZMIANA: Odbieranie sygnału z Cennika
+  // Odbieranie sygnału z Cennika (wybór pakietu)
   useEffect(() => {
     const handlePackageSelect = (e) => {
       const packageName = e.detail;
       
-      // Tekst w zależności od języka
       const text = language === 'es' 
         ? `Hola, me gustaría solicitar el ${packageName}. Me gustaría saber más detalles sobre...`
         : `Hi, I would like to order the ${packageName}. I would like to know more details about...`;
@@ -37,35 +37,70 @@ const Contact = () => {
         message: text
       }));
 
-      // Opcjonalnie: ustawiamy focus na pole wiadomości
       setIsFocused('message');
     };
 
     window.addEventListener('selectPackage', handlePackageSelect);
-    
-    // Sprzątanie po sobie (żeby nie nasłuchiwać podwójnie)
     return () => window.removeEventListener('selectPackage', handlePackageSelect);
-  }, [language]); // Odśwież jeśli zmieni się język
+  }, [language]);
 
-  const handleSubmit = (e) => {
+  // --- LOGIKA WYSYŁANIA (FORMSPREE) ---
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(t.contact.form.success);
+    setIsSending(true);
+    
+    // Przygotowanie danych
+    const formData = new FormData();
+    formData.append('name', formState.name);
+    formData.append('email', formState.email);
+    formData.append('message', formState.message);
+
+    try {
+      // 👇👇👇 WAŻNE: TUTAJ WKLEJ SWÓJ LINK Z FORMSPREE 👇👇👇
+      const response = await fetch("https://formspree.io/f/TU_WKLEJ_SWOJ_KOD", {
+        method: "POST",
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        // SUKCES: Komunikat z pliku tłumaczeń
+        alert(t.contact.form.success);
+        setFormState({ name: '', email: '', message: '' }); // Wyczyść formularz
+      } else {
+        // BŁĄD SERWERA: Komunikat zależny od języka
+        const errorText = language === 'es'
+          ? "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo."
+          : "There was an error sending the message. Please try again.";
+        alert(errorText);
+      }
+    } catch (error) {
+      // BŁĄD POŁĄCZENIA: Komunikat zależny od języka
+      const connErrorText = language === 'es'
+        ? "Error de conexión. Por favor, comprueba tu internet."
+        : "Connection error. Please check your internet.";
+      alert(connErrorText);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const socialLinks = [
     { 
       icon: XLogo, 
-      href: "https://x.com/TWOJA_NAZWA", 
+      href: "#", 
       color: "hover:text-black dark:hover:text-white" 
     },
     { 
       icon: Instagram, 
-      href: "https://instagram.com/TWOJA_NAZWA", 
+      href: "#", 
       color: "hover:text-pink-500" 
     },
     { 
       icon: Mail, 
-      href: "mailto:twoj_email@example.com", 
+      href: "#", 
       color: "hover:text-violet-500" 
     },
   ];
@@ -142,10 +177,11 @@ const Contact = () => {
                     <div className={`relative transition-all duration-300 rounded-xl p-[1px] ${isFocused === field ? 'bg-gradient-to-r from-violet-500 to-cyan-400' : 'bg-slate-200 dark:bg-white/10'}`}>
                       {field === 'message' ? (
                         <textarea 
+                          name={field} // Dodano atrybut name dla pewności
                           rows={4} 
-                          // ZMIANA: value jest teraz sterowane przez stan (który wypełniamy automatycznie)
                           value={formState.message}
                           placeholder={t.contact.form.messagePlaceholder}
+                          required // Wymagane pole
                           className="w-full bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-white rounded-[11px] px-4 py-3 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 resize-none transition-colors"
                           onFocus={() => setIsFocused(field)}
                           onBlur={() => setIsFocused(null)}
@@ -153,9 +189,11 @@ const Contact = () => {
                         />
                       ) : (
                         <input 
+                          name={field} // Dodano atrybut name dla pewności
                           type={field === 'email' ? 'email' : 'text'}
                           value={field === 'name' ? formState.name : formState.email}
                           placeholder={field === 'name' ? t.contact.form.namePlaceholder : t.contact.form.emailPlaceholder}
+                          required // Wymagane pole
                           className="w-full bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-white rounded-[11px] px-4 py-3 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 transition-colors"
                           onFocus={() => setIsFocused(field)}
                           onBlur={() => setIsFocused(null)}
@@ -166,10 +204,16 @@ const Contact = () => {
                   </div>
                 ))}
 
-                <Button className="w-full py-4 text-base group overflow-hidden relative">
+                <Button className="w-full py-4 text-base group overflow-hidden relative" disabled={isSending}>
                   <span className="relative z-10 flex items-center justify-center gap-2">
-                    {t.contact.form.btn}
-                    <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    {isSending ? (
+                      language === 'es' ? 'Enviando...' : 'Sending...'
+                    ) : (
+                      <>
+                        {t.contact.form.btn}
+                        <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      </>
+                    )}
                   </span>
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
                 </Button>
