@@ -57,7 +57,7 @@ const Contact = () => {
 
     try {
       // 👇👇👇 WAŻNE: TUTAJ WKLEJ SWÓJ LINK Z FORMSPREE 👇👇👇
-      const response = await fetch("https://formspree.io/f/TU_WKLEJ_SWOJ_KOD", {
+      const response = await fetch("https://formspree.io/f/mykneodl", {
         method: "POST",
         body: formData,
         headers: {
