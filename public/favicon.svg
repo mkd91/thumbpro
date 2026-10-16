@@ -1,19 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="tp-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#7c3aed" /> <stop offset="50%" style="stop-color:#3b82f6" /> <stop offset="100%" style="stop-color:#06b6d4" /> </linearGradient>
-  </defs>
-  
-  <text 
-    x="50%" 
-    y="55%" 
-    dominant-baseline="middle" 
-    text-anchor="middle" 
-    font-family="Arial, sans-serif" 
-    font-weight="900" 
-    font-size="40" 
-    fill="url(#tp-gradient)"
-  >
-    TP
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c0c0b"/>
+  <path d="M12 18h26v7h-9.5v23h-7V25H12z" fill="#ece9e2"/>
+  <path d="M43 30h5v-5h5v5h5v5h-5v5h-5v-5h-5z" fill="#ff5b1f"/>
 </svg>

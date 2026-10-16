@@ -1,25 +1,44 @@
-import React from 'react';
-import { 
-  Zap, Code, Layout, Smartphone, Globe, BarChart2, 
-  Check, Users, Award, Coffee, Smile,
-  Eye, MousePointer, TrendingUp, ExternalLink, 
-  EyeIcon,
-  ChartColumnIncreasingIcon,
-  ClockArrowUpIcon,
-  Youtube
-} from 'lucide-react';
-
-// --- STATYSTYKI (Hero/Metrics) ---
+// --- STATYSTYKI ---
 export const stats = [
-  { id: 1, value: "80+", label: "Clientes Satisfechos", icon: <Users size={24} /> },
-  { id: 2, value: "150+", label: "Proyectos Completados", icon: <Check size={24} /> },
-  { id: 3, value: "5000+", label: "Miniaturas Creadas", icon: <ChartColumnIncreasingIcon size={24} /> },
-  { id: 4, value: "7+", label: "Años de Experiencia", icon: <ClockArrowUpIcon size={24} /> },
+  { key: "thumbnails", value: "5000+" },
+  { key: "clients", value: "80+" },
+  { key: "years", value: "7" },
+  { key: "delivery", value: "24–48h" },
 ];
 
-// --- NOWE PORTFOLIO (WSZYSTKIE TWOJE ZDJĘCIA) ---
-// Po prostu dodawaj tu kolejne obiekty.
-// Kod sam wykryje kategorię (np. "Minecraft") i stworzy dla niej przycisk.
+// --- KLIENCI (opinie + pasek "Confían en mí") ---
+export const clients = [
+  {
+    name: "StarWraith",
+    image: "/projects/StarWraith.webp",
+    socials: {
+      youtube: "https://www.youtube.com/@iamStarWraith",
+      twitch: "https://www.twitch.tv/starwraith",
+      x: "https://x.com/StarWraith",
+    },
+  },
+  {
+    name: "Toniki",
+    image: "/projects/toniki_avatar.webp",
+    socials: {
+      youtube: "https://www.youtube.com/@Toniki",
+      twitch: "https://www.twitch.tv/toniki",
+      x: "https://x.com/Toniki20",
+    },
+  },
+  {
+    name: "Black Valorant en Español",
+    image: "/projects/black.webp",
+    socials: {
+      youtube: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
+      twitch: "https://www.twitch.tv/blackelespanolito",
+      x: "https://x.com/BlackEspanolito",
+    },
+  },
+];
+
+// --- PORTFOLIO ---
+// Dodaj nowy obiekt, a kategoria pojawi się automatycznie jako filtr.
 export const allProjects = [
   // Twoje obecne pliki (zaktualizuj kategorie według uznania)
   { id: 1, img: "/projects/valorant (1).webp", category: "Valorant" },
@@ -173,80 +192,56 @@ export const allProjects = [
   { id: 141, img: "/projects/vlog (12).webp", category: "Vlog" },
   { id: 142, img: "/projects/vlog (13).webp", category: "Vlog" },
   { id: 143, img: "/projects/vlog (14).webp", category: "Vlog" },
-  
-  // PRZYKŁAD: Jak dodać nowe zdjęcie? Odkomentuj i uzupełnij:
-  // { id: 9, img: "/projects/nowe-zdjecie.webp", category: "Roblox" },
 ];
 
-// --- CASE STUDIES (BEZ ZMIAN) ---
+// --- WYRÓŻNIONY CASE (scena "feed") ---
+export const featuredCase = {
+  title: "TODOS LOS HÉROES de MARVEL RIVALS EXPLICADOS (33 HÉROES)",
+  game: "Marvel Rivals",
+  img: "/projects/casos (4).webp",
+  avatar: "/projects/toniki_avatar.webp",
+  link: "https://www.youtube.com/watch?v=VupOdkx5P7o",
+  channel: "Toniki Marvel Rivals",
+  views: "315K",
+  ctr: "11.2%",
+  impressions: "2.8M",
+};
+
+// --- CASE STUDIES ---
 export const successCases = [
   {
     id: 1,
-        title: "No conocía ESTE JUEGO y… ES MEJOR QUE OVERWATCH?",
+    title: "No conocía ESTE JUEGO y… ¿ES MEJOR QUE OVERWATCH?",
     game: "Overwatch 2",
     img: "/projects/casos (1).webp",
     link: "https://www.youtube.com/watch?v=v7nEwVLIN6I",
-    stats: [
-      { label: "Canal", value: "Toniki", icon: <Youtube size={16} /> },
-      { label: "Visualizaciones", value: "526K", icon: <Eye size={16} /> },
-      { label: "CTR", value: "8.21%", icon: <MousePointer size={16} />, trend: "up" },
-      { label: "Impresiones", value: "5.7M", icon: <BarChart2 size={16} /> },
-
-    ]
+    channel: "Toniki",
+    views: "526K",
+    ctr: "8.21%",
+    impressions: "5.7M",
   },
   {
     id: 2,
-        title: " 2 RADIANT vs 5 BRONCES con un JUGADOR VCT INFILTRADO",
+    title: "2 RADIANT vs 5 BRONCES con un JUGADOR VCT INFILTRADO",
     game: "Valorant",
     img: "/projects/casos (3).webp",
     link: "https://www.youtube.com/watch?v=dCkyxe8oR2s",
-    stats: [
-      { label: "Canal", value: "Black Valorant en Español", icon: <Youtube size={16} /> },
-      { label: "Visualizaciones", value: "1.1M", icon: <Eye size={16} /> },
-      { label: "CTR", value: "9.3%", icon: <MousePointer size={16} />, trend: "up" },
-      { label: "Impresiones", value: "14.1M", icon: <BarChart2 size={16} /> },
-
-    ]
-  },
-  {
-    id: 3,
-    title: "TODOS LOS HÉROES de MARVEL RIVALS EXPLICADOS (33 HÉROES)",
-    game: "Marvel Rivals",
-    img: "/projects/casos (4).webp",
-    link: "https://www.youtube.com/watch?v=VupOdkx5P7o",
-    stats: [
-      { label: "Canal", value: "Toniki Marvel Rivals", icon: <Youtube size={16} /> },
-      { label: "Visualizaciones", value: "315K", icon: <Eye size={16} /> },
-      { label: "CTR", value: "11.2%", icon: <MousePointer size={16} />, trend: "up" },
-      { label: "Impresiones", value: "2.8M", icon: <BarChart2 size={16} /> },
-    ]
-  }
-];
-
-// --- FAQ (BEZ ZMIAN) ---
-export const faqs = [
-  {
-    question: "¿Cuánto tiempo tarda en completarse un pedido?",
-    answer: "Las miniaturas se entregan en un plazo de 24-48 horas, según la complejidad de la miniatura.",
-  },
-  {
-    question: "¿Puedo solicitar revisiones?",
-    answer: "Sí, todos los packs incluyen revisiones sin coste adicional.",
-  },
-  {
-    question: "¿Qué formatos de archivo recibiré?",
-    answer: "Recibirás un JPG de alta calidad optimizado para YouTube. Los archivos PSD podrán adquirirse aparte en algunos casos.",
-  },
-  {
-    question: "¿Cómo funciona la suscripción mensual?",
-    answer: "Con la suscripción mensual recibes miniaturas ilimitadas durante todo el mes. Puedes hacer solicitudes según las necesites y las entregaré con prioridad.",
-  },
-  {
-    question: "¿Ofreces diseños personalizados?",
-    answer: "¡Por supuesto! Todos mis diseños se adaptan a tu estilo de canal. Solo necesito que me compartas tus ideas y yo me encargaré del resto.",
-  },
-  {
-    question: "¿Qué métodos de pago aceptas?",
-    answer: "Se aceptan transferencias bancarias, pagos con PayPal y pagos con tarjeta. Todos los pagos se procesan automáticamente.",
+    channel: "Black Valorant en Español",
+    views: "1.1M",
+    ctr: "9.3%",
+    impressions: "14.1M",
   },
 ];
+
+// Ściana miniatur w Hero: lekkie kopie (400px) w /public/wall, ułożone w kolumny
+const wall = [
+  "valorant-1", "ow2-2", "mvr-2", "valorant-3", "vlog-3", "ow2-4", "valorant-5",
+  "mvr-5", "csgo-2", "valorant-8", "ow2-7", "mvr-7", "valorant-12", "vlog-6",
+  "ow2-11", "valorant-15", "mvr-10", "csgo-5", "valorant-18", "ow2-15", "mvr-15",
+  "valorant-21", "vlog-9", "ow2-20", "valorant-25", "mvr-19", "ow2-24", "valorant-28",
+  "csgo-7", "mvr-22", "valorant-30", "ow2-28", "vlog-12", "valorant-34", "mvr-27",
+  "ow2-33", "valorant-38", "ow2-38", "valorant-41", "valorant-45", "valorant-49",
+];
+export const wallColumns = Array.from({ length: 7 }, (_, col) =>
+  wall.filter((_, i) => i % 7 === col).map((name) => `/wall/${name}.webp`)
+);

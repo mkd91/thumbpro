@@ -2,401 +2,484 @@ export const translations = {
   // --- HISZPAŃSKI (ES) ---
   es: {
     nav: {
-      portfolio: "Portfolio",
-      services: "Servicios",
+      work: "Trabajos",
+      results: "Resultados",
+      pricing: "Precios",
       faq: "FAQ",
-      contact: "Contacto",
-      lang: "EN"
+      contact: "Pedir miniatura",
+      lang: "EN",
+      langLabel: "Switch to English"
     },
     hero: {
-      badge: "Respuesta en 24h",
-      title1: "Miniaturas",
-      title2: "que Dominan",
-      desc: "Diseño gráfico de alto impacto especializado en aumentar el CTR de tus videos. Convierte visualizaciones en suscriptores.",
-      btnPrimary: "Ver Portfolio",
-      btnSecondary: "Contactar"
+      eyebrow: "Diseño de miniaturas · Gaming y vlogs",
+      title: ["Miniaturas que", "la gente"],
+      highlight: "pulsa",
+      scroll: "Desliza",
+      desc: "Diseño miniaturas de YouTube para creadores de Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Entrega en 24–48 h y un CTR de hasta el 11,2 % en vídeos reales.",
+      btnPrimary: "Pedir miniatura",
+      btnSecondary: "Ver trabajos",
+      note: "todas estas las hice yo"
     },
     stats: {
-      clients: "Clientes Satisfechos",
-      projects: "Proyectos Completados",
-      thumbnails: "Miniaturas Creadas",
-      years: "Años de Experiencia"
+      thumbnails: "miniaturas entregadas",
+      clients: "creadores atendidos",
+      years: "años diseñando",
+      delivery: "plazo de entrega"
     },
-    brands: {
-      text: "Creando miniaturas para los mejores juegos del momento",
+    clients: {
+      label: "Confían en mí"
+    },
+    feed: {
+      eyebrow: "El feed",
+      title: "En un feed lleno, gana la miniatura que se ve primero.",
+      caseLabel: "Caso real",
+      note: "33 héroes. Una miniatura.",
+      views: "visualizaciones",
+      impressions: "impresiones",
+      watch: "Ver el vídeo"
+    },
+    results: {
+      eyebrow: "Más resultados",
+      title: "Casos reales, números reales.",
+      desc: "Datos de YouTube Studio compartidos por los propios canales.",
+      channel: "Canal",
+      views: "Visualizaciones",
+      ctr: "CTR",
+      impressions: "Impresiones",
+      watch: "Ver en YouTube"
     },
     portfolio: {
+      eyebrow: "Trabajos",
       title: "Portfolio",
-      subtitle: "Galería completa de mis trabajos recientes.",
-      filterAll: "Todos",
-      loadMore: "Ver más trabajos",
-      casesTitle: "Casos de",
-      casesTitleHighlight: "Éxito",
-      casesDesc: "Miniaturas que han multiplicado el rendimiento de los canales.",
-      cardStats: {
-        channel: "Canal",
-        views: "Visualizaciones",
-        ctr: "CTR",
-        impressions: "Impresiones"
-      }
+      note: "143 y subiendo",
+      desc: "Una selección de las miniaturas más recientes, por juego.",
+      filterAll: "Todo",
+      loadMore: "Mostrar más",
+      showing: "Mostrando",
+      of: "de",
+      open: "Ampliar",
+      close: "Cerrar",
+      prev: "Anterior",
+      next: "Siguiente"
+    },
+    about: {
+      eyebrow: "Quién está detrás",
+      title: "Hola, soy Kuba.",
+      paragraphs: [
+        "Diseño miniaturas desde hace 7 años. Más de 5.000 después, sigo pensando lo mismo: una buena miniatura no es la más bonita, es la que hace que tu dedo pare.",
+        "Trabajo directamente con cada creador. Sin intermediarios y sin plantillas recicladas: me escribes a mí y te respondo yo.",
+        "Si tienes un vídeo que merece más clics, cuéntamelo."
+      ],
+      signature: "Kuba",
+      captions: ["Valorant", "Overwatch 2", "Vlog"]
     },
     workflow: {
-      title: "Cómo trabajamos",
-      subtitle: "Un flujo de trabajo simple y probado en 3 pasos",
+      eyebrow: "Proceso",
+      title: "Así nace una miniatura",
       steps: [
         {
-          title: "1. Estrategia",
-          desc: "Analizamos tu canal, audiencia y objetivos para crear un estilo visual que destaque en tu nicho."
+          title: "Brief",
+          desc: "Me envías el título, la idea del vídeo y las capturas o fotos que quieras usar. Si tu canal ya tiene un estilo, lo respeto; si no, lo definimos juntos."
         },
         {
-          title: "2. Diseño y Entrega",
-          desc: "Creamos miniaturas de alto impacto basadas en principios de CTR. Entrega rápida y lista para subir."
+          title: "Diseño",
+          desc: "Recibes la miniatura en 24–48 h, en JPG a 1280×720 lista para subir. Las revisiones están incluidas hasta que te convenza."
         },
         {
-          title: "3. Análisis y Optimización",
-          desc: "Monitoreamos el rendimiento y ajustamos los diseños futuros para asegurar el crecimiento constante."
+          title: "Medición",
+          desc: "Revisamos el CTR una vez publicado el vídeo. Lo que funciona se repite; lo que no, se ajusta en la siguiente."
         }
-      ],
-      bottomText: "Planes simples. Resultados potentes.",
-      bottomSub: "Elige el paquete que mejor se adapte a tu flujo de trabajo."
+      ]
     },
-    // --- NOWE PAKIETY (ES) ---
-services: {
-      title: "Servicios",
-      subtitle: "Elige el plan que mejor se adapte a tus necesidades",
+    services: {
+      eyebrow: "Precios",
+      title: "Lo que cuesta",
+      desc: "Precios fijos, sin permanencia. Si necesitas algo distinto, escríbeme.",
+      note: "el que más me piden",
+      popular: "El más elegido",
+      perMonth: "/ mes",
       starter: {
         title: "Starter",
         price: "€150",
-        desc: "Para subidas ocasionales o para probar nuestro estilo.",
-        btn: "Solicitar",
+        desc: "Para subidas ocasionales o para probar mi estilo.",
+        btn: "Elegir Starter",
         features: [
           "5 miniaturas",
-          "Entrega en 48 h",
+          "Entrega en 48 h",
           "Revisiones incluidas",
-          "Soporte directo por correo electrónico"
+          "Soporte por email"
         ]
       },
       growth: {
         title: "Growth",
         price: "€280",
-        oldPrice: "€300",
-        desc: "Para creadores constantes con publicaciones semanales.",
-        btn: "Solicitar",
+        monthly: true,
+        desc: "Para creadores que publican cada semana.",
+        btn: "Elegir Growth",
         features: [
           "10 miniaturas al mes",
-          "Entrega en 24–48 h (flujo diario)",
-          "Feedback personalizado y revisiones",
-          "Análisis de contenido y títulos",
-          "A/B testing limitado (3 miniaturas)",
+          "Entrega en 24–48 h",
+          "Feedback y revisiones",
+          "Análisis de título y contenido",
+          "A/B testing (hasta 3)",
           "Soporte prioritario"
         ]
       },
       studio: {
         title: "Studio",
         price: "€750",
-        oldPrice: "€900",
-        desc: "Cobertura completa de miniaturas para canales profesionales.",
-        btn: "Solicitar",
+        monthly: true,
+        desc: "Cobertura completa para canales profesionales.",
+        btn: "Elegir Studio",
         features: [
           "30 miniaturas al mes",
-          "Entrega en 24–48 h (flujo diario)",
-          "Feedback personalizado y revisiones",
+          "Entrega en 24–48 h",
+          "Feedback y revisiones",
           "Análisis completo de contenido",
           "A/B testing incluido",
           "Soporte de diseño dedicado"
         ]
       },
       sub: {
-        // Tytuł 4 pakietu jest generowany w kodzie (Pack ThumbPro+)
-        price: "Consultar",
-        desc: "Diseñado para creadores que quieren crecer sin límites.",
+        title: "ThumbPro+",
+        price: "A medida",
+        desc: "Para canales que quieren crecer sin límites.",
         btn: "Consultar",
         features: [
           "Miniaturas ilimitadas",
-          "Prioridad máxima",
-          "Entrega en 24h",
-          "Diseño de logo y branding a medida",
-          "Soporte directo prioritario",
-          "Landing page premium personalizada",
-          "y mucho más..."
+          "Prioridad máxima, entrega en 24 h",
+          "Logo y branding del canal",
+          "Landing page personalizada",
+          "Contacto directo"
         ]
       }
     },
     testimonials: {
-      title: "Lo que dicen nuestros clientes",
-      subtitle: "Testimonios reales de creadores que han confiado en nuestro trabajo",
+      eyebrow: "Opiniones",
+      title: "Lo dicen *ellos*, no yo",
       reviews: [
         {
           name: "StarWraith",
-          role: "Streamer y Youtuber",
+          role: "Streamer y YouTuber",
           text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
         },
         {
           name: "Toniki",
-          role: "Streamer y Youtuber",
+          role: "Streamer y YouTuber",
           text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo."
         },
         {
           name: "Black Valorant en Español",
-          role: "Youtuber y Streamer",
+          role: "YouTuber y Streamer",
           text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
         }
       ]
     },
     faq: {
-      title: "Preguntas Frecuentes",
-      subtitle: "Resuelve tus dudas sobre mis servicios.",
+      eyebrow: "FAQ",
+      title: "Lo que todos me preguntan",
+      desc: "¿No encuentras tu respuesta?",
+      descLink: "Escríbeme.",
       questions: [
         {
-          q: "¿Cuánto tiempo tarda en completarse un pedido?",
-          a: "Las miniaturas se entregan en un plazo de 24-48 horas, según la complejidad de la miniatura."
+          q: "¿Cuánto tarda un pedido?",
+          a: "Entre 24 y 48 horas desde que tengo todo el material, según la complejidad de la miniatura."
         },
         {
-          q: "¿Puedo solicitar revisiones?",
-          a: "Sí, todos los packs incluyen revisiones sin coste adicional."
+          q: "¿Puedo pedir cambios?",
+          a: "Sí. Todos los planes incluyen revisiones sin coste adicional."
         },
         {
-          q: "¿Qué formatos de archivo recibiré?",
-          a: "Recibirás un JPG de alta calidad optimizado para YouTube. Los archivos PSD podrán adquirirse aparte en algunos casos."
+          q: "¿Qué archivos recibo?",
+          a: "Un JPG de alta calidad a 1280×720, optimizado para YouTube. El PSD se puede adquirir aparte en algunos casos."
         },
         {
-          q: "¿Cómo funciona la suscripción mensual?",
-          a: "Con la suscripción mensual recibes miniaturas ilimitadas durante todo el mes. Puedes hacer solicitudes según las necesites y las entregaré con prioridad."
+          q: "¿Cómo funciona el plan mensual?",
+          a: "Pides las miniaturas a medida que las necesitas durante el mes, y las entrego con prioridad. Puedes cancelar cuando quieras."
         },
         {
-          q: "¿Ofreces diseños personalizados?",
-          a: "¡Por supuesto! Todos mis diseños se adaptan a tu estilo de canal. Solo necesito que me compartas tus ideas y yo me encargaré del resto."
+          q: "¿Te adaptas al estilo de mi canal?",
+          a: "Siempre. Cada miniatura parte de tu identidad visual. Solo necesito tus ideas y referencias."
         },
         {
           q: "¿Qué métodos de pago aceptas?",
-          a: "Se aceptan transferencias bancarias, pagos con PayPal y pagos con tarjeta. Todos los pagos se procesan automáticamente."
+          a: "Transferencia bancaria, PayPal y tarjeta."
         }
       ]
     },
     contact: {
-      badge: "👋 Hablemos de negocios",
-      title1: "¿Listo para llevar tu canal",
-      title2: "al siguiente nivel?",
-      desc: "No dejes que tu contenido pase desapercibido. Escríbenos y diseñaremos una estrategia visual que multiplicará tus visitas.",
+      eyebrow: "Contacto",
+      title: "Cuéntame tu próximo vídeo.",
+      note: "lo leo yo, no un bot",
+      desc: "Respondo en menos de 24 horas. Indica el canal, el tipo de contenido y cuántas miniaturas necesitas.",
       checklist: [
-        "Respuesta garantizada en menos de 24h",
-        "Asesoramiento personalizado incluido",
-        "Archivos fuente de alta calidad"
+        "Respuesta en menos de 24 h",
+        "Presupuesto sin compromiso",
+        "Entrega en 24–48 h"
       ],
       form: {
-        name: "Nombre",
-        namePlaceholder: "Tu nombre",
+        name: "Nombre o canal",
+        namePlaceholder: "Tu nombre o @canal",
         email: "Email",
-        emailPlaceholder: "ejemplo@correo.com",
+        emailPlaceholder: "tu@email.com",
         message: "Mensaje",
-        messagePlaceholder: "Cuéntanos sobre tu proyecto...",
-        btn: "Enviar Mensaje",
-        success: "¡Mensaje enviado! Nos pondremos en contacto pronto."
+        messagePlaceholder: "Enlace al canal, idea del vídeo, cuántas miniaturas…",
+        btn: "Enviar mensaje",
+        sending: "Enviando…",
+        success: "Mensaje enviado. Te respondo en menos de 24 h.",
+        error: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+        connError: "Error de conexión. Comprueba tu internet e inténtalo de nuevo.",
+        prefill: (pkg) => `Hola, me interesa el plan ${pkg}. Mi canal es: `
       },
-      disclaimer: "Al enviar este formulario aceptas nuestra política de privacidad."
+      disclaimer: "Al enviar este formulario aceptas que use tus datos solo para responderte."
     },
     footer: {
-      rights: "Todos los derechos reservados."
+      rights: "Todos los derechos reservados.",
+      cta: "¿Hablamos?",
+      thanks: "Gracias por llegar hasta aquí.",
+      top: "Volver arriba"
     }
   },
 
   // --- ANGIELSKI (EN) ---
   en: {
     nav: {
-      portfolio: "Portfolio",
-      services: "Services",
+      work: "Work",
+      results: "Results",
+      pricing: "Pricing",
       faq: "FAQ",
-      contact: "Contact",
-      lang: "ES"
+      contact: "Order a thumbnail",
+      lang: "ES",
+      langLabel: "Cambiar a español"
     },
     hero: {
-      badge: "24h Turnaround",
-      title1: "Thumbnails",
-      title2: "that Dominate",
-      desc: "High-impact graphic design specialized in boosting your video CTR. Turn views into subscribers.",
-      btnPrimary: "View Portfolio",
-      btnSecondary: "Contact Me"
+      eyebrow: "Thumbnail design · Gaming & vlogs",
+      title: ["Thumbnails", "people"],
+      highlight: "click",
+      scroll: "Scroll",
+      desc: "I design YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, CS2 and vlog creators. Delivered in 24–48h, with up to 11.2% CTR on real videos.",
+      btnPrimary: "Order a thumbnail",
+      btnSecondary: "See the work",
+      note: "I made every one of these"
     },
     stats: {
-      clients: "Happy Clients",
-      projects: "Completed Projects",
-      thumbnails: "Thumbnails Created",
-      years: "Years of Experience"
+      thumbnails: "thumbnails delivered",
+      clients: "creators served",
+      years: "years designing",
+      delivery: "turnaround"
     },
-    brands: {
-      text: "Crafting thumbnails for today's top games",
+    clients: {
+      label: "Trusted by"
+    },
+    feed: {
+      eyebrow: "The feed",
+      title: "In a crowded feed, the thumbnail seen first wins.",
+      caseLabel: "Real case",
+      note: "33 heroes. One thumbnail.",
+      views: "views",
+      impressions: "impressions",
+      watch: "Watch the video"
+    },
+    results: {
+      eyebrow: "More results",
+      title: "Real channels, real numbers.",
+      desc: "YouTube Studio data shared by the channels themselves.",
+      channel: "Channel",
+      views: "Views",
+      ctr: "CTR",
+      impressions: "Impressions",
+      watch: "Watch on YouTube"
     },
     portfolio: {
+      eyebrow: "Work",
       title: "Portfolio",
-      subtitle: "Complete gallery of my recent work.",
+      note: "143 and counting",
+      desc: "A selection of recent thumbnails, by game.",
       filterAll: "All",
-      loadMore: "View more work",
-      casesTitle: "Success",
-      casesTitleHighlight: "Stories",
-      casesDesc: "Thumbnails that multiplied channel performance.",
-      cardStats: {
-        channel: "Channel",
-        views: "Views",
-        ctr: "CTR",
-        impressions: "Impressions"
-      }
+      loadMore: "Show more",
+      showing: "Showing",
+      of: "of",
+      open: "Enlarge",
+      close: "Close",
+      prev: "Previous",
+      next: "Next"
+    },
+    about: {
+      eyebrow: "Who's behind it",
+      title: "Hi, I'm Kuba.",
+      paragraphs: [
+        "I've been designing thumbnails for 7 years. 5,000+ later, I still believe the same thing: a good thumbnail isn't the prettiest one, it's the one that stops your thumb.",
+        "I work directly with every creator. No middlemen, no recycled templates: you write to me and I answer.",
+        "Got a video that deserves more clicks? Tell me about it."
+      ],
+      signature: "Kuba",
+      captions: ["Valorant", "Overwatch 2", "Vlog"]
     },
     workflow: {
-      title: "How It Works",
-      subtitle: "A simple, proven 3-step workflow",
+      eyebrow: "Process",
+      title: "How a thumbnail is made",
       steps: [
         {
-          title: "1. Strategy Call",
-          desc: "We learn about your channel, goals, and audience to craft a custom thumbnail approach that fits your niche."
+          title: "Brief",
+          desc: "Send me the title, the video idea and any screenshots or photos you want in it. If your channel already has a look, I keep it; if not, we define one together."
         },
         {
-          title: "2. Design & Delivery",
-          desc: "Our team creates scroll-stopping thumbnails based on performance-driven principles delivered fast."
+          title: "Design",
+          desc: "You get the thumbnail in 24–48h as a 1280×720 JPG, ready to upload. Revisions are included until you're happy."
         },
         {
-          title: "3. Analyze & Optimize",
-          desc: "We track performance, test variations, and refine designs to improve CTR and help your channel grow."
+          title: "Measure",
+          desc: "Once the video is live we check the CTR. What works gets repeated; what doesn't gets adjusted on the next one."
         }
-      ],
-      bottomText: "Simple Plans. Powerful Results.",
-      bottomSub: "Pick the thumbnail package that fits your content flow."
+      ]
     },
-    // --- NEW PACKAGES (EN) ---
-services: {
-      title: "Services",
-      subtitle: "Choose the plan that fits your needs",
+    services: {
+      eyebrow: "Pricing",
+      title: "What it costs",
+      desc: "Fixed prices, no lock-in. Need something different? Just ask.",
+      note: "the one most people pick",
+      popular: "Most chosen",
+      perMonth: "/ month",
       starter: {
         title: "Starter",
         price: "$175",
-        desc: "For occasional uploads or testing our style.",
-        btn: "Order Now",
+        desc: "For occasional uploads or to try my style.",
+        btn: "Choose Starter",
         features: [
           "5 thumbnails",
           "48h delivery",
           "Revisions included",
-          "Direct email support"
+          "Email support"
         ]
       },
       growth: {
         title: "Growth",
         price: "$330",
-        oldPrice: "$350",
-        desc: "For consistent weekly creators.",
-        btn: "Order Now",
+        monthly: true,
+        desc: "For creators who upload every week.",
+        btn: "Choose Growth",
         features: [
           "10 thumbnails per month",
-          "24–48h delivery (daily turnaround)",
-          "Custom feedback & revisions",
-          "Content & title analysis",
-          "Limited A/B testing (up to 3)",
+          "24–48h delivery",
+          "Feedback & revisions",
+          "Title & content review",
+          "A/B testing (up to 3)",
           "Priority support"
         ]
       },
       studio: {
         title: "Studio",
         price: "$885",
-        oldPrice: "$1050",
-        desc: "Full thumbnail coverage for serious channels.",
-        btn: "Order Now",
+        monthly: true,
+        desc: "Full coverage for professional channels.",
+        btn: "Choose Studio",
         features: [
           "30 thumbnails per month",
-          "24–48h delivery (daily turnaround)",
-          "Custom feedback & revisions",
-          "Full content & packaging analysis",
+          "24–48h delivery",
+          "Feedback & revisions",
+          "Full content & packaging review",
           "A/B testing included",
           "Dedicated design support"
         ]
       },
       sub: {
-        price: "Consult",
-        desc: "Designed for creators who want to grow without limits.",
-        btn: "Consult",
+        title: "ThumbPro+",
+        price: "Custom",
+        desc: "For channels that want to grow without limits.",
+        btn: "Get in touch",
         features: [
           "Unlimited thumbnails",
-          "Top priority",
-          "24h delivery",
-          "Custom logo & branding design",
-          "Priority direct support",
-          "Premium custom landing page",
-          "and much more..."
+          "Top priority, 24h delivery",
+          "Channel logo & branding",
+          "Custom landing page",
+          "Direct line"
         ]
       }
     },
     testimonials: {
-      title: "What Our Clients Say",
-      subtitle: "Real testimonials from creators who trusted our work",
+      eyebrow: "Testimonials",
+      title: "Don't take *my* word for it",
       reviews: [
         {
           name: "StarWraith",
-          role: "Streamer & Youtuber",
+          role: "Streamer & YouTuber",
           text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
         },
         {
           name: "Toniki",
-          role: "Streamer & Youtuber",
+          role: "Streamer & YouTuber",
           text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now."
         },
         {
           name: "Black Valorant en Español",
-          role: "Youtuber & Streamer",
+          role: "YouTuber & Streamer",
           text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
         }
       ]
     },
     faq: {
-      title: "Frequently Asked Questions",
-      subtitle: "Answers to common questions about my services.",
+      eyebrow: "FAQ",
+      title: "What everyone asks me",
+      desc: "Can't find your answer?",
+      descLink: "Write to me.",
       questions: [
         {
-          q: "How long does it take to complete an order?",
-          a: "Thumbnails are delivered within 24-48 hours, depending on complexity."
+          q: "How long does an order take?",
+          a: "24 to 48 hours from when I have all the material, depending on the thumbnail's complexity."
         },
         {
-          q: "Can I request revisions?",
-          a: "Yes, all packs include revisions at no extra cost."
+          q: "Can I ask for changes?",
+          a: "Yes. Every plan includes revisions at no extra cost."
         },
         {
-          q: "What file formats will I receive?",
-          a: "You will receive a high-quality JPG optimized for YouTube. PSD files can be purchased separately in some cases."
+          q: "What files do I get?",
+          a: "A high-quality 1280×720 JPG optimized for YouTube. The PSD can be purchased separately in some cases."
         },
         {
-          q: "How does the monthly subscription work?",
-          a: "With the monthly subscription, you receive unlimited thumbnails throughout the month. You can make requests as needed, and I will deliver them with priority."
+          q: "How does the monthly plan work?",
+          a: "You request thumbnails as you need them during the month and I deliver them with priority. Cancel anytime."
         },
         {
-          q: "Do you offer custom designs?",
-          a: "Of course! All my designs are adapted to your channel's style. I just need you to share your ideas, and I'll handle the rest."
+          q: "Will you match my channel's style?",
+          a: "Always. Every thumbnail starts from your visual identity. I just need your ideas and references."
         },
         {
           q: "What payment methods do you accept?",
-          a: "Bank transfers, PayPal, and card payments are accepted. All payments are processed automatically."
+          a: "Bank transfer, PayPal and card."
         }
       ]
     },
     contact: {
-      badge: "👋 Let's talk business",
-      title1: "Ready to take your channel",
-      title2: "to the next level?",
-      desc: "Don't let your content go unnoticed. Write to us and we'll design a visual strategy that will multiply your views.",
+      eyebrow: "Contact",
+      title: "Tell me about your next video.",
+      note: "read by me, not a bot",
+      desc: "I reply within 24 hours. Mention your channel, the kind of content and how many thumbnails you need.",
       checklist: [
-        "Guaranteed response in under 24h",
-        "Personalized advice included",
-        "High quality source files"
+        "Reply within 24h",
+        "Free, no-obligation quote",
+        "24–48h delivery"
       ],
       form: {
-        name: "Name",
-        namePlaceholder: "Your name",
+        name: "Name or channel",
+        namePlaceholder: "Your name or @channel",
         email: "Email",
-        emailPlaceholder: "example@mail.com",
+        emailPlaceholder: "you@email.com",
         message: "Message",
-        messagePlaceholder: "Tell us about your project...",
-        btn: "Send Message",
-        success: "Message sent! We will contact you soon."
+        messagePlaceholder: "Channel link, video idea, how many thumbnails…",
+        btn: "Send message",
+        sending: "Sending…",
+        success: "Message sent. I'll get back to you within 24h.",
+        error: "The message couldn't be sent. Please try again.",
+        connError: "Connection error. Check your internet and try again.",
+        prefill: (pkg) => `Hi, I'm interested in the ${pkg} plan. My channel is: `
       },
-      disclaimer: "By sending this form you accept our privacy policy."
+      disclaimer: "By sending this form you agree that I use your details only to reply to you."
     },
     footer: {
-      rights: "All rights reserved."
+      rights: "All rights reserved.",
+      cta: "Let's talk",
+      thanks: "Thanks for scrolling this far.",
+      top: "Back to top"
     }
   }
 };

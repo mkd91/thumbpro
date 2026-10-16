@@ -1,123 +1,89 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { Marked, Note, Scribble } from "./Hand";
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-// Główny przycisk
-export const Button = ({ children, variant = 'primary', className, ...props }) => {
-  const baseStyles = "px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg";
-  const variants = {
-    primary: "bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white shadow-violet-500/20 hover:shadow-violet-500/40",
-    outline: "bg-transparent border border-white/20 hover:bg-white/10 text-white",
-  };
-
-  return (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className={cn(baseStyles, variants[variant], className)}
-      {...props}
-    >
-      {children}
-    </motion.button>
-  );
-};
-
-// Wrapper sekcji
+// Wrapper sekcji z górną linią
 export const Section = ({ children, id, className }) => (
-  <section 
-    id={id} 
-    className={cn("py-20 md:py-32 relative bg-transparent", className)}
-  >
+  <section id={id} className={cn("py-20 md:py-32", className)}>
     {children}
   </section>
 );
 
-// Nagłówek sekcji
-export const SectionHeader = ({ title, subtitle }) => (
-  <div className="text-center mb-16 max-w-3xl mx-auto px-4">
-    <motion.h2 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="text-3xl md:text-5xl font-bold mb-4"
-    >
-      <span className="text-gradient">{title}</span>
-    </motion.h2>
-    <motion.p 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.1 }}
-      className="text-slate-400 text-lg"
-    >
-      {subtitle}
-    </motion.p>
+// Nagłówek sekcji: etykieta + tytuł, opcjonalny opis po prawej
+// `note` – odręczny dopisek obok tytułu; *słowo* w tytule dostaje odręczne podkreślenie
+export const SectionHeader = ({ eyebrow, title, desc, note, className }) => (
+  <div className={cn("mb-12 md:mb-16 grid gap-6 md:grid-cols-12 md:items-end", className)}>
+    <div className={desc ? "md:col-span-7" : "md:col-span-11"}>
+      <p data-reveal className="eyebrow mb-5">{eyebrow}</p>
+      <h2 data-reveal style={{ '--d': '80ms' }} className="display text-[clamp(2.5rem,6vw,5rem)]">
+        <span className="relative inline-block">
+          <Marked text={title} />
+          {note && (
+            <span className="absolute left-full top-[-0.2em] ml-3 hidden w-max -rotate-6 sm:flex items-start gap-1 tracking-normal">
+              <Scribble shape="curl" className="mt-4 h-10 w-10 rotate-90" />
+              <Note>{note}</Note>
+            </span>
+          )}
+        </span>
+      </h2>
+    </div>
+    {desc && (
+      <div data-reveal style={{ '--d': '160ms' }} className="md:col-span-4 md:col-start-9 text-paper-dim text-base md:text-lg leading-relaxed">
+        {desc}
+      </div>
+    )}
   </div>
 );
 
-// Karta
-export const Card = ({ children, className, hover = true }) => (
-  <motion.div
-    whileHover={hover ? { y: -10 } : {}}
-    className={cn("glass-card rounded-2xl p-6 md:p-8", className)}
-  >
-    {children}
-  </motion.div>
-);
+// Karta z poświatą podążającą za kursorem i podświetloną krawędzią
+const spotMask = 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)';
 
-export const StaggerContainer = ({ children, className, delay = 0.1 }) => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: delay,
-        delayChildren: 0.2, // opóźnienie startu całej sekcji
-      },
-    },
+export const SpotlightCard = ({ as = 'div', className, glow = 'rgba(255,91,31,0.13)', children, ...props }) => {
+  const Tag = as;
+  const onPointerMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`);
   };
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-100px" }}
-      className={className}
-    >
+    <Tag onPointerMove={onPointerMove} className={cn("group/spot relative isolate", className)} {...props}>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
+        style={{ background: `radial-gradient(520px circle at var(--x, 50%) var(--y, 0%), ${glow}, transparent 60%)` }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
+        style={{
+          background: 'radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), rgba(255,91,31,0.95), transparent 70%)',
+          WebkitMask: spotMask,
+          WebkitMaskComposite: 'xor',
+          mask: spotMask,
+          maskComposite: 'exclude',
+        }}
+      />
       {children}
-    </motion.div>
+    </Tag>
   );
 };
 
-// 2. Element wewnątrz StaggerContainer (pojedyncza karta)
-export const StaggerItem = ({ children, className }) => {
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 50 } },
+// Ikony marek (lucide nie ma już logotypów)
+export const SocialIcon = ({ type, size = 18 }) => {
+  const paths = {
+    youtube: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z",
+    twitch: "M11.6 11.6V6.9h-1.9v4.7h1.9Zm5.1-4.7h-1.9v4.7h1.9V6.9ZM5.1 1.7 1.7 5.1v13.4h4.7v3.4l3.4-3.4h2.9l6.2-6.3V1.7H5.1Zm12.8 9.6-2.8 2.9h-2.9L9.8 16.6v-2.4H6.4V3.4h11.5v7.9Z",
+    x: "M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4Z",
   };
-
   return (
-    <motion.div variants={itemVariants} className={className}>
-      {children}
-    </motion.div>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={paths[type]} />
+    </svg>
   );
 };
-
-// 3. Prosty Reveal (dla nagłówków lub pojedynczych sekcji)
-export const Reveal = ({ children, width = "100%", delay = 0 }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 50 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-50px" }}
-    transition={{ duration: 0.6, delay: delay }}
-    style={{ width }}
-  >
-    {children}
-  </motion.div>
-);

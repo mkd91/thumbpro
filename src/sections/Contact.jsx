@@ -1,232 +1,157 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Instagram, Send, CheckCircle2 } from 'lucide-react';
-import { Section, Button } from '../components/UI';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import { Section, cn } from '../components/UI';
+import { Note, Scribble } from '../components/Hand';
 import { useLanguage } from '../context/LanguageContext';
 
-const XLogo = ({ size = 22, className }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
-  </svg>
+const FORMSPREE_URL = "https://formspree.io/f/mykneodl";
+
+const Field = ({ label, children }) => (
+  <label className="block">
+    <span className="mb-2 block text-sm text-paper-dim">{label}</span>
+    {children}
+  </label>
 );
 
+const inputClass =
+  "w-full rounded-lg border border-ink-700 bg-ink px-4 py-3.5 text-paper placeholder:text-paper-mute outline-none transition-colors focus:border-paper";
+
 const Contact = () => {
-  const { t, language } = useLanguage(); 
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [isFocused, setIsFocused] = useState(null);
-  const [isSending, setIsSending] = useState(false); // Stan ładowania (wysyłanie)
+  const { t } = useLanguage();
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error | connError
+  const messageRef = useRef(null);
 
-  // Odbieranie sygnału z Cennika (wybór pakietu)
+  // Wybór planu w cenniku wypełnia wiadomość
   useEffect(() => {
-    const handlePackageSelect = (e) => {
-      const packageName = e.detail;
-      
-      const text = language === 'es' 
-        ? `Hola, me gustaría solicitar el ${packageName}. Me gustaría saber más detalles sobre...`
-        : `Hi, I would like to order the ${packageName}. I would like to know more details about...`;
-
-      setFormState(prev => ({
-        ...prev,
-        message: text
-      }));
-
-      setIsFocused('message');
+    const onSelect = (e) => {
+      setForm((prev) => ({ ...prev, message: t.contact.form.prefill(e.detail) }));
+      setStatus('idle');
+      setTimeout(() => messageRef.current?.focus({ preventScroll: true }), 600);
     };
+    window.addEventListener('selectPackage', onSelect);
+    return () => window.removeEventListener('selectPackage', onSelect);
+  }, [t]);
 
-    window.addEventListener('selectPackage', handlePackageSelect);
-    return () => window.removeEventListener('selectPackage', handlePackageSelect);
-  }, [language]);
+  const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
-  // --- LOGIKA WYSYŁANIA (FORMSPREE) ---
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSending(true);
-    
-    // Przygotowanie danych
-    const formData = new FormData();
-    formData.append('name', formState.name);
-    formData.append('email', formState.email);
-    formData.append('message', formState.message);
+    setStatus('sending');
+
+    const data = new FormData();
+    Object.entries(form).forEach(([k, v]) => data.append(k, v));
 
     try {
-      // 👇👇👇 WAŻNE: TUTAJ WKLEJ SWÓJ LINK Z FORMSPREE 👇👇👇
-      const response = await fetch("https://formspree.io/f/mykneodl", {
+      const response = await fetch(FORMSPREE_URL, {
         method: "POST",
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
+        body: data,
+        headers: { Accept: 'application/json' },
       });
-
       if (response.ok) {
-        // SUKCES: Komunikat z pliku tłumaczeń
-        alert(t.contact.form.success);
-        setFormState({ name: '', email: '', message: '' }); // Wyczyść formularz
+        setStatus('success');
+        setForm({ name: '', email: '', message: '' });
       } else {
-        // BŁĄD SERWERA: Komunikat zależny od języka
-        const errorText = language === 'es'
-          ? "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo."
-          : "There was an error sending the message. Please try again.";
-        alert(errorText);
+        setStatus('error');
       }
-    } catch (error) {
-      // BŁĄD POŁĄCZENIA: Komunikat zależny od języka
-      const connErrorText = language === 'es'
-        ? "Error de conexión. Por favor, comprueba tu internet."
-        : "Connection error. Please check your internet.";
-      alert(connErrorText);
-    } finally {
-      setIsSending(false);
+    } catch {
+      setStatus('connError');
     }
   };
 
-  const socialLinks = [
-    { 
-      icon: XLogo, 
-      href: "#", 
-      color: "hover:text-black dark:hover:text-white" 
-    },
-    { 
-      icon: Instagram, 
-      href: "#", 
-      color: "hover:text-pink-500" 
-    },
-    { 
-      icon: Mail, 
-      href: "#", 
-      color: "hover:text-violet-500" 
-    },
-  ];
+  const feedback = {
+    success: t.contact.form.success,
+    error: t.contact.form.error,
+    connError: t.contact.form.connError,
+  }[status];
 
   return (
-    <Section id="kontakt" className="relative">
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[120px] pointer-events-none -z-10" />
+    <Section id="contacto" className="border-t border-ink-700">
+      <div className="container-site grid gap-14 lg:grid-cols-12">
+        <div data-reveal className="lg:col-span-5">
+          <p className="eyebrow mb-5">{t.contact.eyebrow}</p>
+          <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">{t.contact.title}</h2>
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-paper-dim">{t.contact.desc}</p>
 
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* LEWA STRONA */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-block py-1 px-3 rounded-full bg-cyan-100 dark:bg-white/5 border border-cyan-200 dark:border-white/10 text-cyan-700 dark:text-cyan-400 text-sm font-semibold mb-6">
-              {t.contact.badge}
-            </span>
-            
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 leading-tight transition-colors">
-              {t.contact.title1} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-blue-500 to-cyan-500 dark:from-violet-400 dark:via-blue-400 dark:to-cyan-400">
-                {t.contact.title2}
-              </span>
-            </h2>
-            
-            <p className="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed max-w-lg transition-colors">
-              {t.contact.desc}
-            </p>
+          <ul className="mt-10 space-y-3">
+            {t.contact.checklist.map((item) => (
+              <li key={item} className="flex items-center gap-3 text-paper/90">
+                <Check size={16} className="text-signal" />
+                {item}
+              </li>
+            ))}
+          </ul>
 
-            <div className="space-y-4 mb-10">
-              {t.contact.checklist.map((item, i) => (
-                <div key={i} className="flex items-center gap-3 text-slate-700 dark:text-slate-300 transition-colors">
-                  <CheckCircle2 size={20} className="text-violet-600 dark:text-violet-500" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex gap-4">
-              {socialLinks.map((social, i) => (
-                <a 
-                  key={i} 
-                  href={social.href} 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-3 bg-white border border-slate-200 dark:bg-white/5 dark:border-white/5 rounded-xl text-slate-500 dark:text-slate-400 transition-all duration-300 hover:scale-110 shadow-sm dark:shadow-none hover:bg-slate-50 dark:hover:bg-white/10 ${social.color}`}
-                >
-                  <social.icon size={22} />
-                </a>
-              ))}
-            </div>
-          </motion.div>
-          
-          {/* PRAWA STRONA - Formularz */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-white/10 p-8 md:p-10 rounded-3xl shadow-2xl transition-colors duration-300">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                
-                {['name', 'email', 'message'].map((field) => (
-                  <div key={field} className="space-y-2 group">
-                    <label className="text-sm font-medium text-slate-600 dark:text-slate-400 ml-1 group-focus-within:text-cyan-600 dark:group-focus-within:text-cyan-400 transition-colors capitalize">
-                      {field === 'message' ? t.contact.form.message : (field === 'name' ? t.contact.form.name : t.contact.form.email)}
-                    </label>
-                    <div className={`relative transition-all duration-300 rounded-xl p-[1px] ${isFocused === field ? 'bg-gradient-to-r from-violet-500 to-cyan-400' : 'bg-slate-200 dark:bg-white/10'}`}>
-                      {field === 'message' ? (
-                        <textarea 
-                          name={field} // Dodano atrybut name dla pewności
-                          rows={4} 
-                          value={formState.message}
-                          placeholder={t.contact.form.messagePlaceholder}
-                          required // Wymagane pole
-                          className="w-full bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-white rounded-[11px] px-4 py-3 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 resize-none transition-colors"
-                          onFocus={() => setIsFocused(field)}
-                          onBlur={() => setIsFocused(null)}
-                          onChange={(e) => setFormState({...formState, [field]: e.target.value})}
-                        />
-                      ) : (
-                        <input 
-                          name={field} // Dodano atrybut name dla pewności
-                          type={field === 'email' ? 'email' : 'text'}
-                          value={field === 'name' ? formState.name : formState.email}
-                          placeholder={field === 'name' ? t.contact.form.namePlaceholder : t.contact.form.emailPlaceholder}
-                          required // Wymagane pole
-                          className="w-full bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-white rounded-[11px] px-4 py-3 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 transition-colors"
-                          onFocus={() => setIsFocused(field)}
-                          onBlur={() => setIsFocused(null)}
-                          onChange={(e) => setFormState({...formState, [field]: e.target.value})}
-                        />
-                      )}
-                    </div>
-                  </div>
-                ))}
-
-                <Button className="w-full py-4 text-base group overflow-hidden relative" disabled={isSending}>
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    {isSending ? (
-                      language === 'es' ? 'Enviando...' : 'Sending...'
-                    ) : (
-                      <>
-                        {t.contact.form.btn}
-                        <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </>
-                    )}
-                  </span>
-                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
-                </Button>
-
-                <p className="text-center text-xs text-slate-500 mt-4">
-                  {t.contact.disclaimer}
-                </p>
-
-              </form>
-            </div>
-          </motion.div>
-
+          <div data-reveal="draw" style={{ '--d': '300ms' }} className="mt-12 hidden lg:flex items-center gap-2 -rotate-3">
+            <Note>{t.contact.note}</Note>
+            <Scribble shape="arrow" className="h-16 w-20 -scale-x-100 -rotate-45" />
+          </div>
         </div>
+
+        <form
+          onSubmit={handleSubmit}
+          data-reveal
+          style={{ '--d': '120ms' }}
+          className="lg:col-span-6 lg:col-start-7 rounded-xl bg-ink-900 p-6 md:p-10 space-y-5"
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label={t.contact.form.name}>
+              <input
+                name="name"
+                required
+                autoComplete="name"
+                value={form.name}
+                onChange={update('name')}
+                placeholder={t.contact.form.namePlaceholder}
+                className={inputClass}
+              />
+            </Field>
+            <Field label={t.contact.form.email}>
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={form.email}
+                onChange={update('email')}
+                placeholder={t.contact.form.emailPlaceholder}
+                className={inputClass}
+              />
+            </Field>
+          </div>
+
+          <Field label={t.contact.form.message}>
+            <textarea
+              ref={messageRef}
+              name="message"
+              required
+              rows={6}
+              value={form.message}
+              onChange={update('message')}
+              placeholder={t.contact.form.messagePlaceholder}
+              className={cn(inputClass, "resize-none")}
+            />
+          </Field>
+
+          <button type="submit" disabled={status === 'sending'} className="btn-primary w-full h-14 text-base group">
+            {status === 'sending' ? t.contact.form.sending : t.contact.form.btn}
+            {status !== 'sending' && <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />}
+          </button>
+
+          {feedback && (
+            <p
+              role="status"
+              className={cn(
+                "rounded-lg px-4 py-3 text-sm",
+                status === 'success' ? "bg-paper text-ink" : "border border-signal/50 text-signal"
+              )}
+            >
+              {feedback}
+            </p>
+          )}
+
+          <p className="text-xs text-paper-mute">{t.contact.disclaimer}</p>
+        </form>
       </div>
     </Section>
   );
