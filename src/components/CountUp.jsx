@@ -1,25 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { prefersReducedMotion, easeOut } from '../lib/motion';
-
-// Rozbija "11.2%" na { prefix, number, decimals, suffix }. Wartości typu "24–48h" zostają bez animacji.
-const parse = (value) => {
-  const m = String(value).match(/^([^\d]*)(\d+(?:\.\d+)?)([+%KM]*)$/);
-  if (!m) return null;
-  return { prefix: m[1], number: parseFloat(m[2]), decimals: (m[2].split('.')[1] || '').length, suffix: m[3] };
-};
-
-const format = (p, n) => `${p.prefix}${n.toFixed(p.decimals)}${p.suffix}`;
+import { parseCount, formatCount } from '../lib/number';
 
 // Liczba odliczana od zera, gdy element pojawi się na ekranie
 const CountUp = ({ value, duration = 1600, className }) => {
   const ref = useRef(null);
-  const parsed = parse(value);
+  const parsed = parseCount(value);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || !parsed || prefersReducedMotion()) return;
 
-    el.textContent = format(parsed, 0);
+    el.textContent = formatCount(parsed, 0);
     let frame;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -28,7 +20,7 @@ const CountUp = ({ value, duration = 1600, className }) => {
         const start = performance.now();
         const tick = (now) => {
           const t = Math.min(1, (now - start) / duration);
-          el.textContent = format(parsed, parsed.number * easeOut(t));
+          el.textContent = formatCount(parsed, easeOut(t));
           if (t < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);

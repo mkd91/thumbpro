@@ -54,11 +54,15 @@ const Results = () => {
                   </div>
                   <dl className="flex gap-8">
                     <div>
-                      <dd className="font-mono text-xl md:text-2xl text-paper">{item.views}</dd>
+                      <dd className="font-mono text-xl md:text-2xl tabular-nums text-paper">
+                        <CountUp value={item.views} duration={1800} />
+                      </dd>
                       <dt className="mt-1 text-sm text-paper-dim">{t.results.views}</dt>
                     </div>
                     <div>
-                      <dd className="font-mono text-xl md:text-2xl text-paper">{item.impressions}</dd>
+                      <dd className="font-mono text-xl md:text-2xl tabular-nums text-paper">
+                        <CountUp value={item.impressions} duration={2000} />
+                      </dd>
                       <dt className="mt-1 text-sm text-paper-dim">{t.results.impressions}</dt>
                     </div>
                   </dl>

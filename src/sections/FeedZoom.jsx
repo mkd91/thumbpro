@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { featuredCase, wallColumns } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { prefersReducedMotion, range, easeInOut, easeOut } from '../lib/motion';
+import { parseCount, formatCount } from '../lib/number';
 import { Note, Scribble } from '../components/Hand';
 
 // Miniatury "konkurencji" w udawanym feedzie (lekkie kopie ze ściany w Hero)
@@ -48,6 +49,8 @@ const FeedZoom = () => {
   const metaRef = useRef(null);
   const statsRef = useRef(null);
   const ctrRef = useRef(null);
+  const viewsRef = useRef(null);
+  const impressionsRef = useRef(null);
 
   const centerIndex = cols + Math.floor(cols / 2); // środek drugiego rzędu
   const cards = Array.from({ length: cols * 3 }, (_, i) => feedPool[(i * 5 + 3) % feedPool.length]);
@@ -63,7 +66,12 @@ const FeedZoom = () => {
     const stage = stageRef.current;
     const grid = gridRef.current;
     const others = [...grid.querySelectorAll('.feed-card')].filter((_, i) => i !== centerIndex);
-    const ctrTarget = parseFloat(featuredCase.ctr);
+    // Liczby, które rosną od zera razem z przewijaniem
+    const counters = [
+      [ctrRef.current, parseCount(featuredCase.ctr), 0.62, 0.88],
+      [viewsRef.current, parseCount(featuredCase.views), 0.64, 0.9],
+      [impressionsRef.current, parseCount(featuredCase.impressions), 0.66, 0.92],
+    ];
     const circlePaths = [...statsRef.current.querySelectorAll('.draw')];
     const note = statsRef.current.querySelector('.write');
     let geo = null;
@@ -101,7 +109,6 @@ const FeedZoom = () => {
       const dim = easeOut(range(p, 0.08, 0.32));     // reszta feedu gaśnie
       const zoom = easeInOut(range(p, 0.3, 0.68));  // wyróżniona miniatura rośnie
       const reveal = easeOut(range(p, 0.62, 0.8));  // pojawiają się liczby
-      const count = easeOut(range(p, 0.62, 0.88));
 
       grid.style.transform = `translate3d(${geo.dx * zoom}px, ${geo.dy * zoom}px, 0) scale(${1 + (geo.scale - 1) * zoom})`;
       others.forEach((el) => {
@@ -115,7 +122,7 @@ const FeedZoom = () => {
       statsRef.current.style.opacity = `${reveal}`;
       statsRef.current.style.transform = `translate3d(0, ${(1 - reveal) * 24}px, 0)`;
       statsRef.current.style.pointerEvents = reveal > 0.5 ? 'auto' : 'none';
-      ctrRef.current.textContent = `${(ctrTarget * count).toFixed(1)}%`;
+      counters.forEach(([el, parsed, from, to]) => (el.textContent = formatCount(parsed, easeOut(range(p, from, to)))));
       // Kółko i dopisek rysują się razem z przewijaniem, jak reszta sceny
       const draw = easeInOut(range(p, 0.7, 0.92));
       const write = range(p, 0.84, 0.98);
@@ -198,11 +205,11 @@ const FeedZoom = () => {
             </div>
             <dl className="mt-6 grid grid-cols-2 gap-6 border-t border-ink-700 pt-5">
               <div>
-                <dd className="font-mono text-2xl text-paper">{featuredCase.views}</dd>
+                <dd ref={viewsRef} className="font-mono text-2xl tabular-nums text-paper">{featuredCase.views}</dd>
                 <dt className="mt-1 text-sm text-paper-dim">{t.feed.views}</dt>
               </div>
               <div>
-                <dd className="font-mono text-2xl text-paper">{featuredCase.impressions}</dd>
+                <dd ref={impressionsRef} className="font-mono text-2xl tabular-nums text-paper">{featuredCase.impressions}</dd>
                 <dt className="mt-1 text-sm text-paper-dim">{t.feed.impressions}</dt>
               </div>
             </dl>
