@@ -34,7 +34,6 @@ export const translations = {
       eyebrow: "El feed",
       title: "En un feed lleno, gana la miniatura que se ve primero.",
       caseLabel: "Caso real",
-      note: "33 héroes. Una miniatura.",
       views: "visualizaciones",
       likes: "me gusta",
       live: "En directo desde YouTube",
@@ -73,7 +72,6 @@ export const translations = {
         "Trabajo directamente con cada creador. Sin intermediarios y sin plantillas recicladas: me escribes a mí y te respondo yo.",
         "Si tienes un vídeo que merece más clics, cuéntamelo."
       ],
-      signature: "Kuba",
       captions: ["Valorant", "Overwatch 2", "Vlog"]
     },
     workflow: {
@@ -279,7 +277,6 @@ export const translations = {
       eyebrow: "The feed",
       title: "In a crowded feed, the thumbnail seen first wins.",
       caseLabel: "Real case",
-      note: "33 heroes. One thumbnail.",
       views: "views",
       likes: "likes",
       live: "Live from YouTube",
@@ -318,7 +315,6 @@ export const translations = {
         "I work directly with every creator. No middlemen, no recycled templates: you write to me and I answer.",
         "Got a video that deserves more clicks? Tell me about it."
       ],
-      signature: "Kuba",
       captions: ["Valorant", "Overwatch 2", "Vlog"]
     },
     workflow: {

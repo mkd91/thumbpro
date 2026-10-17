@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { prefersReducedMotion, range, easeInOut, easeOut } from '../lib/motion';
 import { parseCount, formatCount } from '../lib/number';
 import { useVideoStats } from '../lib/youtube';
-import { Note, Scribble } from '../components/Hand';
+import { Scribble } from '../components/Hand';
 
 // Miniatury "konkurencji" w udawanym feedzie (lekkie kopie ze ściany w Hero)
 const feedPool = wallColumns.flat();
@@ -81,7 +81,6 @@ const FeedZoom = () => {
       [likesRef.current, () => valuesRef.current.likes, 0.66, 0.92],
     ];
     const circlePaths = [...statsRef.current.querySelectorAll('.draw')];
-    const note = statsRef.current.querySelector('.write');
     let geo = null;
     let visible = false;
     let frame;
@@ -140,11 +139,9 @@ const FeedZoom = () => {
         const parsed = parseCount(value());
         el.textContent = parsed ? formatCount(parsed, easeOut(range(p, from, to))) : value();
       });
-      // Kółko i dopisek rysują się razem z przewijaniem, jak reszta sceny
+      // Kółko rysuje się razem z przewijaniem, jak reszta sceny
       const draw = easeInOut(range(p, 0.7, 0.92));
-      const write = range(p, 0.84, 0.98);
       circlePaths.forEach((path) => (path.style.strokeDashoffset = `${1 - draw}`));
-      if (note) note.style.clipPath = `inset(-20% ${100 - write * 105}% -20% 0)`;
     };
 
     const tick = () => {
@@ -243,7 +240,6 @@ const FeedZoom = () => {
               {t.feed.watch}
               <ArrowUpRight size={16} />
             </a>
-            <Note className="mt-6 block -rotate-2">{t.feed.note}</Note>
           </div>
           </div>
         </div>

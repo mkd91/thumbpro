@@ -1,6 +1,5 @@
 import React from 'react';
 import { Section } from '../components/UI';
-import { Note, Scribble } from '../components/Hand';
 import { useLanguage } from '../context/LanguageContext';
 
 // Trzy ulubione prace jako polaroidy przyklejone taśmą (po najechaniu się rozsuwają)
@@ -60,12 +59,6 @@ const About = () => {
             {t.about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
-          </div>
-
-          {/* Podpis */}
-          <div data-reveal="draw" style={{ '--d': '300ms' }} className="relative mt-10 inline-block">
-            <Note className="text-[56px] md:text-[64px] text-paper -rotate-3">{t.about.signature}</Note>
-            <Scribble shape="underline" fit="none" className="absolute -bottom-1 left-0 h-3 w-[140%]" strokeWidth={3} />
           </div>
         </div>
       </div>
