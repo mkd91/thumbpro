@@ -82,7 +82,7 @@ export const Scribble = ({ shape, className, strokeWidth = 3, fit = 'meet' }) =>
 
 // Dopisek "długopisem"
 export const Note = ({ children, className }) => (
-  <span className={cn('write inline-block font-hand font-normal normal-case tracking-normal text-[22px] md:text-[26px] leading-[1.05] text-signal', className)}>
+  <span className={cn('write inline-block whitespace-pre-line font-hand font-normal normal-case tracking-normal text-[22px] md:text-[26px] leading-[1.05] text-signal', className)}>
     {children}
   </span>
 );

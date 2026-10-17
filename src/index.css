@@ -4,6 +4,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* --- MOTYWY --- (kanały RGB, żeby działały modyfikatory przezroczystości typu bg-ink/50) */
+:root,
+[data-theme="dark"] {
+  --ink: 12 12 11;
+  --ink-900: 19 19 18;
+  --ink-800: 28 28 26;
+  --ink-700: 42 42 39;
+  --paper: 236 233 226;
+  --paper-dim: 161 158 150;
+  --paper-mute: 107 105 99;
+  --signal: 255 91 31;
+  --hero-shadow: 0 0.04em 0.3em rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --ink: 244 241 234;
+  --ink-900: 255 255 255;
+  --ink-800: 232 228 219;
+  --ink-700: 218 213 202;
+  --paper: 20 20 18;
+  --paper-dim: 94 91 84;
+  --paper-mute: 140 136 127;
+  --signal: 236 74 12;
+  --hero-shadow: none;
+  color-scheme: light;
+}
+
+/* Płynne przejście kolorów tylko w momencie przełączania motywu */
+.theme-switching,
+.theme-switching * {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
+}
+
 html {
   scroll-padding-top: 80px;
 }
@@ -25,7 +59,7 @@ body::after {
 }
 
 ::selection {
-  @apply bg-signal text-ink;
+  @apply bg-signal text-night;
 }
 
 @layer components {
@@ -54,7 +88,7 @@ body::after {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 h-12 text-[15px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-signal text-ink hover:bg-paper;
+    @apply btn bg-signal text-night hover:bg-paper hover:text-ink;
   }
   .btn-ghost {
     @apply btn border border-ink-700 text-paper hover:border-paper;

@@ -8,10 +8,11 @@ export const translations = {
       faq: "FAQ",
       contact: "Pedir miniatura",
       lang: "EN",
-      langLabel: "Switch to English"
+      langLabel: "Switch to English",
+      themeLight: "Modo claro",
+      themeDark: "Modo oscuro"
     },
     hero: {
-      eyebrow: "Diseño de miniaturas · Gaming y vlogs",
       title: ["Miniaturas que", "la gente"],
       highlight: "pulsa",
       scroll: "Desliza",
@@ -35,23 +36,25 @@ export const translations = {
       caseLabel: "Caso real",
       note: "33 héroes. Una miniatura.",
       views: "visualizaciones",
-      impressions: "impresiones",
+      likes: "me gusta",
+      live: "En directo desde YouTube",
       watch: "Ver el vídeo"
     },
     results: {
       eyebrow: "Más resultados",
       title: "Casos reales, números reales.",
-      desc: "Datos de YouTube Studio compartidos por los propios canales.",
+      desc: "CTR de YouTube Studio, compartido por los propios canales.",
+      descLive: "CTR de YouTube Studio, compartido por los canales. Visualizaciones y me gusta, en directo desde YouTube.",
       channel: "Canal",
       views: "Visualizaciones",
       ctr: "CTR",
-      impressions: "Impresiones",
+      likes: "Me gusta",
       watch: "Ver en YouTube"
     },
     portfolio: {
       eyebrow: "Trabajos",
       title: "Portfolio",
-      note: "143 y subiendo",
+      note: "solo las últimas…\n¡hay +5.000!",
       desc: "Una selección de las miniaturas más recientes, por juego.",
       filterAll: "Todo",
       loadMore: "Mostrar más",
@@ -66,7 +69,7 @@ export const translations = {
       eyebrow: "Quién está detrás",
       title: "Hola, soy Kuba.",
       paragraphs: [
-        "Diseño miniaturas desde hace 7 años. Más de 5.000 después, sigo pensando lo mismo: una buena miniatura no es la más bonita, es la que hace que tu dedo pare.",
+        "Tras más de 5.000 miniaturas y 7 años diseñando, sigo pensando lo mismo: una buena miniatura no es la más bonita, es la que hace que tu dedo pare.",
         "Trabajo directamente con cada creador. Sin intermediarios y sin plantillas recicladas: me escribes a mí y te respondo yo.",
         "Si tienes un vídeo que merece más clics, cuéntamelo."
       ],
@@ -83,7 +86,7 @@ export const translations = {
         },
         {
           title: "Diseño",
-          desc: "Recibes la miniatura en 24–48 h, en JPG a 1280×720 lista para subir. Las revisiones están incluidas hasta que te convenza."
+          desc: "Recibes la miniatura en 24–48 h, en JPG a 1920×1080 (Full HD) lista para subir. Las revisiones están incluidas hasta que te convenza."
         },
         {
           title: "Medición",
@@ -191,7 +194,7 @@ export const translations = {
         },
         {
           q: "¿Qué archivos recibo?",
-          a: "Un JPG de alta calidad a 1280×720, optimizado para YouTube. El PSD se puede adquirir aparte en algunos casos."
+          a: "Un JPG de alta calidad en 1920×1080 (Full HD), optimizado para YouTube."
         },
         {
           q: "¿Cómo funciona el plan mensual?",
@@ -250,10 +253,11 @@ export const translations = {
       faq: "FAQ",
       contact: "Order a thumbnail",
       lang: "ES",
-      langLabel: "Cambiar a español"
+      langLabel: "Cambiar a español",
+      themeLight: "Light mode",
+      themeDark: "Dark mode"
     },
     hero: {
-      eyebrow: "Thumbnail design · Gaming & vlogs",
       title: ["Thumbnails", "people"],
       highlight: "click",
       scroll: "Scroll",
@@ -277,23 +281,25 @@ export const translations = {
       caseLabel: "Real case",
       note: "33 heroes. One thumbnail.",
       views: "views",
-      impressions: "impressions",
+      likes: "likes",
+      live: "Live from YouTube",
       watch: "Watch the video"
     },
     results: {
       eyebrow: "More results",
       title: "Real channels, real numbers.",
-      desc: "YouTube Studio data shared by the channels themselves.",
+      desc: "CTR from YouTube Studio, shared by the channels themselves.",
+      descLive: "CTR from YouTube Studio, shared by the channels. Views and likes, live from YouTube.",
       channel: "Channel",
       views: "Views",
       ctr: "CTR",
-      impressions: "Impressions",
+      likes: "Likes",
       watch: "Watch on YouTube"
     },
     portfolio: {
       eyebrow: "Work",
       title: "Portfolio",
-      note: "143 and counting",
+      note: "just the latest…\n5,000+ in total!",
       desc: "A selection of recent thumbnails, by game.",
       filterAll: "All",
       loadMore: "Show more",
@@ -308,7 +314,7 @@ export const translations = {
       eyebrow: "Who's behind it",
       title: "Hi, I'm Kuba.",
       paragraphs: [
-        "I've been designing thumbnails for 7 years. 5,000+ later, I still believe the same thing: a good thumbnail isn't the prettiest one, it's the one that stops your thumb.",
+        "After 5,000+ thumbnails and 7 years of designing, I still believe the same thing: a good thumbnail isn't the prettiest one, it's the one that stops your thumb.",
         "I work directly with every creator. No middlemen, no recycled templates: you write to me and I answer.",
         "Got a video that deserves more clicks? Tell me about it."
       ],
@@ -325,7 +331,7 @@ export const translations = {
         },
         {
           title: "Design",
-          desc: "You get the thumbnail in 24–48h as a 1280×720 JPG, ready to upload. Revisions are included until you're happy."
+          desc: "You get the thumbnail in 24–48h as a 1920×1080 (Full HD) JPG, ready to upload. Revisions are included until you're happy."
         },
         {
           title: "Measure",
@@ -433,7 +439,7 @@ export const translations = {
         },
         {
           q: "What files do I get?",
-          a: "A high-quality 1280×720 JPG optimized for YouTube. The PSD can be purchased separately in some cases."
+          a: "A high-quality 1920×1080 (Full HD) JPG, optimized for YouTube."
         },
         {
           q: "How does the monthly plan work?",

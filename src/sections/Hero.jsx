@@ -156,12 +156,7 @@ const Hero = () => {
         ref={contentRef}
         className="relative z-10 container-site flex h-full flex-col justify-end pb-10 md:pb-14 pt-28 will-change-transform"
       >
-        <p className="eyebrow mb-6 flex items-center gap-3 animate-fade [animation-delay:0.05s]">
-          <span className="inline-block h-2 w-2 rounded-full bg-signal" />
-          {t.hero.eyebrow}
-        </p>
-
-        <h1 className="poster text-[clamp(4.25rem,12.5vw,13.5rem)] [text-shadow:0_0.04em_0.3em_rgba(0,0,0,0.35)]">
+        <h1 className="poster text-[clamp(4.25rem,12.5vw,13.5rem)] [text-shadow:var(--hero-shadow)]">
           <span className="block overflow-hidden pt-[0.06em]">
             <span className="block animate-rise [animation-delay:0.1s]">{t.hero.title[0]}</span>
           </span>
@@ -170,7 +165,7 @@ const Hero = () => {
               <span className="inline-block animate-rise [animation-delay:0.22s]">{t.hero.title[1]}</span>
             </span>{' '}
             <span className="relative inline-block animate-fade [animation-delay:0.55s]">
-              <span className="relative inline-block -rotate-2 bg-signal px-[0.1em] pt-[0.06em] text-ink [text-shadow:none]">
+              <span className="relative inline-block -rotate-2 bg-signal px-[0.1em] pt-[0.06em] text-night [text-shadow:none]">
                 {t.hero.highlight}
               </span>
               <ClickPointer />

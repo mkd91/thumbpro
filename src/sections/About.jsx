@@ -37,7 +37,7 @@ const About = () => {
                 className={`absolute rounded-[3px] bg-[#efece4] p-2.5 pb-11 sm:p-3 sm:pb-14 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.75)] transition-transform duration-700 ease-[cubic-bezier(0.2,0.9,0.1,1)] ${p.className}`}
               >
                 <img src={p.img} alt="" loading="lazy" className="aspect-video w-full object-cover" />
-                <figcaption className="absolute bottom-2.5 left-3.5 sm:bottom-3.5 sm:left-4 font-hand text-xl sm:text-2xl text-ink/80">
+                <figcaption className="absolute bottom-2.5 left-3.5 sm:bottom-3.5 sm:left-4 font-hand text-xl sm:text-2xl text-night/80">
                   {t.about.captions[i]}
                 </figcaption>
                 {/* taśma */}

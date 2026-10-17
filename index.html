@@ -6,6 +6,18 @@
     <title>ThumbPro+ — Miniaturas de YouTube para creadores de gaming</title>
     <meta name="description" content="Diseño de miniaturas de YouTube para creadores de Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Más de 5.000 miniaturas entregadas en 24–48 h." />
     <meta name="theme-color" content="#0c0c0b" />
+    <script>
+      // Motyw przed pierwszym renderem (domyślnie ciemny, zapamiętany wybór ma pierwszeństwo)
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f1ea');
+      })();
+    </script>
     <meta property="og:title" content="ThumbPro+ — Miniaturas de YouTube" />
     <meta property="og:description" content="Miniaturas para creadores de gaming. CTR de hasta 11,2 % en casos reales." />
     <meta property="og:image" content="/projects/casos (3).webp" />

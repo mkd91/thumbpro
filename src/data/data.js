@@ -200,11 +200,13 @@ export const featuredCase = {
   game: "Marvel Rivals",
   img: "/projects/casos (4).webp",
   avatar: "/projects/toniki_avatar.webp",
+  videoId: "VupOdkx5P7o",
   link: "https://www.youtube.com/watch?v=VupOdkx5P7o",
   channel: "Toniki Marvel Rivals",
-  views: "315K",
   ctr: "11.2%",
-  impressions: "2.8M",
+  // Zapasowe wartości (stan z 17.10.2026) – na stronie podmieniane na bieżące z YouTube
+  views: "343K",
+  likes: "10.7K",
 };
 
 // --- CASE STUDIES ---
@@ -214,22 +216,24 @@ export const successCases = [
     title: "No conocía ESTE JUEGO y… ¿ES MEJOR QUE OVERWATCH?",
     game: "Overwatch 2",
     img: "/projects/casos (1).webp",
+    videoId: "v7nEwVLIN6I",
     link: "https://www.youtube.com/watch?v=v7nEwVLIN6I",
     channel: "Toniki",
-    views: "526K",
     ctr: "8.21%",
-    impressions: "5.7M",
+    views: "551K",
+    likes: "26.8K",
   },
   {
     id: 2,
     title: "2 RADIANT vs 5 BRONCES con un JUGADOR VCT INFILTRADO",
     game: "Valorant",
     img: "/projects/casos (3).webp",
+    videoId: "dCkyxe8oR2s",
     link: "https://www.youtube.com/watch?v=dCkyxe8oR2s",
     channel: "Black Valorant en Español",
-    views: "1.1M",
     ctr: "9.3%",
-    impressions: "14.1M",
+    views: "1.3M",
+    likes: "39.5K",
   },
 ];
 

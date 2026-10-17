@@ -52,7 +52,7 @@ const Pricing = () => {
                 <div className="flex items-center justify-between gap-3 min-h-[28px]">
                   <h3 className="text-lg font-semibold">{plan.title}</h3>
                   {popular && (
-                    <span className="-rotate-3 rounded-full bg-signal px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink shadow-[0_6px_14px_-6px_rgba(255,91,31,0.8)]">
+                    <span className="-rotate-3 rounded-full bg-signal px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-night shadow-[0_6px_14px_-6px_rgba(255,91,31,0.8)]">
                       {t.services.popular}
                     </span>
                   )}
@@ -92,8 +92,8 @@ const Pricing = () => {
                   className={cn(
                     "btn group/btn mt-8 w-full transition-colors duration-300",
                     popular
-                      ? "bg-ink text-paper group-hover/spot:bg-signal group-hover/spot:text-ink"
-                      : "border border-ink-700 text-paper group-hover/spot:border-signal group-hover/spot:bg-signal group-hover/spot:text-ink"
+                      ? "bg-ink text-paper group-hover/spot:bg-signal group-hover/spot:text-night"
+                      : "border border-ink-700 text-paper group-hover/spot:border-signal group-hover/spot:bg-signal group-hover/spot:text-night"
                   )}
                 >
                   {plan.btn}

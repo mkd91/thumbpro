@@ -28,11 +28,7 @@ const Portfolio = () => {
   const [activeId, setActiveId] = useState(null); // miniatura "pożyczona" przez podgląd – ukryta w siatce
   const gridRef = useRef(null);
 
-  const categories = useMemo(() => {
-    const counts = {};
-    allProjects.forEach((p) => (counts[p.category] = (counts[p.category] || 0) + 1));
-    return Object.entries(counts);
-  }, []);
+  const categories = useMemo(() => [...new Set(allProjects.map((p) => p.category))], []);
 
   const items = useMemo(
     () => (category === ALL ? interleave(allProjects) : allProjects.filter((p) => p.category === category)),
@@ -50,7 +46,7 @@ const Portfolio = () => {
     setActiveId(null);
   }, []);
 
-  const filters = [[ALL, allProjects.length], ...categories];
+  const filters = [ALL, ...categories];
 
   return (
     <Section id="trabajos" className="border-t border-ink-700">
@@ -60,7 +56,7 @@ const Portfolio = () => {
         {/* FILTRY */}
         <div data-reveal className="-mx-5 md:mx-0 mb-8 overflow-x-auto px-5 md:px-0 [scrollbar-width:none]">
           <div className="flex gap-2 w-max md:w-auto md:flex-wrap" role="tablist">
-            {filters.map(([cat, count]) => {
+            {filters.map((cat) => {
               const active = category === cat;
               return (
                 <button
@@ -69,16 +65,13 @@ const Portfolio = () => {
                   aria-selected={active}
                   onClick={() => selectCategory(cat)}
                   className={cn(
-                    "h-10 rounded-full border px-4 text-[14px] whitespace-nowrap transition-colors duration-300",
+                    "h-10 rounded-full border px-5 text-[14px] whitespace-nowrap transition-colors duration-300",
                     active
-                      ? "border-paper bg-paper text-ink"
+                      ? "border-signal bg-signal font-semibold text-night shadow-[0_8px_24px_-10px_rgb(var(--signal))]"
                       : "border-ink-700 text-paper-dim hover:border-paper-mute hover:text-paper"
                   )}
                 >
                   {cat === ALL ? t.portfolio.filterAll : cat}
-                  <span className={cn("ml-2 font-mono text-[11px]", active ? "text-ink/60" : "text-paper-mute")}>
-                    {count}
-                  </span>
                 </button>
               );
             })}

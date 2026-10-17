@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { cn } from './UI';
 import { useLanguage } from '../context/LanguageContext';
 import { lockScroll } from '../lib/motion';
+import { getTheme, setTheme } from '../lib/theme';
 
 export const Wordmark = ({ className }) => (
   <span className={cn("display text-[22px] leading-none tracking-[-0.04em]", className)}>
@@ -12,6 +13,15 @@ export const Wordmark = ({ className }) => (
 
 const Navbar = () => {
   const { toggleLanguage, t } = useLanguage();
+  const [theme, setThemeState] = useState(getTheme);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    setThemeState(next);
+  };
+  const themeLabel = theme === 'dark' ? t.nav.themeLight : t.nav.themeDark;
+  const ThemeIcon = theme === 'dark' ? Sun : Moon;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -83,6 +93,15 @@ const Navbar = () => {
             {t.nav.lang}
           </button>
 
+          <button
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="-mx-1 grid h-9 w-9 place-items-center rounded-full text-paper-dim hover:text-paper hover:bg-ink-800 transition-colors"
+          >
+            <ThemeIcon size={17} />
+          </button>
+
           <a href="#contacto" className="btn-primary h-10 px-5 text-[14px]">
             {t.nav.contact}
           </a>
@@ -121,6 +140,9 @@ const Navbar = () => {
               className="btn-ghost font-mono text-[13px]"
             >
               {t.nav.lang}
+            </button>
+            <button onClick={toggleTheme} aria-label={themeLabel} className="btn-ghost w-12 px-0">
+              <ThemeIcon size={18} />
             </button>
             <a href="#contacto" onClick={() => setIsOpen(false)} className="btn-primary flex-1">
               {t.nav.contact}

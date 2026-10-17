@@ -1,24 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
+      // Kolory z motywu (zmienne CSS w index.css) – same przełączają się między trybem ciemnym i jasnym
       colors: {
         ink: {
-          DEFAULT: "#0c0c0b", // tło
-          900: "#131312",     // karty / panele
-          800: "#1c1c1a",
-          700: "#2a2a27",     // linie
+          DEFAULT: "rgb(var(--ink) / <alpha-value>)",         // tło
+          900: "rgb(var(--ink-900) / <alpha-value>)",         // karty / panele
+          800: "rgb(var(--ink-800) / <alpha-value>)",
+          700: "rgb(var(--ink-700) / <alpha-value>)",         // linie
         },
         paper: {
-          DEFAULT: "#ece9e2", // główny tekst
-          dim: "#a19e96",     // tekst pomocniczy
-          mute: "#6b6963",
+          DEFAULT: "rgb(var(--paper) / <alpha-value>)",       // główny tekst
+          dim: "rgb(var(--paper-dim) / <alpha-value>)",       // tekst pomocniczy
+          mute: "rgb(var(--paper-mute) / <alpha-value>)",
         },
-        signal: "#ff5b1f",    // jedyny kolor akcentu
+        signal: "rgb(var(--signal) / <alpha-value>)",        // jedyny kolor akcentu
+        night: "#0c0c0b",                                     // stały ciemny (tekst na pomarańczowym)
       },
       fontFamily: {
         sans: ['Archivo', 'system-ui', 'sans-serif'],
