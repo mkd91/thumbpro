@@ -42,6 +42,9 @@ export const scrollToId = (id) => {
 };
 
 export const lockScroll = (locked) => {
+  // Na Windowsie pasek przewijania zajmuje miejsce – rekompensujemy go, żeby strona nie skakała
+  const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.paddingRight = locked && scrollbar > 0 ? `${scrollbar}px` : '';
   document.body.style.overflow = locked ? 'hidden' : '';
   if (lenis) locked ? lenis.stop() : lenis.start();
 };

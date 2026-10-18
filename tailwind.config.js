@@ -76,6 +76,9 @@ export default {
         'swap-out-prev': {
           to: { opacity: '0', transform: 'translateX(6%) scale(0.98)' },
         },
+        // Poświata (tryb ambientowy) w podglądzie
+        'ambient-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'ambient-out': { from: { opacity: '1' }, to: { opacity: '0' } },
       },
       animation: {
         column: 'column 60s linear infinite',
@@ -88,6 +91,8 @@ export default {
         'swap-in-prev': 'swap-in-prev 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
         'swap-out-next': 'swap-out-next 0.45s ease both',
         'swap-out-prev': 'swap-out-prev 0.45s ease both',
+        'ambient-in': 'ambient-in 0.9s ease both',
+        'ambient-out': 'ambient-out 0.9s ease both',
       },
     },
   },
