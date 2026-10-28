@@ -9,6 +9,8 @@ import { Scribble } from '../components/Hand';
 
 // Miniatury "konkurencji" w udawanym feedzie (lekkie kopie ze ściany w Hero)
 const feedPool = wallColumns.flat();
+// CTR jest prywatny – jeśli go nie mamy, główną liczbą w kółku są wyświetlenia na żywo
+const hasCtr = Boolean(featuredCase.ctr);
 
 const FeedCard = ({ src, featured, thumbRef, metaRef }) => (
   <div className="feed-card min-w-0">
@@ -76,10 +78,10 @@ const FeedZoom = () => {
     const others = [...grid.querySelectorAll('.feed-card')].filter((_, i) => i !== centerIndex);
     // Liczby, które rosną od zera razem z przewijaniem
     const counters = [
-      [ctrRef.current, () => featuredCase.ctr, 0.62, 0.88],
+      [ctrRef.current, () => (hasCtr ? featuredCase.ctr : valuesRef.current.views), 0.62, 0.88],
       [viewsRef.current, () => valuesRef.current.views, 0.64, 0.9],
       [likesRef.current, () => valuesRef.current.likes, 0.66, 0.92],
-    ];
+    ].filter(([el]) => el);
     const circlePaths = [...statsRef.current.querySelectorAll('.draw')];
     let geo = null;
     let visible = false;
@@ -124,8 +126,8 @@ const FeedZoom = () => {
       const scale = 1 + (geo.scale - 1) * zoom;
       grid.style.transform = `translate3d(${geo.dx * zoom}px, ${geo.dy * zoom}px, 0) scale(${scale})`;
       others.forEach((el) => {
-        el.style.opacity = `${1 - dim * 0.75 - zoom * 0.25}`;
-        el.style.filter = `grayscale(${dim}) brightness(${1 - dim * 0.4})`;
+        el.style.opacity = `${0.55 - dim * 0.35 - zoom * 0.2}`;
+        el.style.filter = `grayscale(${0.35 + dim * 0.65}) brightness(${0.85 - dim * 0.25})`;
       });
       // Cień liczony "przed skalowaniem", żeby po powiększeniu miał stałą wielkość na ekranie
       thumbRef.current.style.boxShadow = `0 0 0 ${1.5 * dim}px #ff5b1f, 0 ${30 / scale}px ${80 / scale}px ${-20 / scale}px rgba(0,0,0,${0.55 * dim})`;
@@ -207,19 +209,21 @@ const FeedZoom = () => {
             <p className="eyebrow">
               {t.feed.caseLabel} · {featuredCase.game}
             </p>
-            <p className="mt-4 eyebrow text-paper">CTR</p>
-            <div className="relative mt-1 inline-block">
+            <p className="mt-4 eyebrow text-paper">{hasCtr ? 'CTR' : t.results.views}</p>
+            <div className="relative mt-8 inline-block">
               <p ref={ctrRef} className="poster text-signal text-[clamp(5rem,9vw,9rem)]">
-                {featuredCase.ctr}
+                {hasCtr ? featuredCase.ctr : live.views}
               </p>
               {/* "czerwone kółko" jak na miniaturze */}
               <Scribble shape="circle" fit="none" className="absolute left-[-14%] top-[-22%] h-[144%] w-[128%] text-paper" strokeWidth={3} />
             </div>
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-ink-700 pt-5">
-              <div>
-                <dd ref={viewsRef} className="font-mono text-2xl tabular-nums text-paper">{live.views}</dd>
-                <dt className="mt-1 text-sm text-paper-dim">{t.feed.views}</dt>
-              </div>
+              {hasCtr && (
+                <div>
+                  <dd ref={viewsRef} className="font-mono text-2xl tabular-nums text-paper">{live.views}</dd>
+                  <dt className="mt-1 text-sm text-paper-dim">{t.feed.views}</dt>
+                </div>
+              )}
               <div>
                 <dd ref={likesRef} className="font-mono text-2xl tabular-nums text-paper">{live.likes}</dd>
                 <dt className="mt-1 text-sm text-paper-dim">{t.feed.likes}</dt>

@@ -34,11 +34,11 @@ const ResultCard = ({ item, index, t }) => {
         <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-6 border-t border-ink-700 pt-6">
           <div>
             <p className="eyebrow">{t.results.ctr}</p>
-            <p className="poster mt-2 text-signal text-[clamp(4rem,7vw,6.5rem)]">
+            <p className="poster mt-2 text-signal text-[clamp(3.75rem,5.5vw,5.5rem)]">
               <CountUp value={item.ctr} />
             </p>
           </div>
-          <dl className="flex gap-8">
+          <dl className="flex gap-6">
             <div>
               <dd className="font-mono text-xl md:text-2xl tabular-nums text-paper">
                 <CountUp value={stats.views} duration={1800} />
@@ -70,7 +70,6 @@ const ResultCard = ({ item, index, t }) => {
 
 const Results = () => {
   const { t } = useLanguage();
-  const { live } = useVideoStats(successCases[0]);
 
   return (
     <Section id="casos" className="pt-8 md:pt-16">
@@ -78,10 +77,10 @@ const Results = () => {
         <SectionHeader
           eyebrow={t.results.eyebrow}
           title={t.results.title}
-          desc={live ? t.results.descLive : t.results.desc}
+          desc={t.results.desc}
         />
 
-        <ol className="grid gap-4 md:gap-5 lg:grid-cols-2">
+        <ol className="grid gap-4 md:gap-5 md:grid-cols-2 xl:grid-cols-3">
           {successCases.map((item, i) => (
             <ResultCard key={item.id} item={item} index={i} t={t} />
           ))}

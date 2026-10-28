@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, ReceiptText } from 'lucide-react';
 import { Section, SectionHeader, SpotlightCard, cn } from '../components/UI';
 import { Note, Scribble } from '../components/Hand';
 import { useLanguage } from '../context/LanguageContext';
@@ -52,7 +52,7 @@ const Pricing = () => {
                 <div className="flex items-center justify-between gap-3 min-h-[28px]">
                   <h3 className="text-lg font-semibold">{plan.title}</h3>
                   {popular && (
-                    <span className="-rotate-3 rounded-full bg-signal px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-night shadow-[0_6px_14px_-6px_rgba(255,91,31,0.8)]">
+                    <span className="-rotate-3 whitespace-nowrap rounded-full bg-signal px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-night shadow-[0_6px_14px_-6px_rgba(255,91,31,0.8)]">
                       {t.services.popular}
                     </span>
                   )}
@@ -63,7 +63,7 @@ const Pricing = () => {
                 </p>
 
                 <p className="mt-8 flex items-baseline gap-2">
-                  <span className="display text-5xl">{plan.price}</span>
+                  <span className={cn("display", plan.price.length > 9 ? "text-[34px]" : "text-5xl")}>{plan.price}</span>
                   {plan.monthly && (
                     <span className={cn("text-sm", popular ? "text-ink/60" : "text-paper-mute")}>
                       {t.services.perMonth}
@@ -107,6 +107,11 @@ const Pricing = () => {
             );
           })}
         </div>
+
+        <p data-reveal className="mt-8 flex items-center justify-center gap-2.5 text-[15px] text-paper-dim">
+          <ReceiptText size={18} className="text-signal" />
+          {t.services.invoice}
+        </p>
       </div>
     </Section>
   );

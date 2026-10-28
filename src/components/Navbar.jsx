@@ -4,6 +4,7 @@ import { cn } from './UI';
 import { useLanguage } from '../context/LanguageContext';
 import { lockScroll } from '../lib/motion';
 import { getTheme, setTheme } from '../lib/theme';
+import LanguageSwitch from './LanguageSwitch';
 
 export const Wordmark = ({ className }) => (
   <span className={cn("display text-[22px] leading-none tracking-[-0.04em]", className)}>
@@ -12,7 +13,7 @@ export const Wordmark = ({ className }) => (
 );
 
 const Navbar = () => {
-  const { toggleLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const [theme, setThemeState] = useState(getTheme);
 
   const toggleTheme = () => {
@@ -68,7 +69,7 @@ const Navbar = () => {
           <Wordmark />
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           <ul className="flex items-center gap-7">
             {links.map((link) => (
               <li key={link.id}>
@@ -85,13 +86,7 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <button
-            onClick={toggleLanguage}
-            aria-label={t.nav.langLabel}
-            className="font-mono text-[12px] tracking-wider text-paper-dim hover:text-paper transition-colors"
-          >
-            {t.nav.lang}
-          </button>
+          <LanguageSwitch />
 
           <button
             onClick={toggleTheme}
@@ -109,7 +104,7 @@ const Navbar = () => {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden -mr-2 p-2 text-paper"
+          className="lg:hidden -mr-2 p-2 text-paper"
           aria-label="Menu"
           aria-expanded={isOpen}
         >
@@ -119,7 +114,7 @@ const Navbar = () => {
 
       {/* MENU MOBILNE */}
       {isOpen && (
-        <div className="md:hidden h-[calc(100dvh-64px)] bg-ink container-site flex flex-col pt-8 pb-10">
+        <div className="lg:hidden h-[calc(100dvh-64px)] bg-ink container-site flex flex-col pt-8 pb-10">
           <ul className="flex flex-col">
             {links.map((link) => (
               <li key={link.id} className="border-b border-ink-700">
@@ -133,18 +128,14 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <div className="mt-auto flex items-center justify-between gap-4">
-            <button
-              onClick={toggleLanguage}
-              aria-label={t.nav.langLabel}
-              className="btn-ghost font-mono text-[13px]"
-            >
-              {t.nav.lang}
-            </button>
-            <button onClick={toggleTheme} aria-label={themeLabel} className="btn-ghost w-12 px-0">
-              <ThemeIcon size={18} />
-            </button>
-            <a href="#contacto" onClick={() => setIsOpen(false)} className="btn-primary flex-1">
+          <div className="mt-auto space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <LanguageSwitch />
+              <button onClick={toggleTheme} aria-label={themeLabel} className="btn-ghost w-12 px-0">
+                <ThemeIcon size={18} />
+              </button>
+            </div>
+            <a href="#contacto" onClick={() => setIsOpen(false)} className="btn-primary w-full">
               {t.nav.contact}
             </a>
           </div>

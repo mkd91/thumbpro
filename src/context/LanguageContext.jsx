@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { translations } from '../data/translations';
+import { LANGUAGES, translations } from '../data/translations';
 
 const LanguageContext = createContext();
+const CODES = LANGUAGES.map((l) => l.code);
 
 const initialLanguage = () => {
   try {
     const saved = localStorage.getItem('lang');
-    if (saved === 'es' || saved === 'en') return saved;
+    if (CODES.includes(saved)) return saved;
   } catch {
     // brak dostępu do localStorage – zostajemy przy domyślnym
   }
@@ -14,10 +15,11 @@ const initialLanguage = () => {
 };
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState(initialLanguage);
+  const [language, setLanguageState] = useState(initialLanguage);
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = translations[language].meta.title;
     try {
       localStorage.setItem('lang', language);
     } catch {
@@ -25,14 +27,12 @@ export const LanguageProvider = ({ children }) => {
     }
   }, [language]);
 
-  const toggleLanguage = () => {
-    setLanguage((prev) => (prev === 'es' ? 'en' : 'es'));
-  };
+  const setLanguage = (code) => CODES.includes(code) && setLanguageState(code);
 
   const t = translations[language];
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}
     </LanguageContext.Provider>
   );

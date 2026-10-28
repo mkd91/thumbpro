@@ -196,21 +196,34 @@ export const allProjects = [
 
 // --- WYRÓŻNIONY CASE (scena "feed") ---
 export const featuredCase = {
-  title: "TODOS LOS HÉROES de MARVEL RIVALS EXPLICADOS (33 HÉROES)",
-  game: "Marvel Rivals",
-  img: "/projects/casos (4).webp",
-  avatar: "/projects/toniki_avatar.webp",
-  videoId: "VupOdkx5P7o",
-  link: "https://www.youtube.com/watch?v=VupOdkx5P7o",
-  channel: "Toniki Marvel Rivals",
-  ctr: "11.2%",
-  // Zapasowe wartości (stan z 17.10.2026) – na stronie podmieniane na bieżące z YouTube
-  views: "343K",
-  likes: "10.7K",
+  title: "SI CRUZAS LA LÍNEA GANAS 100€",
+  game: "Valorant",
+  img: "/projects/feed-valorant.webp",
+  avatar: "/projects/black.webp",
+  videoId: "VWx8QlHNFNI",
+  link: "https://www.youtube.com/watch?v=VWx8QlHNFNI",
+  channel: "Black Valorant en Español",
+  // CTR jest prywatny (YouTube Studio kanału) – wpisz np. "9.8%". Bez niego scena pokazuje wyświetlenia.
+  ctr: null,
+  // Zapasowe wartości (stan z 28.10.2026) – na stronie podmieniane na bieżące z YouTube
+  views: "407K",
+  likes: "21K",
 };
 
 // --- CASE STUDIES ---
 export const successCases = [
+  {
+    id: 3,
+    title: "TODOS LOS HÉROES de MARVEL RIVALS EXPLICADOS (33 HÉROES)",
+    game: "Marvel Rivals",
+    img: "/projects/casos (4).webp",
+    videoId: "VupOdkx5P7o",
+    link: "https://www.youtube.com/watch?v=VupOdkx5P7o",
+    channel: "Toniki Marvel Rivals",
+    ctr: "11.2%",
+    views: "344K",
+    likes: "10.7K",
+  },
   {
     id: 1,
     title: "No conocía ESTE JUEGO y… ¿ES MEJOR QUE OVERWATCH?",

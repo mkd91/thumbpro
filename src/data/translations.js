@@ -1,22 +1,30 @@
+// Teksty strony w trzech językach. Między liczbą a jednostką (24–48 h, 650 zł) jest twarda spacja, żeby się nie rozdzielały.
+export const LANGUAGES = [
+  { code: 'es', label: 'ES' },
+  { code: 'en', label: 'EN' },
+  { code: 'pl', label: 'PL' },
+];
+
 export const translations = {
-  // --- HISZPAŃSKI (ES) ---
+  // --- HISZPAŃSKI (ES) – język główny ---
   es: {
+    meta: {
+      title: "ThumbPro+ — Miniaturas de YouTube para creadores de gaming"
+    },
     nav: {
       work: "Trabajos",
       results: "Resultados",
       pricing: "Precios",
       faq: "FAQ",
       contact: "Pedir miniatura",
-      lang: "EN",
-      langLabel: "Switch to English",
+      langName: "Idioma",
       themeLight: "Modo claro",
       themeDark: "Modo oscuro"
     },
     hero: {
-      title: ["Miniaturas que", "la gente"],
-      highlight: "pulsa",
-      scroll: "Desliza",
-      desc: "Diseño miniaturas de YouTube para creadores de Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Entrega en 24–48 h y un CTR de hasta el 11,2 % en vídeos reales.",
+      title: ["Miniaturas", "que hacen"],
+      highlight: "click",
+      desc: "Diseño miniaturas de YouTube para creadores de Valorant, Overwatch 2, Marvel Rivals y vlogs. Diseños de alto impacto, entregas en 24–48 h y soporte para publicaciones de última hora.",
       btnPrimary: "Pedir miniatura",
       btnSecondary: "Ver trabajos",
       note: "todas estas las hice yo"
@@ -42,8 +50,7 @@ export const translations = {
     results: {
       eyebrow: "Más resultados",
       title: "Casos reales, números reales.",
-      desc: "CTR de YouTube Studio, compartido por los propios canales.",
-      descLive: "CTR de YouTube Studio, compartido por los canales. Visualizaciones y me gusta, en directo desde YouTube.",
+      desc: "CTR, visualizaciones y me gustas en tiempo real desde YouTube Studio.",
       channel: "Canal",
       views: "Visualizaciones",
       ctr: "CTR",
@@ -99,6 +106,7 @@ export const translations = {
       note: "el que más me piden",
       popular: "El más elegido",
       perMonth: "/ mes",
+      invoice: "Emito factura en todos los pedidos.",
       starter: {
         title: "Starter",
         price: "€150",
@@ -181,6 +189,11 @@ export const translations = {
       title: "Lo que todos me preguntan",
       desc: "¿No encuentras tu respuesta?",
       descLink: "Escríbeme.",
+      invoice: {
+        badge: "Factura",
+        title: "¿Necesitas factura?",
+        text: "Sí, emito factura en todos los pedidos. Solo indícame tus datos de facturación al hacer el encargo."
+      },
       questions: [
         {
           q: "¿Cuánto tarda un pedido?",
@@ -216,6 +229,7 @@ export const translations = {
       checklist: [
         "Respuesta en menos de 24 h",
         "Presupuesto sin compromiso",
+        "Factura en todos los pedidos",
         "Entrega en 24–48 h"
       ],
       form: {
@@ -244,22 +258,23 @@ export const translations = {
 
   // --- ANGIELSKI (EN) ---
   en: {
+    meta: {
+      title: "ThumbPro+ — YouTube thumbnails for gaming creators"
+    },
     nav: {
       work: "Work",
       results: "Results",
       pricing: "Pricing",
       faq: "FAQ",
       contact: "Order a thumbnail",
-      lang: "ES",
-      langLabel: "Cambiar a español",
+      langName: "Language",
       themeLight: "Light mode",
       themeDark: "Dark mode"
     },
     hero: {
-      title: ["Thumbnails", "people"],
-      highlight: "click",
-      scroll: "Scroll",
-      desc: "I design YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, CS2 and vlog creators. Delivered in 24–48h, with up to 11.2% CTR on real videos.",
+      title: ["Thumbnails", "that get"],
+      highlight: "clicks",
+      desc: "I design YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals and vlog creators. High-impact designs, 24–48h delivery and support for last-minute uploads.",
       btnPrimary: "Order a thumbnail",
       btnSecondary: "See the work",
       note: "I made every one of these"
@@ -285,8 +300,7 @@ export const translations = {
     results: {
       eyebrow: "More results",
       title: "Real channels, real numbers.",
-      desc: "CTR from YouTube Studio, shared by the channels themselves.",
-      descLive: "CTR from YouTube Studio, shared by the channels. Views and likes, live from YouTube.",
+      desc: "CTR, views and likes in real time from YouTube Studio.",
       channel: "Channel",
       views: "Views",
       ctr: "CTR",
@@ -342,6 +356,7 @@ export const translations = {
       note: "the one most people pick",
       popular: "Most chosen",
       perMonth: "/ month",
+      invoice: "I issue an invoice for every order.",
       starter: {
         title: "Starter",
         price: "$175",
@@ -424,6 +439,11 @@ export const translations = {
       title: "What everyone asks me",
       desc: "Can't find your answer?",
       descLink: "Write to me.",
+      invoice: {
+        badge: "Invoice",
+        title: "Need an invoice?",
+        text: "Yes, I issue an invoice for every order. Just send me your billing details when you place it."
+      },
       questions: [
         {
           q: "How long does an order take?",
@@ -459,6 +479,7 @@ export const translations = {
       checklist: [
         "Reply within 24h",
         "Free, no-obligation quote",
+        "Invoice for every order",
         "24–48h delivery"
       ],
       form: {
@@ -482,6 +503,256 @@ export const translations = {
       cta: "Let's talk",
       thanks: "Thanks for scrolling this far.",
       top: "Back to top"
+    }
+  },
+
+  // --- POLSKI (PL) ---
+  pl: {
+    meta: {
+      title: "ThumbPro+ — Miniatury na YouTube dla twórców gamingowych"
+    },
+    nav: {
+      work: "Prace",
+      results: "Wyniki",
+      pricing: "Cennik",
+      faq: "FAQ",
+      contact: "Zamów miniaturę",
+      langName: "Język",
+      themeLight: "Tryb jasny",
+      themeDark: "Tryb ciemny"
+    },
+    hero: {
+      title: ["Miniatury,", "w które się"],
+      highlight: "klika",
+      desc: "Projektuję miniatury na YouTube dla twórców Valoranta, Overwatcha 2, Marvel Rivals i vlogów. Projekty, które przyciągają wzrok, realizacja w 24–48 h i wsparcie przy publikacjach na ostatnią chwilę.",
+      btnPrimary: "Zamów miniaturę",
+      btnSecondary: "Zobacz prace",
+      note: "każdą z nich zrobiłem ja"
+    },
+    stats: {
+      thumbnails: "dostarczonych miniatur",
+      clients: "obsłużonych twórców",
+      years: "lat projektowania",
+      delivery: "czas realizacji"
+    },
+    clients: {
+      label: "Zaufali mi"
+    },
+    feed: {
+      eyebrow: "Feed",
+      title: "W zatłoczonym feedzie wygrywa miniatura, którą widać pierwszą.",
+      caseLabel: "Prawdziwy przypadek",
+      views: "wyświetlenia",
+      likes: "polubienia",
+      live: "Na żywo z YouTube",
+      watch: "Zobacz film"
+    },
+    results: {
+      eyebrow: "Więcej wyników",
+      title: "Prawdziwe kanały, prawdziwe liczby.",
+      desc: "CTR, wyświetlenia i polubienia w czasie rzeczywistym z YouTube Studio.",
+      channel: "Kanał",
+      views: "Wyświetlenia",
+      ctr: "CTR",
+      likes: "Polubienia",
+      watch: "Zobacz na YouTube"
+    },
+    portfolio: {
+      eyebrow: "Prace",
+      title: "Portfolio",
+      note: "tylko te najnowsze…\nłącznie ponad 5000!",
+      desc: "Wybór najnowszych miniatur, podzielonych według gier.",
+      filterAll: "Wszystkie",
+      loadMore: "Pokaż więcej",
+      showing: "Widać",
+      of: "z",
+      open: "Powiększ",
+      close: "Zamknij",
+      prev: "Poprzednia",
+      next: "Następna"
+    },
+    about: {
+      eyebrow: "Kto za tym stoi",
+      title: "Cześć, jestem Kuba.",
+      paragraphs: [
+        "Po ponad 5000 miniatur i 7 latach projektowania wciąż uważam to samo: dobra miniatura to nie ta najładniejsza, tylko ta, przy której zatrzymujesz kciuk.",
+        "Pracuję bezpośrednio z każdym twórcą. Bez pośredników i bez gotowych szablonów: piszesz do mnie i odpowiadam ja.",
+        "Masz film, który zasługuje na więcej kliknięć? Napisz do mnie."
+      ],
+      captions: ["Valorant", "Overwatch 2", "Vlog"]
+    },
+    workflow: {
+      eyebrow: "Proces",
+      title: "Jak powstaje miniatura",
+      steps: [
+        {
+          title: "Brief",
+          desc: "Wysyłasz mi tytuł, pomysł na film i zrzuty ekranu lub zdjęcia, które chcesz wykorzystać. Jeśli kanał ma już swój styl, trzymam się go. Jeśli nie, ustalimy go razem."
+        },
+        {
+          title: "Projekt",
+          desc: "Miniaturę dostajesz w 24–48 h jako JPG w 1920×1080 (Full HD), gotową do wgrania. Poprawki są w cenie, aż wszystko będzie Ci pasować."
+        },
+        {
+          title: "Pomiar",
+          desc: "Po publikacji filmu sprawdzamy CTR. To, co działa, powtarzamy. To, co nie działa, poprawiamy w kolejnej miniaturze."
+        }
+      ]
+    },
+    services: {
+      eyebrow: "Cennik",
+      title: "Ile to kosztuje",
+      desc: "Stałe ceny, bez zobowiązań. Potrzebujesz czegoś innego? Napisz do mnie.",
+      note: "ten biorą najczęściej",
+      popular: "Najpopularniejszy",
+      perMonth: "/ mies.",
+      invoice: "Do każdego zamówienia wystawiam fakturę.",
+      starter: {
+        title: "Starter",
+        price: "650 zł",
+        desc: "Na pojedyncze filmy albo żeby sprawdzić mój styl.",
+        btn: "Wybieram Starter",
+        features: [
+          "5 miniatur",
+          "Realizacja w 48 h",
+          "Poprawki w cenie",
+          "Wsparcie mailowe"
+        ]
+      },
+      growth: {
+        title: "Growth",
+        price: "1190 zł",
+        monthly: true,
+        desc: "Dla twórców, którzy publikują co tydzień.",
+        btn: "Wybieram Growth",
+        features: [
+          "10 miniatur miesięcznie",
+          "Realizacja w 24–48 h",
+          "Feedback i poprawki",
+          "Analiza tytułu i treści",
+          "Testy A/B (do 3)",
+          "Priorytetowe wsparcie"
+        ]
+      },
+      studio: {
+        title: "Studio",
+        price: "3190 zł",
+        monthly: true,
+        desc: "Pełna obsługa dla profesjonalnych kanałów.",
+        btn: "Wybieram Studio",
+        features: [
+          "30 miniatur miesięcznie",
+          "Realizacja w 24–48 h",
+          "Feedback i poprawki",
+          "Pełna analiza treści",
+          "Testy A/B w cenie",
+          "Dedykowane wsparcie projektowe"
+        ]
+      },
+      sub: {
+        title: "ThumbPro+",
+        price: "Indywidualnie",
+        desc: "Dla kanałów, które chcą rosnąć bez ograniczeń.",
+        btn: "Zapytaj",
+        features: [
+          "Nielimitowane miniatury",
+          "Najwyższy priorytet, realizacja w 24 h",
+          "Logo i branding kanału",
+          "Własny landing page",
+          "Bezpośredni kontakt"
+        ]
+      }
+    },
+    testimonials: {
+      eyebrow: "Opinie",
+      title: "Mówią *oni*, nie ja",
+      reviews: [
+        {
+          name: "StarWraith",
+          role: "Streamer i YouTuber",
+          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli."
+        },
+        {
+          name: "Toniki",
+          role: "Streamer i YouTuber",
+          text: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja. Zawsze zaangażowany, nigdy nie zawalił żadnego zamówienia. Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo."
+        },
+        {
+          name: "Black Valorant en Español",
+          role: "YouTuber i streamer",
+          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł."
+        }
+      ]
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "O to pytają wszyscy",
+      desc: "Nie ma tu Twojego pytania?",
+      descLink: "Napisz do mnie.",
+      invoice: {
+        badge: "Faktura",
+        title: "Potrzebujesz faktury?",
+        text: "Tak, do każdego zamówienia wystawiam fakturę. Podaj tylko dane do faktury przy składaniu zamówienia."
+      },
+      questions: [
+        {
+          q: "Ile trwa realizacja zamówienia?",
+          a: "Od 24 do 48 godzin od momentu, gdy mam wszystkie materiały, zależnie od złożoności miniatury."
+        },
+        {
+          q: "Czy mogę poprosić o poprawki?",
+          a: "Tak. Wszystkie pakiety obejmują poprawki bez dodatkowych kosztów."
+        },
+        {
+          q: "Jakie pliki dostanę?",
+          a: "JPG w wysokiej jakości, 1920×1080 (Full HD), zoptymalizowany pod YouTube."
+        },
+        {
+          q: "Jak działa pakiet miesięczny?",
+          a: "Zamawiasz miniatury w miarę potrzeb w ciągu miesiąca, a ja realizuję je priorytetowo. Możesz zrezygnować w dowolnym momencie."
+        },
+        {
+          q: "Dopasujesz się do stylu mojego kanału?",
+          a: "Zawsze. Każda miniatura wychodzi od identyfikacji wizualnej Twojego kanału. Potrzebuję tylko Twoich pomysłów i inspiracji."
+        },
+        {
+          q: "Jakie formy płatności akceptujesz?",
+          a: "Przelew bankowy, PayPal i kartę."
+        }
+      ]
+    },
+    contact: {
+      eyebrow: "Kontakt",
+      title: "Opowiedz mi o swoim następnym filmie.",
+      note: "czytam to sam, nie bot",
+      desc: "Odpowiadam w ciągu 24 godzin. Napisz, jaki to kanał, jakie treści tworzysz i ile miniatur potrzebujesz.",
+      checklist: [
+        "Odpowiedź w ciągu 24 h",
+        "Wycena bez zobowiązań",
+        "Faktura do każdego zamówienia",
+        "Realizacja w 24–48 h"
+      ],
+      form: {
+        name: "Imię lub kanał",
+        namePlaceholder: "Twoje imię lub @kanał",
+        email: "E-mail",
+        emailPlaceholder: "ty@email.com",
+        message: "Wiadomość",
+        messagePlaceholder: "Link do kanału, pomysł na film, ile miniatur…",
+        btn: "Wyślij wiadomość",
+        sending: "Wysyłanie…",
+        success: "Wiadomość wysłana. Odpowiem w ciągu 24 h.",
+        error: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+        connError: "Błąd połączenia. Sprawdź internet i spróbuj ponownie.",
+        prefill: (pkg) => `Cześć, interesuje mnie pakiet ${pkg}. Mój kanał: `
+      },
+      disclaimer: "Wysyłając formularz, zgadzasz się, że użyję Twoich danych tylko po to, żeby Ci odpowiedzieć."
+    },
+    footer: {
+      rights: "Wszelkie prawa zastrzeżone.",
+      cta: "Pogadajmy?",
+      thanks: "Dzięki za przewinięcie aż tutaj.",
+      top: "Do góry"
     }
   }
 };
