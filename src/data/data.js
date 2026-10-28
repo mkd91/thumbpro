@@ -89,8 +89,6 @@ export const allProjects = [
   { id: 46, img: "/projects/valorant (46).webp", category: "Valorant" },
   { id: 47, img: "/projects/valorant (47).webp", category: "Valorant" },
   { id: 48, img: "/projects/valorant (48).webp", category: "Valorant" },
-  { id: 49, img: "/projects/valorant (49).webp", category: "Valorant" },
-  { id: 50, img: "/projects/valorant (50).webp", category: "Valorant" },
 
   // --- OVERWATCH 2 (42 sztuki: ID 51-92) ---
   { id: 51, img: "/projects/ow2 (1).webp", category: "Overwatch 2" },
@@ -133,8 +131,6 @@ export const allProjects = [
   { id: 88, img: "/projects/ow2 (38).webp", category: "Overwatch 2" },
   { id: 89, img: "/projects/ow2 (39).webp", category: "Overwatch 2" },
   { id: 90, img: "/projects/ow2 (40).webp", category: "Overwatch 2" },
-  { id: 91, img: "/projects/ow2 (41).webp", category: "Overwatch 2" },
-  { id: 92, img: "/projects/ow2 (42).webp", category: "Overwatch 2" },
 
   // --- MARVEL RIVALS (29 sztuk: ID 93-121) ---
   { id: 93, img: "/projects/mvr (1).webp", category: "Marvel Rivals" },
@@ -257,7 +253,7 @@ const wall = [
   "ow2-11", "valorant-15", "mvr-10", "csgo-5", "valorant-18", "ow2-15", "mvr-15",
   "valorant-21", "vlog-9", "ow2-20", "valorant-25", "mvr-19", "ow2-24", "valorant-28",
   "csgo-7", "mvr-22", "valorant-30", "ow2-28", "vlog-12", "valorant-34", "mvr-27",
-  "ow2-33", "valorant-38", "ow2-38", "valorant-41", "valorant-45", "valorant-49",
+  "ow2-33", "valorant-38", "ow2-38", "valorant-41", "valorant-45", "valorant-47",
 ];
 export const wallColumns = Array.from({ length: 7 }, (_, col) =>
   wall.filter((_, i) => i % 7 === col).map((name) => `/wall/${name}.webp`)
