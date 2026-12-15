@@ -101,7 +101,7 @@ const Portfolio = () => {
                 >
                   <img
                     src={item.img}
-                    alt=""
+                    alt={t.portfolio.alt(item.category)}
                     loading="lazy"
                     className="aspect-video w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.9,0.1,1)] group-hover:scale-[1.06]"
                   />

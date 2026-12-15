@@ -1,15 +1,19 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
-// 1. IMPORTUJEMY PROVIDER (To jest kluczowe)
 import { LanguageProvider } from './context/LanguageContext';
+import { languageFromPath } from './lib/language';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <React.StrictMode>
-    {/* 2. OWIJAMY CAŁĄ APLIKACJĘ (App) W PROVIDER */}
-    <LanguageProvider>
+    <LanguageProvider initialLanguage={languageFromPath(window.location.pathname)}>
       <App />
     </LanguageProvider>
-  </React.StrictMode>,
-)
+  </React.StrictMode>
+);
+
+// Na produkcji HTML jest już gotowy (scripts/prerender.js), a w `npm run dev` root jest pusty
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

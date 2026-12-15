@@ -1,15 +1,18 @@
 // Teksty strony w trzech językach. Między liczbą a jednostką (24–48 h, 650 zł) jest twarda spacja, żeby się nie rozdzielały.
 export const LANGUAGES = [
-  { code: 'es', label: 'ES' },
-  { code: 'en', label: 'EN' },
-  { code: 'pl', label: 'PL' },
+  { code: 'es', label: 'ES', name: 'Español', path: '/' },
+  { code: 'en', label: 'EN', name: 'English', path: '/en' },
+  { code: 'pl', label: 'PL', name: 'Polski', path: '/pl' },
 ];
 
 export const translations = {
   // --- HISZPAŃSKI (ES) – język główny ---
   es: {
     meta: {
-      title: "ThumbPro+ — Miniaturas de YouTube para creadores de gaming"
+      // Tytuł do ok. 60 znaków, opis do ok. 155 – dłuższe Google ucina
+      title: "Diseñador de miniaturas de YouTube para gaming | ThumbPro+",
+      description: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Entrega en 24–48 h y revisiones incluidas. 5 miniaturas por 150 €.",
+      service: "Diseño de miniaturas de YouTube"
     },
     nav: {
       work: "Trabajos",
@@ -50,7 +53,7 @@ export const translations = {
     results: {
       eyebrow: "Más resultados",
       title: "Casos reales, números reales.",
-      desc: "CTR, visualizaciones y me gustas en tiempo real desde YouTube Studio.",
+      desc: "Las visualizaciones y los me gusta se actualizan desde YouTube. El CTR viene de YouTube Studio de cada canal.",
       channel: "Canal",
       views: "Visualizaciones",
       ctr: "CTR",
@@ -59,7 +62,8 @@ export const translations = {
     },
     portfolio: {
       eyebrow: "Trabajos",
-      title: "Portfolio",
+      title: "Portfolio de miniaturas",
+      alt: (game) => `Miniatura de YouTube de ${game}`,
       note: "solo las últimas…\n¡hay +5.000!",
       desc: "Una selección de las miniaturas más recientes, por juego.",
       filterAll: "Todo",
@@ -101,7 +105,7 @@ export const translations = {
     },
     services: {
       eyebrow: "Precios",
-      title: "Lo que cuesta",
+      title: "Lo que cuesta una miniatura de YouTube",
       desc: "Precios fijos, sin permanencia. Si necesitas algo distinto, escríbeme.",
       note: "el que más me piden",
       popular: "El más elegido",
@@ -196,6 +200,10 @@ export const translations = {
       },
       questions: [
         {
+          q: "¿Cuánto cuesta una miniatura de YouTube?",
+          a: "Un pack suelto de 5 miniaturas cuesta 150 €, es decir, 30 € cada una. Con los planes mensuales sale a 28 € (Growth) o 25 € (Studio) por miniatura."
+        },
+        {
           q: "¿Cuánto tarda un pedido?",
           a: "Entre 24 y 48 horas desde que tengo todo el material, según la complejidad de la miniatura."
         },
@@ -259,7 +267,9 @@ export const translations = {
   // --- ANGIELSKI (EN) ---
   en: {
     meta: {
-      title: "ThumbPro+ — YouTube thumbnails for gaming creators"
+      title: "YouTube Thumbnail Designer for Gaming Channels | ThumbPro+",
+      description: "Custom YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, CS2 and vlogs. 24–48h delivery, revisions included. 5 thumbnails for $175.",
+      service: "YouTube thumbnail design"
     },
     nav: {
       work: "Work",
@@ -300,7 +310,7 @@ export const translations = {
     results: {
       eyebrow: "More results",
       title: "Real channels, real numbers.",
-      desc: "CTR, views and likes in real time from YouTube Studio.",
+      desc: "Views and likes update from YouTube. CTR comes from each channel's YouTube Studio.",
       channel: "Channel",
       views: "Views",
       ctr: "CTR",
@@ -309,7 +319,8 @@ export const translations = {
     },
     portfolio: {
       eyebrow: "Work",
-      title: "Portfolio",
+      title: "Thumbnail portfolio",
+      alt: (game) => `${game} YouTube thumbnail`,
       note: "just the latest…\n5,000+ in total!",
       desc: "A selection of recent thumbnails, by game.",
       filterAll: "All",
@@ -351,7 +362,7 @@ export const translations = {
     },
     services: {
       eyebrow: "Pricing",
-      title: "What it costs",
+      title: "What a YouTube thumbnail costs",
       desc: "Fixed prices, no lock-in. Need something different? Just ask.",
       note: "the one most people pick",
       popular: "Most chosen",
@@ -446,6 +457,14 @@ export const translations = {
       },
       questions: [
         {
+          q: "How much does a YouTube thumbnail cost?",
+          a: "A one-off pack of 5 thumbnails is $175, so $35 each. On a monthly plan it comes down to $33 (Growth) or $29.50 (Studio) per thumbnail."
+        },
+        {
+          q: "Do you work with creators in the US and the UK?",
+          a: "Yes. Everything happens online, so it doesn't matter where you're based. Prices are in US dollars."
+        },
+        {
           q: "How long does an order take?",
           a: "24 to 48 hours from when I have all the material, depending on the thumbnail's complexity."
         },
@@ -509,7 +528,9 @@ export const translations = {
   // --- POLSKI (PL) ---
   pl: {
     meta: {
-      title: "ThumbPro+ — Miniatury na YouTube dla twórców gamingowych"
+      title: "Miniatury na YouTube dla twórców gamingowych | ThumbPro+",
+      description: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, CS2 i vlogów. Realizacja w 24–48 h, poprawki w cenie. 5 miniatur za 650 zł.",
+      service: "Projektowanie miniatur na YouTube"
     },
     nav: {
       work: "Prace",
@@ -550,7 +571,7 @@ export const translations = {
     results: {
       eyebrow: "Więcej wyników",
       title: "Prawdziwe kanały, prawdziwe liczby.",
-      desc: "CTR, wyświetlenia i polubienia w czasie rzeczywistym z YouTube Studio.",
+      desc: "Wyświetlenia i polubienia aktualizują się z YouTube. CTR pochodzi z YouTube Studio każdego kanału.",
       channel: "Kanał",
       views: "Wyświetlenia",
       ctr: "CTR",
@@ -560,6 +581,7 @@ export const translations = {
     portfolio: {
       eyebrow: "Prace",
       title: "Portfolio",
+      alt: (game) => `Miniatura na YouTube: ${game}`,
       note: "tylko te najnowsze…\nłącznie ponad 5000!",
       desc: "Wybór najnowszych miniatur, podzielonych według gier.",
       filterAll: "Wszystkie",

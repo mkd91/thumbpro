@@ -122,6 +122,7 @@ const Hero = () => {
                       src={src}
                       alt=""
                       decoding="async"
+                      fetchPriority="low"
                       className="aspect-video w-full rounded-md object-cover bg-ink-900"
                     />
                   ))}
@@ -159,7 +160,7 @@ const Hero = () => {
         <h1 className="poster text-[clamp(4.25rem,12.5vw,13.5rem)] [text-shadow:var(--hero-shadow)]">
           <span className="block overflow-hidden pt-[0.06em]">
             <span className="block animate-rise [animation-delay:0.1s]">{t.hero.title[0]}</span>
-          </span>
+          </span>{' '}
           <span className="block">
             <span className="inline-block overflow-hidden pt-[0.06em] align-bottom">
               <span className="inline-block animate-rise [animation-delay:0.22s]">{t.hero.title[1]}</span>

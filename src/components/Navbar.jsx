@@ -3,7 +3,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { cn } from './UI';
 import { useLanguage } from '../context/LanguageContext';
 import { lockScroll } from '../lib/motion';
-import { getTheme, setTheme } from '../lib/theme';
+import { setTheme, useTheme } from '../lib/theme';
 import LanguageSwitch from './LanguageSwitch';
 
 export const Wordmark = ({ className }) => (
@@ -14,13 +14,9 @@ export const Wordmark = ({ className }) => (
 
 const Navbar = () => {
   const { t } = useLanguage();
-  const [theme, setThemeState] = useState(getTheme);
+  const theme = useTheme();
 
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    setThemeState(next);
-  };
+  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const themeLabel = theme === 'dark' ? t.nav.themeLight : t.nav.themeDark;
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
   const [isOpen, setIsOpen] = useState(false);
