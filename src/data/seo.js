@@ -5,7 +5,7 @@ import { LANGUAGES, translations } from './translations';
 // Po podpięciu własnej domeny zmień tylko tę linię (bez ukośnika na końcu).
 export const SITE_URL = 'https://thumbpro-beryl.vercel.app';
 // Kod z Google Search Console (metoda "Tag HTML") – sama wartość z content="...".
-const GOOGLE_VERIFICATION = '';
+const GOOGLE_VERIFICATION = 'lLIfYDep49lxUrTJ1ZTnKcLHBWlnK1XiOl9zCT04SYc';
 
 const OG_IMAGE = '/projects/casos (3).webp';
 
