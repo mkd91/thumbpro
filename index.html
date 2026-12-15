@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ThumbPro+ — Miniaturas de YouTube para creadores de gaming</title>
-    <meta name="description" content="Diseño de miniaturas de YouTube para creadores de Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Más de 5.000 miniaturas entregadas en 24–48 h." />
+    <!-- Tytuł, opis, hreflang, podgląd linku i dane strukturalne: src/data/seo.js (wstawia je scripts/prerender.js) -->
+    <!--seo-->
     <meta name="theme-color" content="#0c0c0b" />
     <script>
       // Motyw przed pierwszym renderem (domyślnie ciemny, zapamiętany wybór ma pierwszeństwo)
@@ -18,16 +18,20 @@
         if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f1ea');
       })();
     </script>
-    <meta property="og:title" content="ThumbPro+ — Miniaturas de YouTube" />
-    <meta property="og:description" content="Miniaturas para creadores de gaming. CTR de hasta 11,2 % en casos reales." />
-    <meta property="og:image" content="/projects/casos (3).webp" />
+    <script>
+      // Kto wcześniej sam wybrał EN lub PL, trafia ze strony głównej od razu do swojej wersji
+      try {
+        var lang = localStorage.getItem('lang');
+        if (location.pathname === '/' && (lang === 'en' || lang === 'pl')) location.replace('/' + lang + location.hash);
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Gochi+Hand&family=Patrick+Hand&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

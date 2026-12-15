@@ -304,7 +304,7 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
               <img
                 key={item.id}
                 src={item.img}
-                alt={item.category}
+                alt={t.portfolio.alt(item.category)}
                 className={cn(
                   'absolute inset-0 h-full w-full object-cover',
                   dir > 0 && 'animate-swap-in-next',

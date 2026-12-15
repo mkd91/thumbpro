@@ -1,33 +1,35 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { LANGUAGES, translations } from '../data/translations';
+import { translations } from '../data/translations';
+import { languageFromPath, pathFor } from '../lib/language';
 
 const LanguageContext = createContext();
-const CODES = LANGUAGES.map((l) => l.code);
 
-const initialLanguage = () => {
-  try {
-    const saved = localStorage.getItem('lang');
-    if (CODES.includes(saved)) return saved;
-  } catch {
-    // brak dostępu do localStorage – zostajemy przy domyślnym
-  }
-  return 'es'; // Domyślnie hiszpański
-};
-
-export const LanguageProvider = ({ children }) => {
+export const LanguageProvider = ({ initialLanguage, children }) => {
   const [language, setLanguageState] = useState(initialLanguage);
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = translations[language].meta.title;
+  }, [language]);
+
+  // Przyciski wstecz / dalej w przeglądarce
+  useEffect(() => {
+    const onPopState = () => setLanguageState(languageFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Zmiana języka bez przeładowania strony, ale z właściwym adresem w pasku
+  const setLanguage = (code) => {
+    if (code === language) return;
+    window.history.pushState(null, '', pathFor(code));
+    setLanguageState(code);
     try {
-      localStorage.setItem('lang', language);
+      localStorage.setItem('lang', code);
     } catch {
       // ignorujemy
     }
-  }, [language]);
-
-  const setLanguage = (code) => CODES.includes(code) && setLanguageState(code);
+  };
 
   const t = translations[language];
 

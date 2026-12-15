@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { featuredCase, wallColumns } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
-import { prefersReducedMotion, range, easeInOut, easeOut } from '../lib/motion';
+import { range, easeInOut, easeOut } from '../lib/motion';
+import { useMediaQuery } from '../lib/media';
 import { parseCount, formatCount } from '../lib/number';
 import { useVideoStats } from '../lib/youtube';
 import { Scribble } from '../components/Hand';
@@ -41,8 +42,8 @@ const FeedCard = ({ src, featured, thumbRef, metaRef }) => (
 
 const FeedZoom = () => {
   const { t } = useLanguage();
-  const [cols, setCols] = useState(() => (window.innerWidth >= 768 ? 5 : 3));
-  const reduced = prefersReducedMotion();
+  const cols = useMediaQuery('(min-width: 768px)', true) ? 5 : 3;
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
@@ -64,12 +65,6 @@ const FeedZoom = () => {
 
   const centerIndex = cols + Math.floor(cols / 2); // środek drugiego rzędu
   const cards = Array.from({ length: cols * 3 }, (_, i) => feedPool[(i * 5 + 3) % feedPool.length]);
-
-  useEffect(() => {
-    const onResize = () => setCols(window.innerWidth >= 768 ? 5 : 3);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;

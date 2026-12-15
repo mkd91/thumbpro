@@ -30,7 +30,8 @@ const Footer = () => {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-ink-700 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-paper-mute">
-            © {new Date().getFullYear()} ThumbPro+. {t.footer.rights}
+            {/* Rok z przeglądarki, bo HTML powstaje przy budowaniu i po Nowym Roku byłby stary */}
+            © <span suppressHydrationWarning ref={(el) => el && (el.textContent = new Date().getFullYear())}>{new Date().getFullYear()}</span> ThumbPro+. {t.footer.rights}
           </p>
           <a href="#top" className="inline-flex items-center gap-2 text-sm text-paper-dim hover:text-paper transition-colors">
             {t.footer.top}

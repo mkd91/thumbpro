@@ -10,7 +10,7 @@ const LanguageSwitch = ({ className }) => {
 
   return (
     <div
-      role="radiogroup"
+      role="group"
       aria-label={t.nav.langName}
       className={cn('relative grid grid-cols-3 rounded-full border border-ink-700 p-0.5', className)}
     >
@@ -22,19 +22,26 @@ const LanguageSwitch = ({ className }) => {
       {LANGUAGES.map((lang) => {
         const active = lang.code === language;
         return (
-          <button
+          // Prawdziwy link: Google trafia po nim do pozostałych wersji językowych
+          <a
             key={lang.code}
-            role="radio"
-            aria-checked={active}
+            href={lang.path}
+            hrefLang={lang.code}
             lang={lang.code}
-            onClick={() => setLanguage(lang.code)}
+            aria-label={lang.name}
+            aria-current={active ? 'page' : undefined}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // otwieranie w nowej karcie
+              e.preventDefault();
+              setLanguage(lang.code);
+            }}
             className={cn(
-              'relative z-10 h-8 min-w-[38px] rounded-full px-2 font-mono text-[11px] font-medium tracking-wider transition-colors duration-300',
+              'relative z-10 grid h-8 min-w-[38px] place-items-center rounded-full px-2 font-mono text-[11px] font-medium tracking-wider transition-colors duration-300',
               active ? 'text-night' : 'text-paper-dim hover:text-paper'
             )}
           >
             {lang.label}
-          </button>
+          </a>
         );
       })}
     </div>
