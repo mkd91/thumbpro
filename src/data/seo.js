@@ -3,7 +3,7 @@ import { LANGUAGES, translations } from './translations';
 
 // --- USTAWIENIA SEO ---
 // Po podpięciu własnej domeny zmień tylko tę linię (bez ukośnika na końcu).
-export const SITE_URL = 'https://thumbpro-beryl.vercel.app';
+export const SITE_URL = 'https://www.thumbpro.es';
 // Kod z Google Search Console (metoda "Tag HTML") – sama wartość z content="...".
 const GOOGLE_VERIFICATION = 'lLIfYDep49lxUrTJ1ZTnKcLHBWlnK1XiOl9zCT04SYc';
 
