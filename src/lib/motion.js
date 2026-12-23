@@ -62,7 +62,7 @@ export const initReveal = () => {
         entry.target.classList.add('in');
         observer.unobserve(entry.target);
       }),
-    { rootMargin: '0px 0px -12% 0px' }
+    { rootMargin: '0px 0px -6% 0px' }
   );
   els.forEach((el) => {
     // data-reveal="draw" – bez przesunięcia, tylko rysowanie odręcznych kresek w środku

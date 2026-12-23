@@ -2,10 +2,11 @@ import React from 'react';
 import { cn } from './UI';
 import { LANGUAGES } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
+import { pathFor } from '../lib/routes';
 
 // Suwak ES · EN · PL – pomarańczowa "pigułka" przesuwa się pod wybrany język
 const LanguageSwitch = ({ className }) => {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, game, setLanguage, t } = useLanguage();
   const index = LANGUAGES.findIndex((l) => l.code === language);
 
   return (
@@ -25,7 +26,7 @@ const LanguageSwitch = ({ className }) => {
           // Prawdziwy link: Google trafia po nim do pozostałych wersji językowych
           <a
             key={lang.code}
-            href={lang.path}
+            href={pathFor(lang.code, game)}
             hrefLang={lang.code}
             lang={lang.code}
             aria-label={lang.name}
@@ -36,7 +37,7 @@ const LanguageSwitch = ({ className }) => {
               setLanguage(lang.code);
             }}
             className={cn(
-              'relative z-10 grid h-8 min-w-[38px] place-items-center rounded-full px-2 font-mono text-[11px] font-medium tracking-wider transition-colors duration-300',
+              'relative z-10 grid h-8 min-w-[38px] place-items-center rounded-full px-2 text-xs font-semibold transition-colors duration-300',
               active ? 'text-night' : 'text-paper-dim hover:text-paper'
             )}
           >

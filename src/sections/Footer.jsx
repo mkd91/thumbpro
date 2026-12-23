@@ -1,10 +1,12 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { GAMES, games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
+import { pathFor } from '../lib/routes';
 import { Note } from '../components/Hand';
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { language, sectionHref, t } = useLanguage();
 
   return (
     <footer className="border-t border-ink-700">
@@ -20,7 +22,7 @@ const Footer = () => {
             </p>
           </div>
           <a
-            href="#contacto"
+            href={sectionHref('llamada')}
             className="group inline-flex items-center gap-2 pb-2 text-2xl md:text-3xl font-semibold text-paper hover:text-signal transition-colors"
           >
             {t.footer.cta}
@@ -28,7 +30,17 @@ const Footer = () => {
           </a>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-ink-700 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-ink-700 pt-6 text-sm">
+          {GAMES.map((game) => (
+            <li key={game}>
+              <a href={pathFor(language, game)} className="text-paper-dim transition-colors hover:text-paper">
+                {games[game][language].link}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-paper-mute">
             {/* Rok z przeglądarki, bo HTML powstaje przy budowaniu i po Nowym Roku byłby stary */}
             © <span suppressHydrationWarning ref={(el) => el && (el.textContent = new Date().getFullYear())}>{new Date().getFullYear()}</span> ThumbPro+. {t.footer.rights}

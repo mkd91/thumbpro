@@ -6,11 +6,167 @@ export const stats = [
   { key: "delivery", value: "24–48h" },
 ];
 
-// --- KLIENCI (opinie + pasek "Confían en mí") ---
+// --- KALENDARZ ---
+// Link do rezerwacji (np. "https://cal.com/kubafx/15min"). Dopóki jest null, formularz
+// "Llamada de 15 min" wysyła prośbę mailem, a termin potwierdzasz sam.
+export const callUrl = null;
+
+// --- MINIATURY ---
+// Pliki w /public/miniaturas: <gra>-<nr>-400/640/960.webp (ściana i siatka) oraz -1600.avif (podgląd).
+// Nowe miniatury: dodaj pliki z kolejnym numerem i zwiększ liczbę. Najmocniejsze mają najniższe numery.
+const gallery = (game, count) =>
+  Array.from({ length: count }, (_, i) => {
+    const id = `${game}-${String(i + 1).padStart(2, '0')}`;
+    return { id, game, src: `/miniaturas/${id}` };
+  });
+
+export const galleries = {
+  valorant: gallery('valorant', 52),
+  'overwatch-2': gallery('overwatch-2', 41),
+  'marvel-rivals': gallery('marvel-rivals', 31),
+  cs2: gallery('cs2', 8),
+  vlogs: gallery('vlogs', 14),
+};
+
+const byId = Object.fromEntries(Object.values(galleries).flat().map((item) => [item.id, item]));
+
+// Wybór na stronę główną (całość jest na stronach gier)
+export const homeSelection = [
+  'valorant-02', 'overwatch-2-01', 'marvel-rivals-01',
+  'vlogs-02', 'valorant-01', 'overwatch-2-07',
+  'marvel-rivals-11', 'cs2-01', 'valorant-03',
+  'valorant-05', 'vlogs-01', 'overwatch-2-08',
+].map((id) => byId[id]);
+
+// Trzy polaroidy w sekcji o autorze
+export const polaroids = ['valorant-23', 'overwatch-2-02', 'vlogs-11'].map((id) => byId[id]);
+
+// Rozkłada kilka list równomiernie, żeby obok siebie nie było samych miniatur z jednej gry
+const spread = (lists) =>
+  lists
+    .flatMap((list) => list.map((item, i) => [(i + 0.5) / list.length, item]))
+    .sort((a, b) => a[0] - b[0])
+    .map(([, item]) => item);
+
+// Ściana miniatur w Hero
+export const homeWall = spread([
+  galleries.valorant.slice(0, 14),
+  galleries['overwatch-2'].slice(0, 11),
+  galleries['marvel-rivals'].slice(0, 9),
+  galleries.vlogs.slice(0, 5),
+  galleries.cs2.slice(0, 3),
+]);
+
+// --- KANAŁY KLIENTÓW ---
+// Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
+// Film bez `img` bierze miniaturę z YouTube. `quote` to dosłowny fragment opinii z translations.js.
+export const channels = [
+  {
+    id: 'black',
+    game: 'valorant',
+    name: "Black Valorant en Español",
+    url: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
+    channelId: "UCD9BOMWDn1bHnHSZvoMuWOA",
+    avatar: "/canales/black.webp",
+    subscribers: 613000,
+    quote: {
+      es: "Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial.",
+      en: "They quickly understand what I ask for and often even improve on the initial idea.",
+      pl: "Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł.",
+    },
+    videos: [
+      {
+        videoId: "dCkyxe8oR2s",
+        title: "2 RADIANT vs 5 BRONCES con un JUGADOR VCT INFILTRADO",
+        img: "/miniaturas/casos/2-radiant-vs-5-bronces",
+        views: 1288743,
+      },
+      {
+        videoId: "ChXStu_YFHI",
+        title: "¡1 ISO RADIANTE VS 5 HIERROS!",
+        img: "/miniaturas/casos/1-iso-vs-5-hierros",
+        views: 636300,
+      },
+      {
+        videoId: "IWKrOdZ2C6E",
+        title: "¡20 TIPS RÁPIDOS que DEBERÍAS SABER en VALORANT!",
+        views: 465198,
+      },
+    ],
+  },
+  {
+    id: 'toniki',
+    game: 'overwatch-2',
+    name: "Toniki",
+    url: "https://www.youtube.com/@Toniki",
+    channelId: "UCsAIvqySBC0JBPYSVd-QmOw",
+    avatar: "/canales/toniki.webp",
+    subscribers: 298000,
+    quote: {
+      es: "Trabajar con este equipo es lo mejor para un creador de contenido como yo.",
+      en: "Working with this team is the best thing for a content creator like me.",
+      pl: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja.",
+    },
+    videos: [
+      {
+        videoId: "v7nEwVLIN6I",
+        title: "No conocía ESTE JUEGO y… ¿ES MEJOR QUE OVERWATCH?",
+        img: "/miniaturas/casos/es-mejor-que-overwatch",
+        views: 554431,
+      },
+      {
+        videoId: "d-gjtlsqRiE",
+        title: "ESTO PASA Cuando un HACKER Juega sin HACKS en Overwatch 2",
+        views: 314310,
+      },
+      {
+        videoId: "4OLVR92U6i4",
+        title: "SIEMPRE HAS APUNTADO MAL EN OVERWATCH (GUÍA DE AIM)",
+        views: 213672,
+      },
+    ],
+  },
+  {
+    id: 'toniki-rivals',
+    game: 'marvel-rivals',
+    name: "Toniki Marvel Rivals",
+    url: "https://www.youtube.com/@Tonikirivals",
+    channelId: "UCQizySsPNx32IlKT_LmBGUQ",
+    avatar: "https://yt3.googleusercontent.com/sntLM95vcCJCys1PuEeMoxmBnsaGok3XryUgyprJw6DZkmr3FOW_7wdWHi3pNdmlJk01SSmLlA=s176-c-k-c0x00ffffff-no-rj",
+    subscribers: 89900,
+    quote: {
+      es: "Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo.",
+      en: "They have creative initiative and are always learning. I wouldn't trade them for anyone else right now.",
+      pl: "Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo.",
+    },
+    videos: [
+      {
+        videoId: "VupOdkx5P7o",
+        title: "TODOS LOS HÉROES de MARVEL RIVALS EXPLICADOS (33 HÉROES)",
+        img: "/miniaturas/casos/heroes-marvel-rivals",
+        views: 349899,
+      },
+      {
+        videoId: "E7wdHXc6hD4",
+        title: "MI PRIMERA VEZ CON NIGHTCRAWLER (me leyó la Biblia)",
+        views: 166380,
+      },
+      {
+        videoId: "jZtr-Bon_nM",
+        title: "Marvel Rivals tiene 6 meses para cambiar",
+        views: 94540,
+      },
+    ],
+  },
+];
+
+// --- KLIENCI (pasek "Confían en mí" + opinie, w tej samej kolejności co reviews w translations.js) ---
 export const clients = [
   {
     name: "StarWraith",
-    image: "/projects/StarWraith.webp",
+    image: "/canales/starwraith.webp",
+    channelId: "UCdA-7YYxcgd0hLg6QwgNHYQ",
+    subscribers: 172000,
     socials: {
       youtube: "https://www.youtube.com/@iamStarWraith",
       twitch: "https://www.twitch.tv/starwraith",
@@ -19,7 +175,9 @@ export const clients = [
   },
   {
     name: "Toniki",
-    image: "/projects/toniki_avatar.webp",
+    image: "/canales/toniki.webp",
+    channelId: "UCsAIvqySBC0JBPYSVd-QmOw",
+    subscribers: 298000,
     socials: {
       youtube: "https://www.youtube.com/@Toniki",
       twitch: "https://www.twitch.tv/toniki",
@@ -28,7 +186,9 @@ export const clients = [
   },
   {
     name: "Black Valorant en Español",
-    image: "/projects/black.webp",
+    image: "/canales/black.webp",
+    channelId: "UCD9BOMWDn1bHnHSZvoMuWOA",
+    subscribers: 613000,
     socials: {
       youtube: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
       twitch: "https://www.twitch.tv/blackelespanolito",
@@ -37,224 +197,12 @@ export const clients = [
   },
 ];
 
-// --- PORTFOLIO ---
-// Dodaj nowy obiekt, a kategoria pojawi się automatycznie jako filtr.
-export const allProjects = [
-  // Twoje obecne pliki (zaktualizuj kategorie według uznania)
-  { id: 1, img: "/projects/valorant (1).webp", category: "Valorant" },
-  { id: 2, img: "/projects/valorant (2).webp", category: "Valorant" },
-  { id: 3, img: "/projects/valorant (3).webp", category: "Valorant" },
-  { id: 4, img: "/projects/valorant (4).webp", category: "Valorant" },
-  { id: 5, img: "/projects/valorant (5).webp", category: "Valorant" },
-  { id: 6, img: "/projects/valorant (6).webp", category: "Valorant" },
-  { id: 7, img: "/projects/valorant (7).webp", category: "Valorant" },
-  { id: 8, img: "/projects/valorant (8).webp", category: "Valorant" },
-  { id: 9, img: "/projects/valorant (9).webp", category: "Valorant" },
-  { id: 10, img: "/projects/valorant (10).webp", category: "Valorant" },
-  { id: 11, img: "/projects/valorant (11).webp", category: "Valorant" },
-  { id: 12, img: "/projects/valorant (12).webp", category: "Valorant" },
-  { id: 13, img: "/projects/valorant (13).webp", category: "Valorant" },
-  { id: 14, img: "/projects/valorant (14).webp", category: "Valorant" },
-  { id: 15, img: "/projects/valorant (15).webp", category: "Valorant" },
-  { id: 16, img: "/projects/valorant (16).webp", category: "Valorant" },
-  { id: 17, img: "/projects/valorant (17).webp", category: "Valorant" },
-  { id: 18, img: "/projects/valorant (18).webp", category: "Valorant" },
-  { id: 19, img: "/projects/valorant (19).webp", category: "Valorant" },
-  { id: 20, img: "/projects/valorant (20).webp", category: "Valorant" },
-  { id: 21, img: "/projects/valorant (21).webp", category: "Valorant" },
-  { id: 22, img: "/projects/valorant (22).webp", category: "Valorant" },
-  { id: 23, img: "/projects/valorant (23).webp", category: "Valorant" },
-  { id: 24, img: "/projects/valorant (24).webp", category: "Valorant" },
-  { id: 25, img: "/projects/valorant (25).webp", category: "Valorant" },
-  { id: 26, img: "/projects/valorant (26).webp", category: "Valorant" },
-  { id: 27, img: "/projects/valorant (27).webp", category: "Valorant" },
-  { id: 28, img: "/projects/valorant (28).webp", category: "Valorant" },
-  { id: 29, img: "/projects/valorant (29).webp", category: "Valorant" },
-  { id: 30, img: "/projects/valorant (30).webp", category: "Valorant" },
-  { id: 31, img: "/projects/valorant (31).webp", category: "Valorant" },
-  { id: 32, img: "/projects/valorant (32).webp", category: "Valorant" },
-  { id: 33, img: "/projects/valorant (33).webp", category: "Valorant" },
-  { id: 34, img: "/projects/valorant (34).webp", category: "Valorant" },
-  { id: 35, img: "/projects/valorant (35).webp", category: "Valorant" },
-  { id: 36, img: "/projects/valorant (36).webp", category: "Valorant" },
-  { id: 37, img: "/projects/valorant (37).webp", category: "Valorant" },
-  { id: 38, img: "/projects/valorant (38).webp", category: "Valorant" },
-  { id: 39, img: "/projects/valorant (39).webp", category: "Valorant" },
-  { id: 40, img: "/projects/valorant (40).webp", category: "Valorant" },
-  { id: 41, img: "/projects/valorant (41).webp", category: "Valorant" },
-  { id: 42, img: "/projects/valorant (42).webp", category: "Valorant" },
-  { id: 43, img: "/projects/valorant (43).webp", category: "Valorant" },
-  { id: 44, img: "/projects/valorant (44).webp", category: "Valorant" },
-  { id: 45, img: "/projects/valorant (45).webp", category: "Valorant" },
-  { id: 46, img: "/projects/valorant (46).webp", category: "Valorant" },
-  { id: 47, img: "/projects/valorant (47).webp", category: "Valorant" },
-  { id: 48, img: "/projects/valorant (48).webp", category: "Valorant" },
-
-  // --- OVERWATCH 2 (42 sztuki: ID 51-92) ---
-  { id: 51, img: "/projects/ow2 (1).webp", category: "Overwatch 2" },
-  { id: 52, img: "/projects/ow2 (2).webp", category: "Overwatch 2" },
-  { id: 53, img: "/projects/ow2 (3).webp", category: "Overwatch 2" },
-  { id: 54, img: "/projects/ow2 (4).webp", category: "Overwatch 2" },
-  { id: 55, img: "/projects/ow2 (5).webp", category: "Overwatch 2" },
-  { id: 56, img: "/projects/ow2 (6).webp", category: "Overwatch 2" },
-  { id: 57, img: "/projects/ow2 (7).webp", category: "Overwatch 2" },
-  { id: 58, img: "/projects/ow2 (8).webp", category: "Overwatch 2" },
-  { id: 59, img: "/projects/ow2 (9).webp", category: "Overwatch 2" },
-  { id: 60, img: "/projects/ow2 (10).webp", category: "Overwatch 2" },
-  { id: 61, img: "/projects/ow2 (11).webp", category: "Overwatch 2" },
-  { id: 62, img: "/projects/ow2 (12).webp", category: "Overwatch 2" },
-  { id: 63, img: "/projects/ow2 (13).webp", category: "Overwatch 2" },
-  { id: 64, img: "/projects/ow2 (14).webp", category: "Overwatch 2" },
-  { id: 65, img: "/projects/ow2 (15).webp", category: "Overwatch 2" },
-  { id: 66, img: "/projects/ow2 (16).webp", category: "Overwatch 2" },
-  { id: 67, img: "/projects/ow2 (17).webp", category: "Overwatch 2" },
-  { id: 68, img: "/projects/ow2 (18).webp", category: "Overwatch 2" },
-  { id: 69, img: "/projects/ow2 (19).webp", category: "Overwatch 2" },
-  { id: 70, img: "/projects/ow2 (20).webp", category: "Overwatch 2" },
-  { id: 71, img: "/projects/ow2 (21).webp", category: "Overwatch 2" },
-  { id: 72, img: "/projects/ow2 (22).webp", category: "Overwatch 2" },
-  { id: 73, img: "/projects/ow2 (23).webp", category: "Overwatch 2" },
-  { id: 74, img: "/projects/ow2 (24).webp", category: "Overwatch 2" },
-  { id: 75, img: "/projects/ow2 (25).webp", category: "Overwatch 2" },
-  { id: 76, img: "/projects/ow2 (26).webp", category: "Overwatch 2" },
-  { id: 77, img: "/projects/ow2 (27).webp", category: "Overwatch 2" },
-  { id: 78, img: "/projects/ow2 (28).webp", category: "Overwatch 2" },
-  { id: 79, img: "/projects/ow2 (29).webp", category: "Overwatch 2" },
-  { id: 80, img: "/projects/ow2 (30).webp", category: "Overwatch 2" },
-  { id: 81, img: "/projects/ow2 (31).webp", category: "Overwatch 2" },
-  { id: 82, img: "/projects/ow2 (32).webp", category: "Overwatch 2" },
-  { id: 83, img: "/projects/ow2 (33).webp", category: "Overwatch 2" },
-  { id: 84, img: "/projects/ow2 (34).webp", category: "Overwatch 2" },
-  { id: 85, img: "/projects/ow2 (35).webp", category: "Overwatch 2" },
-  { id: 86, img: "/projects/ow2 (36).webp", category: "Overwatch 2" },
-  { id: 87, img: "/projects/ow2 (37).webp", category: "Overwatch 2" },
-  { id: 88, img: "/projects/ow2 (38).webp", category: "Overwatch 2" },
-  { id: 89, img: "/projects/ow2 (39).webp", category: "Overwatch 2" },
-  { id: 90, img: "/projects/ow2 (40).webp", category: "Overwatch 2" },
-
-  // --- MARVEL RIVALS (29 sztuk: ID 93-121) ---
-  { id: 93, img: "/projects/mvr (1).webp", category: "Marvel Rivals" },
-  { id: 94, img: "/projects/mvr (2).webp", category: "Marvel Rivals" },
-  { id: 95, img: "/projects/mvr (3).webp", category: "Marvel Rivals" },
-  { id: 96, img: "/projects/mvr (4).webp", category: "Marvel Rivals" },
-  { id: 97, img: "/projects/mvr (5).webp", category: "Marvel Rivals" },
-  { id: 98, img: "/projects/mvr (6).webp", category: "Marvel Rivals" },
-  { id: 99, img: "/projects/mvr (7).webp", category: "Marvel Rivals" },
-  { id: 100, img: "/projects/mvr (8).webp", category: "Marvel Rivals" },
-  { id: 101, img: "/projects/mvr (9).webp", category: "Marvel Rivals" },
-  { id: 102, img: "/projects/mvr (10).webp", category: "Marvel Rivals" },
-  { id: 103, img: "/projects/mvr (11).webp", category: "Marvel Rivals" },
-  { id: 104, img: "/projects/mvr (12).webp", category: "Marvel Rivals" },
-  { id: 105, img: "/projects/mvr (13).webp", category: "Marvel Rivals" },
-  { id: 106, img: "/projects/mvr (14).webp", category: "Marvel Rivals" },
-  { id: 107, img: "/projects/mvr (15).webp", category: "Marvel Rivals" },
-  { id: 108, img: "/projects/mvr (16).webp", category: "Marvel Rivals" },
-  { id: 109, img: "/projects/mvr (17).webp", category: "Marvel Rivals" },
-  { id: 110, img: "/projects/mvr (18).webp", category: "Marvel Rivals" },
-  { id: 111, img: "/projects/mvr (19).webp", category: "Marvel Rivals" },
-  { id: 112, img: "/projects/mvr (20).webp", category: "Marvel Rivals" },
-  { id: 113, img: "/projects/mvr (21).webp", category: "Marvel Rivals" },
-  { id: 114, img: "/projects/mvr (22).webp", category: "Marvel Rivals" },
-  { id: 115, img: "/projects/mvr (23).webp", category: "Marvel Rivals" },
-  { id: 116, img: "/projects/mvr (24).webp", category: "Marvel Rivals" },
-  { id: 117, img: "/projects/mvr (25).webp", category: "Marvel Rivals" },
-  { id: 118, img: "/projects/mvr (26).webp", category: "Marvel Rivals" },
-  { id: 119, img: "/projects/mvr (27).webp", category: "Marvel Rivals" },
-  { id: 120, img: "/projects/mvr (28).webp", category: "Marvel Rivals" },
-  { id: 121, img: "/projects/mvr (29).webp", category: "Marvel Rivals" },
-
-  // --- CS2 (8 sztuk: ID 122-129) ---
-  { id: 122, img: "/projects/csgo (1).webp", category: "CS2" },
-  { id: 123, img: "/projects/csgo (2).webp", category: "CS2" },
-  { id: 124, img: "/projects/csgo (3).webp", category: "CS2" },
-  { id: 125, img: "/projects/csgo (4).webp", category: "CS2" },
-  { id: 126, img: "/projects/csgo (5).webp", category: "CS2" },
-  { id: 127, img: "/projects/csgo (6).webp", category: "CS2" },
-  { id: 128, img: "/projects/csgo (7).webp", category: "CS2" },
-  { id: 129, img: "/projects/csgo (8).webp", category: "CS2" },
-
-  // --- VLOG (14 sztuk: ID 130-143) ---
-  { id: 130, img: "/projects/vlog (1).webp", category: "Vlog" },
-  { id: 131, img: "/projects/vlog (2).webp", category: "Vlog" },
-  { id: 132, img: "/projects/vlog (3).webp", category: "Vlog" },
-  { id: 133, img: "/projects/vlog (4).webp", category: "Vlog" },
-  { id: 134, img: "/projects/vlog (5).webp", category: "Vlog" },
-  { id: 135, img: "/projects/vlog (6).webp", category: "Vlog" },
-  { id: 136, img: "/projects/vlog (7).webp", category: "Vlog" },
-  { id: 137, img: "/projects/vlog (8).webp", category: "Vlog" },
-  { id: 138, img: "/projects/vlog (9).webp", category: "Vlog" },
-  { id: 139, img: "/projects/vlog (10).webp", category: "Vlog" },
-  { id: 140, img: "/projects/vlog (11).webp", category: "Vlog" },
-  { id: 141, img: "/projects/vlog (12).webp", category: "Vlog" },
-  { id: 142, img: "/projects/vlog (13).webp", category: "Vlog" },
-  { id: 143, img: "/projects/vlog (14).webp", category: "Vlog" },
-];
-
-// --- WYRÓŻNIONY CASE (scena "feed") ---
+// --- WYRÓŻNIONY FILM (scena "feed") ---
 export const featuredCase = {
   title: "SI CRUZAS LA LÍNEA GANAS 100€",
-  game: "Valorant",
-  img: "/projects/feed-valorant.webp",
-  avatar: "/projects/black.webp",
+  img: "/miniaturas/casos/si-cruzas-la-linea-1280.webp",
+  avatar: "/canales/black.webp",
   videoId: "VWx8QlHNFNI",
-  link: "https://www.youtube.com/watch?v=VWx8QlHNFNI",
   channel: "Black Valorant en Español",
-  // CTR jest prywatny (YouTube Studio kanału) – wpisz np. "9.8%". Bez niego scena pokazuje wyświetlenia.
-  ctr: null,
-  // Zapasowe wartości (stan z 28.10.2026) – na stronie podmieniane na bieżące z YouTube
-  views: "407K",
-  likes: "21K",
+  views: 407385,
 };
-
-// --- CASE STUDIES ---
-export const successCases = [
-  {
-    id: 3,
-    title: "TODOS LOS HÉROES de MARVEL RIVALS EXPLICADOS (33 HÉROES)",
-    game: "Marvel Rivals",
-    img: "/projects/casos (4).webp",
-    videoId: "VupOdkx5P7o",
-    link: "https://www.youtube.com/watch?v=VupOdkx5P7o",
-    channel: "Toniki Marvel Rivals",
-    ctr: "11.2%",
-    views: "344K",
-    likes: "10.7K",
-  },
-  {
-    id: 1,
-    title: "No conocía ESTE JUEGO y… ¿ES MEJOR QUE OVERWATCH?",
-    game: "Overwatch 2",
-    img: "/projects/casos (1).webp",
-    videoId: "v7nEwVLIN6I",
-    link: "https://www.youtube.com/watch?v=v7nEwVLIN6I",
-    channel: "Toniki",
-    ctr: "8.21%",
-    views: "551K",
-    likes: "26.8K",
-  },
-  {
-    id: 2,
-    title: "2 RADIANT vs 5 BRONCES con un JUGADOR VCT INFILTRADO",
-    game: "Valorant",
-    img: "/projects/casos (3).webp",
-    videoId: "dCkyxe8oR2s",
-    link: "https://www.youtube.com/watch?v=dCkyxe8oR2s",
-    channel: "Black Valorant en Español",
-    ctr: "9.3%",
-    views: "1.3M",
-    likes: "39.5K",
-  },
-];
-
-// Ściana miniatur w Hero: lekkie kopie (400px) w /public/wall, ułożone w kolumny
-const wall = [
-  "valorant-1", "ow2-2", "mvr-2", "valorant-3", "vlog-3", "ow2-4", "valorant-5",
-  "mvr-5", "csgo-2", "valorant-8", "ow2-7", "mvr-7", "valorant-12", "vlog-6",
-  "ow2-11", "valorant-15", "mvr-10", "csgo-5", "valorant-18", "ow2-15", "mvr-15",
-  "valorant-21", "vlog-9", "ow2-20", "valorant-25", "mvr-19", "ow2-24", "valorant-28",
-  "csgo-7", "mvr-22", "valorant-30", "ow2-28", "vlog-12", "valorant-34", "mvr-27",
-  "ow2-33", "valorant-38", "ow2-38", "valorant-41", "valorant-45", "valorant-47",
-];
-export const wallColumns = Array.from({ length: 7 }, (_, col) =>
-  wall.filter((_, i) => i % 7 === col).map((name) => `/wall/${name}.webp`)
-);

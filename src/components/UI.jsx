@@ -14,28 +14,25 @@ export const Section = ({ children, id, className }) => (
   </section>
 );
 
-// Nagłówek sekcji: etykieta + tytuł, opcjonalny opis po prawej
+// Nagłówek sekcji: tytuł i opcjonalne zdanie po prawej
 // `note` – odręczny dopisek obok tytułu; *słowo* w tytule dostaje odręczne podkreślenie
-export const SectionHeader = ({ eyebrow, title, desc, note, className }) => (
-  <div className={cn("mb-12 md:mb-16 grid gap-6 md:grid-cols-12 md:items-end", className)}>
-    <div className={desc ? "md:col-span-7" : "md:col-span-11"}>
-      <p data-reveal className="eyebrow mb-5">{eyebrow}</p>
-      <h2 data-reveal style={{ '--d': '80ms' }} className="display text-[clamp(2.5rem,6vw,5rem)]">
-        <span className="relative inline-block">
-          <Marked text={title} />
-          {note && (
-            <span className="absolute left-full top-[-0.2em] ml-3 hidden w-max -rotate-6 sm:flex items-start gap-1 tracking-normal">
-              <Scribble shape="curl" className="mt-4 h-10 w-10 rotate-90" />
-              <Note>{note}</Note>
-            </span>
-          )}
-        </span>
-      </h2>
-    </div>
+export const SectionHeader = ({ title, desc, note, className }) => (
+  <div className={cn("mb-10 md:mb-14 grid gap-5 md:grid-cols-12 md:items-end", className)}>
+    <h2 data-reveal className={cn("display text-[clamp(min(2.25rem,10.2vw),5vw,4.25rem)]", desc ? "md:col-span-8" : "md:col-span-11")}>
+      <span className="relative inline-block">
+        <Marked text={title} />
+        {note && (
+          <span className="absolute left-full top-[-0.2em] ml-3 hidden w-max -rotate-6 md:flex items-start gap-1 tracking-normal">
+            <Scribble shape="curl" className="mt-4 h-10 w-10 rotate-90" />
+            <Note>{note}</Note>
+          </span>
+        )}
+      </span>
+    </h2>
     {desc && (
-      <div data-reveal style={{ '--d': '160ms' }} className="md:col-span-4 md:col-start-9 text-paper-dim text-base md:text-lg leading-relaxed">
+      <p data-reveal style={{ '--d': '80ms' }} className="md:col-span-4 md:col-start-9 text-paper-dim text-base md:text-lg leading-relaxed">
         {desc}
-      </div>
+      </p>
     )}
   </div>
 );

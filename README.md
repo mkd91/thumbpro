@@ -1,16 +1,47 @@
-# React + Vite
+# thumbpro.es
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego. Hecha con React, Vite y Tailwind.
 
-Currently, two official plugins are available:
+## Publicar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.es (Vercel). Los cambios se preparan en otra rama y se unen a `main` cuando están aprobados.
 
-## React Compiler
+## Dónde está cada cosa
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Qué | Archivo |
+| --- | --- |
+| Textos de la web en los tres idiomas | `src/data/translations.js` |
+| Páginas de cada juego: textos, dirección y preguntas | `src/data/games.js` |
+| Casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
+| Títulos y descripciones para Google | `src/data/meta.js` |
+| Miniaturas | `public/miniaturas` |
+| Imagen que sale al compartir un enlace (1200×630) | `public/og` |
+| Dominio | `SITE_URL` en `src/data/seo.js` |
 
-## Expanding the ESLint configuration
+## Añadir miniaturas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la original de 1920×1080:
+
+- `valorant-53-400.webp`, calidad 72
+- `valorant-53-640.webp`, calidad 76
+- `valorant-53-960.webp`, calidad 76
+- `valorant-53-1600.avif`, calidad 58 (la que se ve al ampliar)
+
+Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante.
+
+## Llamadas de 15 minutos
+
+El formulario envía la petición por email con los días y el momento que marca el cliente. Para que reserven hora directamente, basta con poner el enlace del calendario (por ejemplo, de Cal.com) en `callUrl`, dentro de `src/data/data.js`.
+
+## Visualizaciones y suscriptores
+
+`api/youtube-stats.js` pide las cifras a YouTube y las guarda 6 horas. Necesita la clave `YOUTUBE_API_KEY` en Vercel (Settings → Environment Variables). Si falla, la web enseña las cifras guardadas en `data.js`.
+
+## Probar en local
+
+```
+npm install
+npm run dev
+```
+
+`npm run build` genera las páginas en `dist`, además de `sitemap.xml`, `robots.txt` y la página 404.

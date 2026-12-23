@@ -3,6 +3,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { cn } from './UI';
 import { useLanguage } from '../context/LanguageContext';
 import { lockScroll } from '../lib/motion';
+import { pathFor } from '../lib/routes';
 import { setTheme, useTheme } from '../lib/theme';
 import LanguageSwitch from './LanguageSwitch';
 
@@ -13,7 +14,7 @@ export const Wordmark = ({ className }) => (
 );
 
 const Navbar = () => {
-  const { t } = useLanguage();
+  const { language, game, notFound, sectionHref, t } = useLanguage();
   const theme = useTheme();
 
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -25,7 +26,7 @@ const Navbar = () => {
 
   const links = [
     { id: 'trabajos', label: t.nav.work },
-    { id: 'resultados', label: t.nav.results },
+    { id: 'casos', label: t.nav.results },
     { id: 'precios', label: t.nav.pricing },
     { id: 'faq', label: t.nav.faq },
   ];
@@ -61,7 +62,7 @@ const Navbar = () => {
       )}
     >
       <nav className="container-site flex h-16 md:h-[72px] items-center justify-between">
-        <a href="#top" aria-label="ThumbPro+" onClick={() => setIsOpen(false)}>
+        <a href={game || notFound ? pathFor(language) : '#top'} aria-label="ThumbPro+" onClick={() => setIsOpen(false)}>
           <Wordmark />
         </a>
 
@@ -70,7 +71,7 @@ const Navbar = () => {
             {links.map((link) => (
               <li key={link.id}>
                 <a
-                  href={`#${link.id}`}
+                  href={sectionHref(link.id)}
                   className={cn(
                     "text-[14px] transition-colors hover:text-paper",
                     activeSection === link.id ? "text-paper" : "text-paper-dim"
@@ -93,7 +94,7 @@ const Navbar = () => {
             <ThemeIcon size={17} />
           </button>
 
-          <a href="#contacto" className="btn-primary h-10 px-5 text-[14px]">
+          <a href={sectionHref('contacto')} className="btn-primary h-10 px-5 text-[14px]">
             {t.nav.contact}
           </a>
         </div>
@@ -115,7 +116,7 @@ const Navbar = () => {
             {links.map((link) => (
               <li key={link.id} className="border-b border-ink-700">
                 <a
-                  href={`#${link.id}`}
+                  href={sectionHref(link.id)}
                   onClick={() => setIsOpen(false)}
                   className="display block py-5 text-4xl"
                 >
@@ -124,15 +125,18 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <div className="mt-auto space-y-4">
-            <div className="flex items-center justify-between gap-4">
+          <div className="mt-auto space-y-3">
+            <div className="flex items-center justify-between gap-4 pb-1">
               <LanguageSwitch />
               <button onClick={toggleTheme} aria-label={themeLabel} className="btn-ghost w-12 px-0">
                 <ThemeIcon size={18} />
               </button>
             </div>
-            <a href="#contacto" onClick={() => setIsOpen(false)} className="btn-primary w-full">
+            <a href={sectionHref('contacto')} onClick={() => setIsOpen(false)} className="btn-primary w-full">
               {t.nav.contact}
+            </a>
+            <a href={sectionHref('llamada')} onClick={() => setIsOpen(false)} className="btn-ghost w-full">
+              {t.nav.call}
             </a>
           </div>
         </div>

@@ -1,13 +1,14 @@
-import { allProjects } from './data';
+import { channels, galleries, homeSelection } from './data';
+import { games } from './games';
+import { pageMeta } from './meta';
 import { LANGUAGES, translations } from './translations';
+import { ROUTES, pathFor } from '../lib/routes';
 
 // --- USTAWIENIA SEO ---
-// Po podpięciu własnej domeny zmień tylko tę linię (bez ukośnika na końcu).
+// Po zmianie domeny popraw tylko tę linię (bez ukośnika na końcu).
 export const SITE_URL = 'https://www.thumbpro.es';
 // Kod z Google Search Console (metoda "Tag HTML") – sama wartość z content="...".
 const GOOGLE_VERIFICATION = 'lLIfYDep49lxUrTJ1ZTnKcLHBWlnK1XiOl9zCT04SYc';
-
-const OG_IMAGE = '/projects/casos (3).webp';
 
 // Waluta musi zgadzać się z cenami w translations.js
 const LOCALES = {
@@ -19,27 +20,31 @@ const LOCALES = {
 const DEFAULT_LANGUAGE = 'en';
 
 const absolute = (path) => SITE_URL + encodeURI(path);
-const pageUrl = (code) => absolute(LANGUAGES.find((l) => l.code === code).path);
+const pageUrl = (language, game) => absolute(pathFor(language, game));
 const escape = (text) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const offer = (plan, code) => {
+const offer = (plan, language, game) => {
   const price = Number(plan.price.replace(/\D/g, ''));
-  const priceCurrency = LOCALES[code].currency;
+  const priceCurrency = LOCALES[language].currency;
   return {
     '@type': 'Offer',
     name: plan.title,
     description: `${plan.desc} ${plan.features.join(', ')}.`,
-    url: `${pageUrl(code)}#precios`,
+    url: `${pageUrl(language, game)}#precios`,
     ...(plan.monthly
       ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency, unitCode: 'MON' } }
       : { price, priceCurrency }),
   };
 };
 
-const structuredData = (code) => {
-  const t = translations[code];
+const structuredData = ({ language, game }) => {
+  const t = translations[language];
+  const { description } = pageMeta({ language, game });
   const organization = `${SITE_URL}/#organization`;
+  const url = pageUrl(language, game);
+  const service = game ? games[game][language].link : t.meta.service;
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -47,8 +52,8 @@ const structuredData = (code) => {
         '@type': 'Organization',
         '@id': organization,
         name: 'ThumbPro+',
-        url: pageUrl(code),
-        logo: absolute('/projects/logo.png'),
+        url: SITE_URL,
+        logo: absolute('/logo.png'),
         description: t.meta.description,
         founder: { '@type': 'Person', name: 'Kuba' },
       },
@@ -62,56 +67,81 @@ const structuredData = (code) => {
       },
       {
         '@type': 'Service',
-        name: t.meta.service,
+        name: service,
         serviceType: t.meta.service,
-        description: t.meta.description,
-        url: pageUrl(code),
+        description,
+        url,
         provider: { '@id': organization },
         areaServed: ['ES', 'US', 'GB', 'PL'].map((name) => ({ '@type': 'Country', name })),
-        offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], code)),
+        offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], language, game)),
       },
+      ...(game
+        ? [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'ThumbPro+', item: pageUrl(language) },
+                { '@type': 'ListItem', position: 2, name: service, item: url },
+              ],
+            },
+          ]
+        : []),
     ],
   };
 };
 
-export const buildHead = (code) => {
-  const { title, description } = translations[code].meta;
-  const others = LANGUAGES.filter((l) => l.code !== code).flatMap((l) => LOCALES[l.code].og);
-  const [locale, ...sameLanguage] = LOCALES[code].og;
+export const buildHead = (route) => {
+  const { language, game, notFound } = route;
+  const { title, description } = pageMeta(route);
+  if (notFound) return [`<title>${escape(title)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
+
+  const url = pageUrl(language, game);
+  const others = LANGUAGES.filter((l) => l.code !== language).flatMap((l) => LOCALES[l.code].og);
+  const [locale, ...sameLanguage] = LOCALES[language].og;
 
   return [
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
-    `<link rel="canonical" href="${pageUrl(code)}" />`,
-    ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.code)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LANGUAGE)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.code, game)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LANGUAGE, game)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="ThumbPro+" />`,
-    `<meta property="og:url" content="${pageUrl(code)}" />`,
+    `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${escape(title)}" />`,
     `<meta property="og:description" content="${escape(description)}" />`,
     `<meta property="og:locale" content="${locale}" />`,
     ...[...sameLanguage, ...others].map((l) => `<meta property="og:locale:alternate" content="${l}" />`),
-    `<meta property="og:image" content="${absolute(OG_IMAGE)}" />`,
-    `<meta property="og:image:type" content="image/webp" />`,
-    `<meta property="og:image:width" content="1920" />`,
-    `<meta property="og:image:height" content="1080" />`,
+    // Podgląd linku (WhatsApp, Discord, X): /public/og, 1200×630
+    `<meta property="og:image" content="${absolute(`/og/${game ?? 'thumbpro'}.jpg`)}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     GOOGLE_VERIFICATION && `<meta name="google-site-verification" content="${escape(GOOGLE_VERIFICATION)}" />`,
-    `<script type="application/ld+json">${JSON.stringify(structuredData(code)).replace(/</g, '\\u003c')}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(structuredData(route)).replace(/</g, '\\u003c')}</script>`,
   ]
     .filter(Boolean)
     .join('\n    ');
 };
 
-// Mapa strony z całym portfolio – w HTML jest tylko pierwszych 12 miniatur, resztę Google znajdzie tutaj
+// Mapa strony: każda strona gry ze swoją całą galerią (w HTML jest tylko początek)
+const pageImages = (game) => [
+  ...channels
+    .filter((c) => !game || c.game === game)
+    .flatMap((c) => c.videos)
+    .filter((video) => video.img)
+    .map((video) => `${video.img}-1600.webp`),
+  ...(game ? galleries[game] : homeSelection).map((item) => `${item.src}-960.webp`),
+];
+
 export const buildSitemap = (date) => {
-  const images = allProjects
-    .map((p) => `    <image:image><image:loc>${escape(absolute(p.img))}</image:loc></image:image>`)
-    .join('\n');
-  const urls = LANGUAGES.map(
-    (l) => `  <url>\n    <loc>${pageUrl(l.code)}</loc>\n    <lastmod>${date}</lastmod>\n${images}\n  </url>`
-  ).join('\n');
+  const urls = ROUTES.map(({ language, game }) => {
+    const images = pageImages(game)
+      .map((src) => `    <image:image><image:loc>${escape(absolute(src))}</image:loc></image:image>`)
+      .join('\n');
+    return `  <url>\n    <loc>${pageUrl(language, game)}</loc>\n    <lastmod>${date}</lastmod>\n${images}\n  </url>`;
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}

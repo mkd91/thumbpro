@@ -1,9 +1,33 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { wallColumns } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { isFinePointer, prefersReducedMotion, clamp } from '../lib/motion';
+import { small } from '../lib/images';
 import { Note, Scribble } from '../components/Hand';
+import { cn } from '../components/UI';
+
+const COLUMNS = 7;
+const MIN_PER_COLUMN = 10; // tyle miniatur wystarcza, żeby kolumna była dłuższa od ekranu
+
+// Dzieli miniatury na kolumny. Gdy jest ich mało (CS2, vlogi), każda kolumna dostaje wszystkie,
+// ale zaczyna w innym miejscu, żeby ta sama miniatura nie powtarzała się obok siebie.
+const toColumns = (items) =>
+  Array.from({ length: COLUMNS }, (_, col) => {
+    const column =
+      items.length >= COLUMNS * 3
+        ? items.filter((_, i) => i % COLUMNS === col)
+        : items.map((_, i) => items[(i + col * 3) % items.length]);
+    const repeats = Math.ceil(MIN_PER_COLUMN / column.length);
+    return Array.from({ length: repeats }, () => column).flat();
+  });
+
+// Długie nazwy gier (np. "de Marvel Rivals") muszą zmieścić się w jednej linii: rozmiar liczymy
+// z liczby znaków. Kroju "poster" jeden znak ma średnio ok. 0.44em szerokości.
+const fitTitle = (title, highlight) => {
+  const longest = Math.max(title[0].length, title[1].length + 1 + highlight.length);
+  const width = (longest * 0.44 + 0.6).toFixed(2); // w em, z zapasem na pomarańczowe tło
+  return `clamp(2.5rem, min(calc((100vw - 2.5rem) / ${width}), ${Math.floor(1240 / width)}px), 11.5rem)`;
+};
 
 // Kursor myszy "klikający" w wyróżnione słowo
 const ClickPointer = () => (
@@ -15,15 +39,17 @@ const ClickPointer = () => (
   </span>
 );
 
-const Hero = () => {
+// Ściana miniatur z nagłówkiem. `compact` – niższa wersja na strony gier.
+const Hero = ({ title, highlight, desc, note, wall, secondary, compact = false }) => {
   const { t } = useLanguage();
   const sectionRef = useRef(null);
   const wallRef = useRef(null);
   const contentRef = useRef(null);
+  const columns = useMemo(() => toColumns(wall), [wall]);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const wall = wallRef.current;
+    const wallEl = wallRef.current;
     const content = contentRef.current;
     const reduced = prefersReducedMotion();
     const fine = isFinePointer();
@@ -63,8 +89,8 @@ const Hero = () => {
         // Przewijanie: ściana się prostuje i przybliża, treść odjeżdża w górę
         if (!reduced) {
           const p = clamp(window.scrollY / rect.h);
-          wall.style.setProperty('--rx', `${26 - 18 * p}deg`);
-          wall.style.setProperty('--s', `${1.12 + 0.3 * p}`);
+          wallEl.style.setProperty('--rx', `${26 - 18 * p}deg`);
+          wallEl.style.setProperty('--s', `${1.12 + 0.3 * p}`);
           content.style.transform = `translate3d(0, ${-p * 140}px, 0)`;
           content.style.opacity = `${1 - p * 1.4}`;
         }
@@ -92,7 +118,11 @@ const Hero = () => {
     'radial-gradient(circle at var(--mx, 68%) var(--my, 42%), transparent 0, transparent 110px, #000 min(46vw, 420px))';
 
   return (
-    <section id="top" ref={sectionRef} className="relative h-[100svh] min-h-[640px] overflow-hidden">
+    <section
+      id="top"
+      ref={sectionRef}
+      className={cn('relative overflow-hidden', compact ? 'h-[78svh] min-h-[560px]' : 'h-[100svh] min-h-[640px]')}
+    >
       {/* ŚCIANA MINIATUR */}
       <div aria-hidden="true" className="absolute inset-0 [perspective:1400px]">
         <div
@@ -104,32 +134,29 @@ const Hero = () => {
             transform: 'translate(-50%, -50%) rotateX(var(--rx)) rotateZ(-12deg) scale(var(--s))',
           }}
         >
-          {wallColumns.map((column, i) => {
-            // Każda kolumna = lista ×2 (żeby była dłuższa od ekranu), zdublowana dla płynnej pętli
-            const set = [...column, ...column];
-            return (
-              <div key={i} className="relative h-[150vh] w-[180px] md:w-[300px] shrink-0">
-                <div
-                  className="absolute inset-x-0 top-0 flex flex-col gap-3 md:gap-5 animate-column"
-                  style={{
-                    animationDuration: `${70 + (i % 3) * 18}s`,
-                    animationDirection: i % 2 ? 'reverse' : 'normal',
-                  }}
-                >
-                  {[...set, ...set].map((src, j) => (
-                    <img
-                      key={j}
-                      src={src}
-                      alt=""
-                      decoding="async"
-                      fetchPriority="low"
-                      className="aspect-video w-full rounded-md object-cover bg-ink-900"
-                    />
-                  ))}
-                </div>
+          {columns.map((column, i) => (
+            <div key={i} className="relative h-[150vh] w-[180px] md:w-[300px] shrink-0">
+              <div
+                className="absolute inset-x-0 top-0 flex flex-col gap-3 md:gap-5 animate-column"
+                style={{
+                  animationDuration: `${70 + (i % 3) * 18}s`,
+                  animationDirection: i % 2 ? 'reverse' : 'normal',
+                }}
+              >
+                {/* Lista zdublowana dla płynnej pętli */}
+                {[...column, ...column].map((item, j) => (
+                  <img
+                    key={j}
+                    src={small(item)}
+                    alt=""
+                    decoding="async"
+                    fetchPriority="low"
+                    className="aspect-video w-full rounded-md object-cover bg-ink-900"
+                  />
+                ))}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
 
@@ -143,31 +170,36 @@ const Hero = () => {
       <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-ink via-ink/80 to-transparent" />
 
       {/* Odręczny dopisek autora */}
-      <div
-        data-reveal="draw"
-        style={{ '--d': '1300ms' }}
-        className="pointer-events-none absolute right-[6%] top-[18%] z-10 hidden md:flex flex-col items-end"
-      >
-        <Note className="rotate-[4deg] text-[30px] md:text-[32px]">{t.hero.note}</Note>
-        <Scribble shape="arrow" className="mr-24 mt-1 h-20 w-20" />
-      </div>
+      {note && (
+        <div
+          data-reveal="draw"
+          style={{ '--d': '1300ms' }}
+          className="pointer-events-none absolute right-[6%] top-[18%] z-10 hidden md:flex flex-col items-end"
+        >
+          <Note className="rotate-[4deg] text-[30px] md:text-[32px]">{note}</Note>
+          <Scribble shape="arrow" className="mr-24 mt-1 h-20 w-20" />
+        </div>
+      )}
 
       {/* TREŚĆ */}
       <div
         ref={contentRef}
         className="relative z-10 container-site flex h-full flex-col justify-end pb-10 md:pb-14 pt-28 will-change-transform"
       >
-        <h1 className="poster text-[clamp(4.25rem,12.5vw,13.5rem)] [text-shadow:var(--hero-shadow)]">
+        <h1
+          className="poster text-[clamp(4.25rem,12.5vw,13.5rem)] [text-shadow:var(--hero-shadow)]"
+          style={compact ? { fontSize: fitTitle(title, highlight) } : undefined}
+        >
           <span className="block overflow-hidden pt-[0.06em]">
-            <span className="block animate-rise [animation-delay:0.1s]">{t.hero.title[0]}</span>
+            <span className="block animate-rise [animation-delay:0.1s]">{title[0]}</span>
           </span>{' '}
           <span className="block">
             <span className="inline-block overflow-hidden pt-[0.06em] align-bottom">
-              <span className="inline-block animate-rise [animation-delay:0.22s]">{t.hero.title[1]}</span>
+              <span className="inline-block animate-rise [animation-delay:0.22s]">{title[1]}</span>
             </span>{' '}
             <span className="relative inline-block animate-fade [animation-delay:0.55s]">
               <span className="relative inline-block -rotate-2 bg-signal px-[0.1em] pt-[0.06em] text-night [text-shadow:none]">
-                {t.hero.highlight}
+                {highlight}
               </span>
               <ClickPointer />
             </span>
@@ -175,21 +207,18 @@ const Hero = () => {
         </h1>
 
         <div className="mt-10 md:mt-12 grid gap-8 md:grid-cols-12 md:items-end animate-fade [animation-delay:0.75s]">
-          <p className="md:col-span-6 lg:col-span-5 text-lg md:text-xl leading-relaxed text-paper/75">
-            {t.hero.desc}
-          </p>
-          <div className="md:col-span-6 lg:col-span-7 flex flex-wrap items-center gap-3 md:justify-end">
+          <p className="md:col-span-6 lg:col-span-5 text-lg md:text-xl leading-relaxed text-paper/75">{desc}</p>
+          <div className="md:col-span-6 lg:col-span-7 flex flex-wrap items-center gap-3 md:justify-end max-sm:[&>a]:flex-1 max-sm:[&>a]:whitespace-nowrap max-sm:[&>a]:px-3">
             <a href="#contacto" className="btn-primary group">
               {t.hero.btnPrimary}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
             </a>
-            <a href="#trabajos" className="btn-ghost bg-ink/40 backdrop-blur-sm">
-              {t.hero.btnSecondary}
+            <a href={secondary.href} className="btn-ghost bg-ink/40 backdrop-blur-sm">
+              {secondary.label}
             </a>
           </div>
         </div>
       </div>
-
     </section>
   );
 };

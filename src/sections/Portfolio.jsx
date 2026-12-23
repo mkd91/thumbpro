@@ -1,44 +1,26 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { Maximize2 } from 'lucide-react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Section, SectionHeader, cn } from '../components/UI';
+import GameLinks from '../components/GameLinks';
 import Lightbox from '../components/Lightbox';
-import { allProjects } from '../data/data';
+import { galleries, homeSelection } from '../data/data';
+import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
+import { gridImage } from '../lib/images';
 
-const PAGE_SIZE = 12;
-const ALL = '__all__';
+const FIRST = 18; // tyle miniatur widać na stronie gry przed kliknięciem "Ver las 52"
 
-// Widok "Todo": przeplatamy kategorie, żeby siatka nie była 50× Valorant z rzędu
-const interleave = (items) => {
-  const groups = {};
-  items.forEach((item) => (groups[item.category] ??= []).push(item));
-  const lists = Object.values(groups);
-  const out = [];
-  for (let i = 0; out.length < items.length; i++) {
-    lists.forEach((list) => list[i] && out.push(list[i]));
-  }
-  return out;
-};
-
-const Portfolio = () => {
-  const { t } = useLanguage();
-  const [category, setCategory] = useState(ALL);
-  const [visible, setVisible] = useState(PAGE_SIZE);
+// Strona główna: wybór z wszystkich gier. Strona gry: cała jej galeria.
+const Portfolio = ({ game }) => {
+  const { language, t } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
   const [activeId, setActiveId] = useState(null); // miniatura "pożyczona" przez podgląd – ukryta w siatce
   const gridRef = useRef(null);
 
-  const categories = useMemo(() => [...new Set(allProjects.map((p) => p.category))], []);
-
-  const items = useMemo(
-    () => (category === ALL ? interleave(allProjects) : allProjects.filter((p) => p.category === category)),
-    [category]
-  );
-
-  const selectCategory = (cat) => {
-    setCategory(cat);
-    setVisible(PAGE_SIZE);
-  };
+  const all = game ? galleries[game] : homeSelection;
+  const items = expanded ? all : all.slice(0, FIRST);
+  const altFor = useCallback((item) => games[item.game][language].alt, [language]);
+  const labelFor = useCallback((item) => games[item.game].name[language], [language]);
 
   const getThumb = useCallback((id) => gridRef.current?.querySelector(`[data-thumb="${id}"]`), []);
   const closeLightbox = useCallback(() => {
@@ -46,95 +28,67 @@ const Portfolio = () => {
     setActiveId(null);
   }, []);
 
-  const filters = [ALL, ...categories];
-
   return (
-    <Section id="trabajos" className="border-t border-ink-700">
+    <Section id="trabajos" className={game ? undefined : "border-t border-ink-700"}>
       <div className="container-site">
-        <SectionHeader eyebrow={t.portfolio.eyebrow} title={t.portfolio.title} desc={t.portfolio.desc} note={t.portfolio.note} />
+        <SectionHeader
+          title={game ? games[game][language].gallery(all.length) : t.portfolio.title}
+          note={game ? undefined : t.portfolio.note}
+          className="mb-8 md:mb-10"
+        />
 
-        {/* FILTRY */}
-        <div data-reveal className="-mx-5 md:mx-0 mb-8 overflow-x-auto px-5 md:px-0 [scrollbar-width:none]">
-          <div className="flex gap-2 w-max md:w-auto md:flex-wrap" role="tablist">
-            {filters.map((cat) => {
-              const active = category === cat;
-              return (
-                <button
-                  key={cat}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => selectCategory(cat)}
-                  className={cn(
-                    "h-10 rounded-full border px-5 text-[14px] whitespace-nowrap transition-colors duration-300",
-                    active
-                      ? "border-signal bg-signal font-semibold text-night shadow-[0_8px_24px_-10px_rgb(var(--signal))]"
-                      : "border-ink-700 text-paper-dim hover:border-paper-mute hover:text-paper"
-                  )}
-                >
-                  {cat === ALL ? t.portfolio.filterAll : cat}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <GameLinks className="mb-8" />
 
-        {/* SIATKA */}
-        <ul ref={gridRef} className="group/grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          {items.slice(0, visible).map((item, i) => (
+        <ul ref={gridRef} className="group/grid grid grid-cols-2 gap-2 sm:gap-3 md:gap-4 lg:grid-cols-3">
+          {items.map((item, i) => (
             <li
-              key={`${category}-${item.id}`}
-              className="transition-opacity duration-500 [@media(pointer:fine)]:group-hover/grid:opacity-45 [@media(pointer:fine)]:hover:!opacity-100"
+              key={item.id}
+              className={cn(
+                "transition-opacity duration-500 [@media(pointer:fine)]:group-hover/grid:opacity-45 [@media(pointer:fine)]:hover:!opacity-100",
+                i >= FIRST && "animate-fade"
+              )}
+              style={i >= FIRST ? { animationDelay: `${((i - FIRST) % 12) * 40}ms` } : undefined}
             >
-              {/* Kolejne miniatury wjeżdżają po kolei po zmianie filtra / "Mostrar más" */}
-              <div className="animate-fade" style={{ animationDelay: `${(i % PAGE_SIZE) * 45}ms` }}>
-                <button
-                  data-thumb={item.id}
-                  onClick={() => {
-                    setActiveId(item.id);
-                    setOpenIndex(i);
-                  }}
-                  aria-label={`${t.portfolio.open}: ${item.category}`}
-                  className={cn(
-                    "group relative block w-full overflow-hidden rounded-lg bg-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal",
-                    activeId === item.id && "invisible"
-                  )}
-                >
-                  <img
-                    src={item.img}
-                    alt={t.portfolio.alt(item.category)}
-                    loading="lazy"
-                    className="aspect-video w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.9,0.1,1)] group-hover:scale-[1.06]"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span className="pointer-events-none absolute inset-x-4 bottom-3.5 flex translate-y-3 items-center justify-between opacity-0 transition duration-500 ease-[cubic-bezier(0.2,0.9,0.1,1)] group-hover:translate-y-0 group-hover:opacity-100">
-                    <span className="text-[14px] font-semibold text-paper">{item.category}</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-paper text-ink">
-                      <Maximize2 size={15} />
-                    </span>
-                  </span>
-                </button>
-              </div>
+              <button
+                data-thumb={item.id}
+                onClick={() => {
+                  setActiveId(item.id);
+                  setOpenIndex(i);
+                }}
+                aria-label={`${t.portfolio.open}: ${labelFor(item)}`}
+                className={cn(
+                  "group relative block w-full overflow-hidden rounded-lg bg-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
+                  activeId === item.id && "invisible"
+                )}
+              >
+                <img
+                  {...gridImage(item)}
+                  sizes="(min-width: 1320px) 410px, (min-width: 1024px) 31vw, 47vw"
+                  alt={altFor(item)}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.9,0.1,1)] group-hover:scale-[1.04]"
+                />
+              </button>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col items-center gap-4">
-          <p className="font-mono text-[12px] text-paper-mute">
-            {t.portfolio.showing} {Math.min(visible, items.length)} {t.portfolio.of} {items.length}
-          </p>
-          {visible < items.length && (
-            <button onClick={() => setVisible((v) => v + PAGE_SIZE)} className="btn-ghost">
-              {t.portfolio.loadMore}
+        {items.length < all.length && (
+          <div className="mt-10 flex justify-center">
+            <button onClick={() => setExpanded(true)} className="btn-ghost">
+              {t.portfolio.showAll(all.length)}
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {openIndex !== null && (
         <Lightbox
-          items={items}
+          items={all}
           startIndex={openIndex}
           getThumb={getThumb}
+          altFor={altFor}
+          labelFor={labelFor}
           onIndexChange={setActiveId}
           onClose={closeLightbox}
           t={t}
