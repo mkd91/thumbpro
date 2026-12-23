@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { cn } from './UI';
+import { Roll, cn } from './UI';
 import { useLanguage } from '../context/LanguageContext';
 import { lockScroll } from '../lib/motion';
 import { pathFor } from '../lib/routes';
@@ -84,7 +84,7 @@ const Navbar = () => {
           </a>
 
           <ul ref={listRef} onPointerLeave={() => setHovered(null)} className="relative hidden items-center lg:flex">
-            <li ref={markRef} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-full bg-signal/[0.12] opacity-0 transition-all duration-500 ease-out dark:bg-signal/[0.18]" />
+            <li ref={markRef} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-full bg-signal-soft/[0.16] opacity-0 transition-all duration-500 ease-out" />
             {SECTIONS.map(([id, key]) => (
               <li key={id}>
                 <a
@@ -112,8 +112,8 @@ const Navbar = () => {
             >
               <ThemeIcon size={17} />
             </button>
-            <a href={sectionHref('contacto')} className="btn-primary h-11 px-5 text-[14px]">
-              {t.nav.contact}
+            <a href={sectionHref('contacto')} className="btn-primary h-11 rounded-[14px] px-5 text-[15px]">
+              <Roll>{t.nav.contact}</Roll>
             </a>
           </div>
 
@@ -140,8 +140,8 @@ const Navbar = () => {
               ))}
             </ul>
             <div className="mt-3 grid grid-cols-2 gap-2 px-3">
-              <a href={sectionHref('contacto')} onClick={close} className="btn-primary px-3">{t.nav.contact}</a>
-              <a href={sectionHref('llamada')} onClick={close} className="btn-ghost px-3">{t.nav.call}</a>
+              <a href={sectionHref('contacto')} onClick={close} className="btn-primary px-3 text-[15px]">{t.nav.contact}</a>
+              <a href={sectionHref('llamada')} onClick={close} className="btn-ghost px-3 text-[15px]">{t.nav.call}</a>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-ink-700 px-5 py-3">
               <LanguageSwitch inline />

@@ -17,7 +17,8 @@
   --paper-dim: 96 87 80;
   --paper-mute: 116 106 98;
   --signal: 255 92 31;
-  --signal-ink: 190 62 10;            /* pomarańcz do małych tekstów (kontrast 4,5:1) */
+  --signal-ink: 244 84 0;             /* pomarańcz liczb i małych napisów */
+  --signal-soft: 255 128 48;          /* jasne tło pigułek (używane z przezroczystością) */
 
   /* Tło: biel u góry, bardzo jasny pomarańcz u dołu */
   --page: linear-gradient(180deg, #fff 0%, #fffdfc 38%, #fff7f1 78%, #fff1e7 100%);
@@ -25,6 +26,11 @@
   --glow-a: 0.085;
   --grid: 120 60 25 / 0.07;
   --cell: 0.15;                       /* siła podświetlonej komórki */
+
+  --ghost-a: 255 255 255;
+  --ghost-b: 247 240 235;
+  --ghost-shine: 0.9;
+  --ghost-line: 96 48 20 / 0.1;
 
   --ring: 0 0 0 1px rgb(96 48 20 / 0.06);
   --shadow-soft: var(--ring), 0 1px 2px rgb(96 48 20 / 0.05), 0 6px 18px -8px rgb(96 48 20 / 0.12);
@@ -42,13 +48,19 @@
   --paper-dim: 175 165 157;
   --paper-mute: 138 128 120;
   --signal: 255 106 43;
-  --signal-ink: 255 154 104;
+  --signal-ink: 255 138 58;
+  --signal-soft: 255 128 48;
 
   --page: linear-gradient(180deg, #0d0c0b 0%, #0e0c0a 42%, #160f0a 82%, #1d110a 100%);
   --glow: 255 100 36;
   --glow-a: 0.09;
   --grid: 255 225 205 / 0.06;
   --cell: 0.16;
+
+  --ghost-a: 48 42 38;
+  --ghost-b: 35 31 28;
+  --ghost-shine: 0.1;
+  --ghost-line: 255 230 214 / 0.1;
 
   --ring: 0 0 0 1px rgb(255 230 214 / 0.07);
   --shadow-soft: var(--ring), 0 6px 18px -8px rgb(0 0 0 / 0.5);
@@ -107,19 +119,66 @@ body {
     @apply rounded-[26px] bg-ink-900 shadow-card;
   }
 
+  /* Przyciski: miękki prostokąt, gradient, światło od góry i kolorowy cień */
   .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
+    @apply inline-flex h-[50px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[16px] px-7 text-[16px] font-semibold tracking-[-0.01em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), filter 0.35s var(--ease);
+  }
+  /* Pomarańczowy lakier: gradient i światło od góry. Też na małych elementach (wybrana gra, dzień rozmowy). */
+  .gloss {
+    @apply text-white;
+    background: linear-gradient(180deg, #ff8442 0%, #fb5f1c 52%, #ec4204 100%);
+    text-shadow: 0 1px 1px rgb(130 34 0 / 0.28);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), inset 0 2px 5px rgb(255 214 184 / 0.45), 0 1px 2px rgb(150 40 0 / 0.3), 0 6px 14px -7px rgb(243 74 8 / 0.5);
   }
   .btn-primary {
-    @apply btn text-night hover:-translate-y-0.5 active:translate-y-0;
-    background: linear-gradient(180deg, rgb(255 126 64), rgb(255 88 26));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(120 40 0 / 0.25), 0 12px 24px -12px rgb(255 88 26 / 0.75);
+    @apply btn gloss hover:-translate-y-0.5 active:translate-y-0 active:brightness-95;
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.45),
+      inset 0 3px 7px rgb(255 214 184 / 0.5),
+      0 1px 2px rgb(150 40 0 / 0.3),
+      0 10px 22px -8px rgb(243 74 8 / 0.5);
   }
   .btn-primary:hover {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 2px rgb(120 40 0 / 0.25), 0 18px 30px -12px rgb(255 88 26 / 0.85);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.5),
+      inset 0 4px 10px rgb(255 214 184 / 0.6),
+      0 1px 2px rgb(150 40 0 / 0.3),
+      0 18px 32px -10px rgb(243 74 8 / 0.62);
   }
   .btn-ghost {
-    @apply btn bg-ink-900 text-paper shadow-soft hover:-translate-y-0.5 hover:shadow-card active:translate-y-0 dark:bg-ink-800;
+    @apply btn text-paper hover:-translate-y-0.5 active:translate-y-0;
+    background: linear-gradient(180deg, rgb(var(--ghost-a)), rgb(var(--ghost-b)));
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / var(--ghost-shine)), 0 0 0 1px rgb(var(--ghost-line)), 0 1px 2px rgb(96 48 20 / 0.08), 0 8px 18px -10px rgb(96 48 20 / 0.22);
+  }
+  .btn-ghost:hover {
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / var(--ghost-shine)), 0 0 0 1px rgb(var(--ghost-line)), 0 1px 2px rgb(96 48 20 / 0.08), 0 16px 26px -14px rgb(96 48 20 / 0.34);
+  }
+
+  /* Po najechaniu napis wyjeżdża w górę, a z dołu wjeżdża ten sam (komponent Roll) */
+  .roll {
+    @apply relative inline-block overflow-hidden leading-[22px];
+  }
+  .roll > span,
+  .roll::after {
+    display: block;
+    transition: transform 0.5s var(--ease);
+  }
+  .roll::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 100% 0 auto;
+  }
+  @media (hover: hover) {
+    .btn:hover .roll > span,
+    .btn:hover .roll::after,
+    .btn-primary:hover .roll > span,
+    .btn-primary:hover .roll::after,
+    .btn-ghost:hover .roll > span,
+    .btn-ghost:hover .roll::after {
+      transform: translateY(-100%);
+    }
   }
 }
 

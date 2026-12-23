@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import ArcStrip from '../components/ArcStrip';
-import { cn } from '../components/UI';
+import { Roll, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 import { prefersReducedMotion, rippleFrom } from '../lib/motion';
 
@@ -69,12 +69,12 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
 
         <p className="mx-auto mt-9 max-w-[50ch] animate-fade text-balance text-[17px] leading-relaxed text-paper-dim [animation-delay:480ms] md:mt-11 md:text-lg">{desc}</p>
 
-        <div className="mt-8 flex animate-fade justify-center gap-2.5 [animation-delay:580ms] sm:gap-3 max-sm:[&>a]:flex-1 max-sm:[&>a]:px-3">
+        <div className="mt-8 flex animate-fade justify-center gap-2.5 [animation-delay:580ms] sm:gap-3 max-sm:[&>a]:flex-1 max-sm:[&>a]:px-3 max-sm:[&>a]:text-[15px]">
           <a href="#contacto" className="btn-primary group">
-            {t.hero.btnPrimary}
+            <Roll>{t.hero.btnPrimary}</Roll>
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
-          <a href={secondary.href} className="btn-ghost">{secondary.label}</a>
+          <a href={secondary.href} className="btn-ghost"><Roll>{secondary.label}</Roll></a>
         </div>
       </div>
 

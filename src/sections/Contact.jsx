@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays } from 'lucide-react';
-import { Section, SectionTitle, cn } from '../components/UI';
+import { Roll, Section, SectionTitle, cn } from '../components/UI';
 import CallFields from '../components/CallFields';
 import { callUrl } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
@@ -113,7 +113,7 @@ const Contact = () => {
             {booksOnline ? (
               <a href={callUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-14 w-full text-base">
                 <CalendarDays size={18} />
-                {c.call.book}
+                <Roll>{c.call.book}</Roll>
               </a>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
@@ -175,7 +175,7 @@ const Contact = () => {
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.trap} onChange={update('trap')} className="hidden" />
 
                 <button type="submit" disabled={status === 'sending'} className="btn-primary group h-14 w-full text-base">
-                  {status === 'sending' ? c.form.sending : isCall ? c.call.btn : c.form.btn}
+                  {status === 'sending' ? c.form.sending : <Roll>{isCall ? c.call.btn : c.form.btn}</Roll>}
                   {status !== 'sending' && <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />}
                 </button>
 
@@ -184,7 +184,7 @@ const Contact = () => {
                     role="status"
                     className={cn(
                       "rounded-[14px] px-4 py-3 text-center text-sm font-medium",
-                      status === 'success' ? "bg-signal/[0.12] text-signal-ink" : "border border-signal/50 text-signal-ink"
+                      status === 'success' ? "bg-signal-soft/[0.16] text-paper" : "border border-signal/60 text-paper"
                     )}
                   >
                     {feedback}

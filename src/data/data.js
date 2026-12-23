@@ -157,15 +157,15 @@ export const channels = [
   },
 ];
 
-// --- KLIENCI (zdanie o autorze + opinie, w tej samej kolejności co reviews w translations.js) ---
+// --- KLIENCI (pod zdaniem o autorze i w opiniach, w tej samej kolejności co reviews w translations.js) ---
 export const clients = [
   {
-    name: "StarWraith",
-    short: "StarWraith",
-    image: "/canales/starwraith.webp",
-    channelId: "UCdA-7YYxcgd0hLg6QwgNHYQ",
-    subscribers: 172000,
-    url: "https://www.youtube.com/@iamStarWraith",
+    name: "Black Valorant en Español",
+    short: "Black",
+    image: "/canales/black.webp",
+    channelId: "UCD9BOMWDn1bHnHSZvoMuWOA",
+    subscribers: 613000,
+    url: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
   },
   {
     name: "Toniki",
@@ -176,12 +176,12 @@ export const clients = [
     url: "https://www.youtube.com/@Toniki",
   },
   {
-    name: "Black Valorant en Español",
-    short: "Black",
-    image: "/canales/black.webp",
-    channelId: "UCD9BOMWDn1bHnHSZvoMuWOA",
-    subscribers: 613000,
-    url: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
+    name: "StarWraith",
+    short: "StarWraith",
+    image: "/canales/starwraith.webp",
+    channelId: "UCdA-7YYxcgd0hLg6QwgNHYQ",
+    subscribers: 172000,
+    url: "https://www.youtube.com/@iamStarWraith",
   },
 ];
 

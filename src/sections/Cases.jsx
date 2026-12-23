@@ -73,7 +73,7 @@ const ChannelCase = ({ channel, wide, showGame, as = 'h3', className }) => {
             </span>
           </p>
         </div>
-        <ViewsPill solid className="max-sm:ml-14">{withLabel(sum(channel.videos.map(live.views)))}</ViewsPill>
+        <ViewsPill live className="max-sm:ml-14">{withLabel(sum(channel.videos.map(live.views)))}</ViewsPill>
       </header>
 
       <ul className={cn("grid flex-1 grid-cols-2 content-between gap-x-3 gap-y-5 md:gap-x-5", wide && "lg:grid-cols-[2.9fr_1fr] lg:gap-y-4")}>

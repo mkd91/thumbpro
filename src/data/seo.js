@@ -30,7 +30,7 @@ const offer = (plan, language, game) => {
   return {
     '@type': 'Offer',
     name: plan.title,
-    description: `${plan.desc} ${plan.features.join(', ')}.`,
+    description: `${plan.features.join(', ').replace(/\u2060/g, '')}.`,
     url: `${pageUrl(language, game)}#precios`,
     ...(plan.monthly
       ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency, unitCode: 'MON' } }

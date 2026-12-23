@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
-import { Section, SectionTitle, cn } from '../components/UI';
+import { Roll, Section, SectionTitle, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 import { scrollToId } from '../lib/motion';
 
@@ -42,7 +42,7 @@ const Pricing = () => {
                 <div className="flex min-h-[28px] items-center justify-between gap-3">
                   <h3 className="text-[17px] font-semibold tracking-[-0.015em]">{plan.title}</h3>
                   {popular && (
-                    <span className="whitespace-nowrap rounded-full bg-signal px-3 py-1 text-xs font-semibold text-night">{t.services.popular}</span>
+                    <span className="whitespace-nowrap rounded-full bg-signal-soft/[0.17] px-3 py-1 text-xs font-bold text-signal-ink">{t.services.popular}</span>
                   )}
                 </div>
 
@@ -54,7 +54,7 @@ const Pricing = () => {
                 <ul className="mt-6 flex-1 space-y-3 text-[15px] leading-snug">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-3">
-                      <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-signal/[0.14] text-signal-ink">
+                      <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-signal-soft/[0.17] text-signal-ink">
                         <Check size={12} strokeWidth={3} />
                       </span>
                       {feature}
@@ -67,7 +67,7 @@ const Pricing = () => {
                   {...(key === 'sub' ? { href: '#llamada' } : { onClick: () => handleOrder(plan.title) })}
                   className={cn("mt-8 w-full", popular ? "btn-primary" : "btn-ghost")}
                 >
-                  {plan.btn}
+                  <Roll>{plan.btn}</Roll>
                 </OrderButton>
               </article>
             );

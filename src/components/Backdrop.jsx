@@ -29,7 +29,9 @@ const Backdrop = () => {
       cellW = w < 768 ? 96 : 128;
       cellH = (cellW * 9) / 16;
       // Środek ekranu = środek komórki; pełne piksele, żeby linie były ostre
-      offsetX = (Math.round((document.documentElement.clientWidth - cellW) / 2) % cellW) - cellW;
+      // (przy zablokowanym przewijaniu miejsce po pasku zajmuje margines – patrz lockScroll)
+      const page = document.documentElement.clientWidth - (parseFloat(document.body.style.paddingRight) || 0);
+      offsetX = (Math.round((page - cellW) / 2) % cellW) - cellW;
       root.style.setProperty('--cell-w', `${cellW}px`);
       root.style.setProperty('--cell-h', `${cellH}px`);
       root.style.setProperty('--grid-x', `${offsetX}px`);

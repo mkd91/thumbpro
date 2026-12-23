@@ -23,6 +23,7 @@ export default {
         signal: {
           DEFAULT: "rgb(var(--signal) / <alpha-value>)",      // jedyny kolor akcentu
           ink: "rgb(var(--signal-ink) / <alpha-value>)",      // ten sam akcent jako mały tekst
+          soft: "rgb(var(--signal-soft) / <alpha-value>)",    // jasne tło pigułek
         },
         night: "#1a0d05",                                     // stały ciemny (tekst na pomarańczowym)
       },

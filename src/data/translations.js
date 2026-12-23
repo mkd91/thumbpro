@@ -60,8 +60,7 @@ export const translations = {
       next: "Siguiente"
     },
     about: {
-      // {0}, {1}, {2} – klienci z data.js (nazwa ze zdjęciem kanału)
-      text: "Soy Kuba. Trabajo directamente con creadores como {0}, {1} y {2}, sin intermediarios ni plantillas. Me escribes a mí y te respondo yo."
+      text: "Una buena miniatura no es la más bonita, es la que hace que tu dedo pare."
     },
     workflow: {
       title: "Así nace una miniatura",
@@ -131,16 +130,16 @@ export const translations = {
       title: "Lo dicen ellos",
       reviews: [
         {
-          name: "StarWraith",
-          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
+          name: "Black Valorant en Español",
+          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
         },
         {
           name: "Toniki",
           text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo."
         },
         {
-          name: "Black Valorant en Español",
-          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
+          name: "StarWraith",
+          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
         }
       ]
     },
@@ -278,8 +277,7 @@ export const translations = {
       next: "Next"
     },
     about: {
-      // {0}, {1}, {2} – klienci z data.js (nazwa ze zdjęciem kanału)
-      text: "I'm Kuba. I work directly with creators like {0}, {1} and {2}, with no middlemen and no templates. You write to me and I answer."
+      text: "A good thumbnail isn't the prettiest one, it's the one that stops your thumb."
     },
     workflow: {
       title: "How a thumbnail is made",
@@ -349,16 +347,16 @@ export const translations = {
       title: "In their words",
       reviews: [
         {
-          name: "StarWraith",
-          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
+          name: "Black Valorant en Español",
+          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
         },
         {
           name: "Toniki",
           text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now."
         },
         {
-          name: "Black Valorant en Español",
-          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
+          name: "StarWraith",
+          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
         }
       ]
     },
@@ -499,8 +497,7 @@ export const translations = {
       next: "Następna"
     },
     about: {
-      // {0}, {1}, {2} – klienci z data.js (nazwa ze zdjęciem kanału)
-      text: "Jestem Kuba. Pracuję bezpośrednio z twórcami takimi jak {0}, {1} i {2}, bez pośredników i bez szablonów. Piszesz do mnie i odpowiadam ja."
+      text: "Dobra miniatura to nie ta najładniejsza, tylko ta, przy której zatrzymujesz kciuk."
     },
     workflow: {
       title: "Jak powstaje miniatura",
@@ -570,16 +567,16 @@ export const translations = {
       title: "Mówią oni",
       reviews: [
         {
-          name: "StarWraith",
-          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli."
+          name: "Black Valorant en Español",
+          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł."
         },
         {
           name: "Toniki",
           text: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja. Zawsze zaangażowany, nigdy nie zawalił żadnego zamówienia. Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo."
         },
         {
-          name: "Black Valorant en Español",
-          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł."
+          name: "StarWraith",
+          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli."
         }
       ]
     },

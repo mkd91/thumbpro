@@ -41,6 +41,14 @@ export const scrollToId = (id) => {
   else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 };
 
+// Od razu ustawia element na środku ekranu (także przy zablokowanym przewijaniu)
+export const jumpTo = (el) => {
+  const r = el.getBoundingClientRect();
+  const top = window.scrollY + r.top + r.height / 2 - window.innerHeight / 2;
+  if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+  else window.scrollTo({ top, behavior: 'instant' });
+};
+
 export const lockScroll = (locked) => {
   // Na Windowsie pasek przewijania zajmuje miejsce – rekompensujemy go, żeby strona nie skakała
   const scrollbar = window.innerWidth - document.documentElement.clientWidth;

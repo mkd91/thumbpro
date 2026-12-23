@@ -179,8 +179,8 @@ const FeedZoom = () => {
             <span className="line-clamp-2 text-[15px] font-semibold text-paper md:text-lg">{featuredCase.title}</span>
             <span className="mt-0.5 block text-[13px] text-paper-dim md:text-[15px]">{featuredCase.channel}</span>
           </p>
-          <ViewsPill solid>
-            <span ref={viewsRef}>{views}</span>&nbsp;{t.results.views(count)}
+          <ViewsPill live raised>
+            <span ref={viewsRef}>{views}</span> {t.results.views(count)}
           </ViewsPill>
         </div>
       </div>

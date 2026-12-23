@@ -35,10 +35,10 @@ const FAQ = ({ game }) => {
                   <span
                     className={cn(
                       "grid h-8 w-8 shrink-0 place-items-center rounded-full transition duration-300 ease-out",
-                      isOpen ? "rotate-45 bg-signal text-night" : "bg-signal/[0.12] text-signal-ink group-hover:bg-signal/25"
+                      isOpen ? "gloss" : "bg-signal-soft/[0.16] text-signal-ink group-hover:bg-signal-soft/30"
                     )}
                   >
-                    <Plus size={16} strokeWidth={2.5} />
+                    <Plus size={16} strokeWidth={2.5} className={cn("transition-transform duration-300 ease-out", isOpen && "rotate-45")} />
                   </span>
                 </button>
                 <div className={cn("grid transition-[grid-template-rows] duration-300 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>

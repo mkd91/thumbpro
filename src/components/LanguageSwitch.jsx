@@ -43,7 +43,7 @@ const LanguageSwitch = ({ inline = false }) => {
         className={cn(
           "rounded-full text-[14px] font-medium transition-colors duration-200",
           inline ? "px-3 py-2" : "rounded-xl px-3 py-2.5",
-          active ? "bg-signal/[0.12] text-signal-ink" : "text-paper-dim hover:bg-paper/[0.05] hover:text-paper"
+          active ? "bg-signal-soft/[0.16] text-signal-ink" : "text-paper-dim hover:bg-paper/[0.05] hover:text-paper"
         )}
       >
         {inline ? lang.label : lang.name}

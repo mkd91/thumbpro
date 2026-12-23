@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { Section, SectionTitle, cn } from '../components/UI';
+import { Roll, Section, SectionTitle } from '../components/UI';
 import GameLinks from '../components/GameLinks';
 import Lightbox from '../components/Lightbox';
 import { galleries, homeSelection } from '../data/data';
@@ -14,8 +14,8 @@ const Portfolio = ({ game }) => {
   const { language, t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
-  const [activeId, setActiveId] = useState(null); // miniatura "pożyczona" przez podgląd – ukryta w siatce
   const gridRef = useRef(null);
+  const byKeyboard = useRef(false); // otwarte z klawiatury – po zamknięciu fokus wraca na miniaturę
 
   const all = game ? galleries[game] : homeSelection;
   const items = expanded ? all : all.slice(0, FIRST);
@@ -23,9 +23,16 @@ const Portfolio = ({ game }) => {
   const labelFor = useCallback((item) => games[item.game].name[language], [language]);
 
   const getThumb = useCallback((id) => gridRef.current?.querySelector(`[data-thumb="${id}"]`), []);
-  const closeLightbox = useCallback(() => {
-    setOpenIndex(null);
-    setActiveId(null);
+  const closeLightbox = useCallback(
+    (id) => {
+      setOpenIndex(null);
+      if (byKeyboard.current) getThumb(id)?.focus({ preventScroll: true });
+    },
+    [getThumb]
+  );
+  // W podglądzie można dojść dalej niż pierwsze rzędy – wtedy siatka się rozwija, żeby było dokąd wrócić
+  const onReach = useCallback((i) => {
+    if (i >= FIRST) setExpanded(true);
   }, []);
 
   return (
@@ -46,15 +53,12 @@ const Portfolio = ({ game }) => {
             >
               <button
                 data-thumb={item.id}
-                onClick={() => {
-                  setActiveId(item.id);
+                onClick={(e) => {
+                  byKeyboard.current = e.detail === 0;
                   setOpenIndex(i);
                 }}
                 aria-label={`${t.portfolio.open}: ${labelFor(item)}`}
-                className={cn(
-                  "group block w-full overflow-hidden rounded-[12px] bg-ink-800 transition duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[18px] [@media(pointer:fine)]:hover:-translate-y-1.5 [@media(pointer:fine)]:hover:shadow-thumb",
-                  activeId === item.id && "invisible"
-                )}
+                className="group block w-full overflow-hidden rounded-[12px] bg-ink-800 transition duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[18px] [@media(pointer:fine)]:hover:-translate-y-1.5 [@media(pointer:fine)]:hover:shadow-thumb"
               >
                 <img
                   {...gridImage(item)}
@@ -71,7 +75,7 @@ const Portfolio = ({ game }) => {
         {items.length < all.length && (
           <div className="mt-10 flex justify-center md:mt-12">
             <button onClick={() => setExpanded(true)} className="btn-ghost">
-              {t.portfolio.showAll(all.length)}
+              <Roll>{t.portfolio.showAll(all.length)}</Roll>
             </button>
           </div>
         )}
@@ -84,7 +88,7 @@ const Portfolio = ({ game }) => {
           getThumb={getThumb}
           altFor={altFor}
           labelFor={labelFor}
-          onIndexChange={setActiveId}
+          onReach={onReach}
           onClose={closeLightbox}
           t={t}
         />
