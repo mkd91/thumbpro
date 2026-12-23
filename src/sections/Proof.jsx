@@ -30,7 +30,7 @@ const Proof = () => {
       </dl>
 
       <div data-reveal style={{ '--d': '120ms' }} className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8 border-y border-ink-700 py-8">
-        <p className="eyebrow shrink-0">{t.clients.label}</p>
+        <p className="shrink-0 text-sm text-paper-dim">{t.clients.label}</p>
         <ul className="flex flex-wrap items-center gap-x-8 gap-y-4">
           {clients.map((client) => (
             <li key={client.name}>

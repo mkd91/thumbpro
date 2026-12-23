@@ -24,8 +24,7 @@ export default {
         night: "#0c0c0b",                                     // stały ciemny (tekst na pomarańczowym)
       },
       fontFamily: {
-        sans: ['Archivo', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
         hand: ['"Gochi Hand"', 'cursive'],
       },
       maxWidth: {

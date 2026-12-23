@@ -1,3 +1,7 @@
+/* Czcionki są w paczce strony (bez Google Fonts): szybciej i bez wysyłania danych gości do Google */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/gochi-hand/400.css';
+@import '@fontsource/patrick-hand/400.css';
 @import 'lenis/dist/lenis.css';
 
 @tailwind base;
@@ -42,6 +46,11 @@ html {
   scroll-padding-top: 80px;
 }
 
+/* Płynne przejście między stroną główną a stronami gier (tam, gdzie przeglądarka to potrafi) */
+@view-transition {
+  navigation: auto;
+}
+
 body {
   @apply bg-ink text-paper font-sans antialiased overflow-x-hidden;
   font-variation-settings: "wdth" 100;
@@ -71,18 +80,14 @@ html[lang="pl"] .font-hand {
   /* Szeroki, ciężki krój do nagłówków sekcji */
   .display {
     font-variation-settings: "wdth" 112;
-    @apply font-extrabold tracking-[-0.03em] leading-[0.95];
+    @apply font-extrabold tracking-[-0.03em] leading-[0.98];
+    text-wrap: balance;
   }
 
   /* Wąski, najgrubszy krój – jak napisy na miniaturach */
   .poster {
     font-variation-settings: "wdth" 62;
     @apply font-black uppercase tracking-[-0.01em] leading-[0.84];
-  }
-
-  /* Mała etykieta nad sekcjami */
-  .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-paper-dim;
   }
 
   .container-site {
@@ -102,10 +107,10 @@ html[lang="pl"] .font-hand {
 
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 32px, 0);
+  transform: translate3d(0, 20px, 0);
   transition:
-    opacity 0.9s cubic-bezier(0.2, 0.9, 0.1, 1) var(--d, 0ms),
-    transform 1s cubic-bezier(0.2, 0.9, 0.1, 1) var(--d, 0ms);
+    opacity 0.6s cubic-bezier(0.2, 0.9, 0.1, 1) var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.9, 0.1, 1) var(--d, 0ms);
 }
 .reveal.in {
   opacity: 1;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check, ReceiptText } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { Section, SectionHeader, SpotlightCard, cn } from '../components/UI';
 import { Note, Scribble } from '../components/Hand';
 import { useLanguage } from '../context/LanguageContext';
@@ -7,6 +7,8 @@ import { scrollToId } from '../lib/motion';
 
 const PLANS = ['starter', 'growth', 'studio', 'sub'];
 const POPULAR = 'growth';
+
+const OrderButton = ({ href, ...props }) => (href ? <a href={href} {...props} /> : <button {...props} />);
 
 const Pricing = () => {
   const { t } = useLanguage();
@@ -20,10 +22,10 @@ const Pricing = () => {
   return (
     <Section id="precios" className="border-t border-ink-700">
       <div className="container-site">
-        <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} desc={t.services.desc} className="lg:mb-28" />
+        <SectionHeader title={t.services.title} desc={t.services.desc} className="xl:mb-28" />
 
         {/* Dopisek nad najczęściej wybieranym planem */}
-        <div className="relative hidden lg:block">
+        <div className="relative hidden xl:block">
           <div
             data-reveal="draw"
             style={{ '--d': '400ms' }}
@@ -34,7 +36,7 @@ const Pricing = () => {
           </div>
         </div>
 
-        <div className="grid gap-3 md:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 md:gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {PLANS.map((key, i) => {
             const plan = t.services[key];
             const popular = key === POPULAR;
@@ -52,7 +54,7 @@ const Pricing = () => {
                 <div className="flex items-center justify-between gap-3 min-h-[28px]">
                   <h3 className="text-lg font-semibold">{plan.title}</h3>
                   {popular && (
-                    <span className="-rotate-3 whitespace-nowrap rounded-full bg-signal px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-night shadow-[0_6px_14px_-6px_rgba(255,91,31,0.8)]">
+                    <span className="-rotate-3 whitespace-nowrap rounded-full bg-signal px-3 py-1 text-xs font-semibold text-night xl:hidden">
                       {t.services.popular}
                     </span>
                   )}
@@ -63,9 +65,9 @@ const Pricing = () => {
                 </p>
 
                 <p className="mt-8 flex items-baseline gap-2">
-                  <span className={cn("display", plan.price.length > 9 ? "text-[34px]" : "text-5xl")}>{plan.price}</span>
+                  <span className={cn("display", plan.price.length > 9 ? "text-[30px] leading-[47px]" : "whitespace-nowrap text-5xl")}>{plan.price}</span>
                   {plan.monthly && (
-                    <span className={cn("text-sm", popular ? "text-ink/60" : "text-paper-mute")}>
+                    <span className={cn("whitespace-nowrap text-sm", popular ? "text-ink/60" : "text-paper-mute")}>
                       {t.services.perMonth}
                     </span>
                   )}
@@ -87,8 +89,9 @@ const Pricing = () => {
                   ))}
                 </ul>
 
-                <button
-                  onClick={() => handleOrder(plan.title)}
+                <OrderButton
+                  // Plan "a medida" uzgadniamy w rozmowie, pozostałe idą prosto do formularza
+                  {...(key === 'sub' ? { href: '#llamada' } : { onClick: () => handleOrder(plan.title) })}
                   className={cn(
                     "btn group/btn mt-8 w-full transition-colors duration-300",
                     popular
@@ -101,16 +104,18 @@ const Pricing = () => {
                     size={17}
                     className="-ml-2 w-0 opacity-0 transition-all duration-300 group-hover/spot:ml-0 group-hover/spot:w-[17px] group-hover/spot:opacity-100 group-hover/btn:translate-x-0.5"
                   />
-                </button>
+                </OrderButton>
               </SpotlightCard>
               </div>
             );
           })}
         </div>
 
-        <p data-reveal className="mt-8 flex items-center justify-center gap-2.5 text-[15px] text-paper-dim">
-          <ReceiptText size={18} className="text-signal" />
-          {t.services.invoice}
+        <p data-reveal className="mt-10 text-center text-paper-dim">
+          {t.services.help}{' '}
+          <a href="#llamada" className="text-paper underline decoration-ink-700 underline-offset-4 transition-colors hover:decoration-signal">
+            {t.services.helpLink}
+          </a>
         </p>
       </div>
     </Section>

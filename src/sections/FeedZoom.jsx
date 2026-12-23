@@ -1,17 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { featuredCase, wallColumns } from '../data/data';
+import { featuredCase, homeWall } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { range, easeInOut, easeOut } from '../lib/motion';
 import { useMediaQuery } from '../lib/media';
-import { parseCount, formatCount } from '../lib/number';
-import { useVideoStats } from '../lib/youtube';
+import { formatCount, formatViews, parseCount } from '../lib/number';
+import { small } from '../lib/images';
+import { useYouTubeStats } from '../lib/youtube';
 import { Scribble } from '../components/Hand';
 
-// Miniatury "konkurencji" w udawanym feedzie (lekkie kopie ze ściany w Hero)
-const feedPool = wallColumns.flat();
-// CTR jest prywatny – jeśli go nie mamy, główną liczbą w kółku są wyświetlenia na żywo
-const hasCtr = Boolean(featuredCase.ctr);
+// Miniatury "konkurencji" w udawanym feedzie (te same co na ścianie w Hero)
+const feedPool = homeWall.map(small);
 
 const FeedCard = ({ src, featured, thumbRef, metaRef }) => (
   <div className="feed-card min-w-0">
@@ -41,7 +40,7 @@ const FeedCard = ({ src, featured, thumbRef, metaRef }) => (
 );
 
 const FeedZoom = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const cols = useMediaQuery('(min-width: 768px)', true) ? 5 : 3;
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
 
@@ -52,15 +51,13 @@ const FeedZoom = () => {
   const thumbRef = useRef(null);
   const metaRef = useRef(null);
   const statsRef = useRef(null);
-  const ctrRef = useRef(null);
   const viewsRef = useRef(null);
-  const likesRef = useRef(null);
 
-  // Wyświetlenia i lajki na żywo z YouTube (pętla animacji czyta je z refa)
-  const live = useVideoStats(featuredCase);
-  const valuesRef = useRef(live);
+  // Wyświetlenia na żywo z YouTube (pętla animacji czyta je z refa)
+  const views = formatViews(useYouTubeStats().views(featuredCase), language);
+  const valueRef = useRef(views);
   useEffect(() => {
-    valuesRef.current = live;
+    valueRef.current = views;
   });
 
   const centerIndex = cols + Math.floor(cols / 2); // środek drugiego rzędu
@@ -71,12 +68,6 @@ const FeedZoom = () => {
     const stage = stageRef.current;
     const grid = gridRef.current;
     const others = [...grid.querySelectorAll('.feed-card')].filter((_, i) => i !== centerIndex);
-    // Liczby, które rosną od zera razem z przewijaniem
-    const counters = [
-      [ctrRef.current, () => (hasCtr ? featuredCase.ctr : valuesRef.current.views), 0.62, 0.88],
-      [viewsRef.current, () => valuesRef.current.views, 0.64, 0.9],
-      [likesRef.current, () => valuesRef.current.likes, 0.66, 0.92],
-    ].filter(([el]) => el);
     const circlePaths = [...statsRef.current.querySelectorAll('.draw')];
     let geo = null;
     let visible = false;
@@ -132,10 +123,9 @@ const FeedZoom = () => {
       statsRef.current.style.opacity = `${reveal}`;
       statsRef.current.style.transform = `translate3d(0, ${(1 - reveal) * 24}px, 0)`;
       statsRef.current.style.pointerEvents = reveal > 0.5 ? 'auto' : 'none';
-      counters.forEach(([el, value, from, to]) => {
-        const parsed = parseCount(value());
-        el.textContent = parsed ? formatCount(parsed, easeOut(range(p, from, to))) : value();
-      });
+      // Liczba rośnie od zera razem z przewijaniem
+      const parsed = parseCount(valueRef.current);
+      viewsRef.current.textContent = parsed ? formatCount(parsed, easeOut(range(p, 0.62, 0.88))) : valueRef.current;
       // Kółko rysuje się razem z przewijaniem, jak reszta sceny
       const draw = easeInOut(range(p, 0.7, 0.92));
       circlePaths.forEach((path) => (path.style.strokeDashoffset = `${1 - draw}`));
@@ -170,15 +160,13 @@ const FeedZoom = () => {
 
   return (
     <section
-      id="resultados"
       ref={sectionRef}
       className={reduced ? 'relative h-[100svh]' : 'relative h-[340vh]'}
     >
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Tytuł */}
         <div ref={titleRef} className="container-site relative z-10 pt-24 md:pt-28">
-          <p className="eyebrow mb-4 md:mb-5">{t.feed.eyebrow}</p>
-          <h2 className="display text-[clamp(2rem,4.6vw,4.25rem)] max-w-[18ch]">{t.feed.title}</h2>
+          <h2 className="display text-[clamp(2.25rem,5vw,4.25rem)] max-w-[18ch]">{t.feed.title}</h2>
         </div>
 
         {/* Udawany feed */}
@@ -201,40 +189,19 @@ const FeedZoom = () => {
         <div ref={statsRef} className="absolute inset-x-0 bottom-0 z-10 opacity-0 lg:inset-y-0">
           <div className="container-site flex h-full items-end pb-10 lg:items-center lg:justify-end lg:pb-0">
           <div className="w-full lg:w-[34%] lg:min-w-[340px]">
-            <p className="eyebrow">
-              {t.feed.caseLabel} · {featuredCase.game}
-            </p>
-            <p className="mt-4 eyebrow text-paper">{hasCtr ? 'CTR' : t.results.views}</p>
-            <div className="relative mt-8 inline-block">
-              <p ref={ctrRef} className="poster text-signal text-[clamp(5rem,9vw,9rem)]">
-                {hasCtr ? featuredCase.ctr : live.views}
+            <div className="relative inline-block">
+              <p ref={viewsRef} className="poster normal-case text-signal text-[clamp(5rem,9vw,9rem)]">
+                {views}
               </p>
               {/* "czerwone kółko" jak na miniaturze */}
               <Scribble shape="circle" fit="none" className="absolute left-[-14%] top-[-22%] h-[144%] w-[128%] text-paper" strokeWidth={3} />
             </div>
-            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-ink-700 pt-5">
-              {hasCtr && (
-                <div>
-                  <dd ref={viewsRef} className="font-mono text-2xl tabular-nums text-paper">{live.views}</dd>
-                  <dt className="mt-1 text-sm text-paper-dim">{t.feed.views}</dt>
-                </div>
-              )}
-              <div>
-                <dd ref={likesRef} className="font-mono text-2xl tabular-nums text-paper">{live.likes}</dd>
-                <dt className="mt-1 text-sm text-paper-dim">{t.feed.likes}</dt>
-              </div>
-            </dl>
-            {live.live && (
-              <p className="mt-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paper-mute">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#2fbf55]" />
-                {t.feed.live}
-              </p>
-            )}
+            <p className="mt-8 text-lg text-paper-dim md:mt-10">{t.results.views}</p>
             <a
-              href={featuredCase.link}
+              href={`https://www.youtube.com/watch?v=${featuredCase.videoId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-paper hover:text-signal transition-colors"
+              className="mt-4 inline-flex items-center gap-1.5 font-medium text-paper hover:text-signal transition-colors"
             >
               {t.feed.watch}
               <ArrowUpRight size={16} />

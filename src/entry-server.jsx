@@ -5,14 +5,14 @@ import App from './App.jsx';
 import { LanguageProvider } from './context/LanguageContext';
 
 // Używane tylko przy budowaniu (scripts/prerender.js)
-export const render = (language) =>
+export const render = (route) =>
   renderToString(
     <React.StrictMode>
-      <LanguageProvider initialLanguage={language}>
+      <LanguageProvider route={route}>
         <App />
       </LanguageProvider>
     </React.StrictMode>
   );
 
-export { LANGUAGES } from './data/translations';
+export { ROUTES, matchRoute } from './lib/routes';
 export { buildHead, buildRobots, buildSitemap } from './data/seo';

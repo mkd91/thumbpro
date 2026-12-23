@@ -1,20 +1,15 @@
 import React, { useEffect } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './sections/Hero';
-import Proof from './sections/Proof';
-import FeedZoom from './sections/FeedZoom';
-import Results from './sections/Results';
-import Portfolio from './sections/Portfolio';
-import About from './sections/About';
-import Workflow from './sections/Workflow';
-import Pricing from './sections/Pricing';
-import Testimonials from './sections/Testimonials';
-import FAQ from './sections/FAQ';
-import Contact from './sections/Contact';
 import Footer from './sections/Footer';
+import GamePage from './pages/GamePage';
+import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
+import { useLanguage } from './context/LanguageContext';
 import { initReveal, initSmoothScroll } from './lib/motion';
 
 function App() {
+  const { game, notFound } = useLanguage();
+
   useEffect(() => initSmoothScroll(), []);
   useEffect(() => initReveal(), []);
 
@@ -22,17 +17,7 @@ function App() {
     <>
       <Navbar />
       <main>
-        <Hero />
-        <Proof />
-        <FeedZoom />
-        <Results />
-        <Portfolio />
-        <About />
-        <Workflow />
-        <Pricing />
-        <Testimonials />
-        <FAQ />
-        <Contact />
+        {notFound ? <NotFoundPage /> : game ? <GamePage game={game} /> : <HomePage />}
       </main>
       <Footer />
     </>

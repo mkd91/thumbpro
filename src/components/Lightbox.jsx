@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { cn } from './UI';
+import { gridImage, large, small } from '../lib/images';
 import { isFinePointer, lockScroll, prefersReducedMotion } from '../lib/motion';
 
 const EASE = 'cubic-bezier(0.2, 0.9, 0.1, 1)';
@@ -46,7 +47,21 @@ const tf = ({ dx = 0, dy = 0, rx = 0, rz = 0, s = 1 } = {}) =>
 
 const pad = (n) => String(n).padStart(2, '0');
 
-const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) => {
+// Duży obrazek w AVIF (starsze przeglądarki dostają WebP 960 px). Zanim się wczyta,
+// w tle widać tę samą miniaturę z siatki.
+const Picture = ({ item, alt, className }) => (
+  <picture className="contents">
+    <source type="image/avif" srcSet={large(item)} />
+    <img
+      src={`${item.src}-960.webp`}
+      alt={alt}
+      className={className}
+      style={{ background: `url("${gridImage(item).src}") center / cover` }}
+    />
+  </picture>
+);
+
+const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onIndexChange, onClose, t }) => {
   const [index, setIndex] = useState(startIndex);
   const [previous, setPrevious] = useState(null); // { item, dir } – obrazek, który właśnie odjeżdża
   const [shown, setShown] = useState(false);       // tło i przyciski
@@ -155,6 +170,13 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
     onIndexChange(items[index].id);
   }, [index, items, onIndexChange]);
 
+  // Sąsiednie obrazki wczytujemy z wyprzedzeniem, żeby przełączały się od razu
+  useEffect(() => {
+    [1, -1].forEach((d) => {
+      new Image().src = large(items[(index + d + items.length) % items.length]);
+    });
+  }, [index, items]);
+
   // Pasek miniatur: aktywna zawsze na środku
   useEffect(() => {
     const strip = stripRef.current;
@@ -236,16 +258,17 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
   const fade = cn('transition-opacity duration-500', shown ? 'opacity-100 delay-150' : 'opacity-0');
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={item.category} className="fixed inset-0 z-[60]" onClick={close}>
+    <div role="dialog" aria-modal="true" aria-label={labelFor(item)} className="fixed inset-0 z-[60]" onClick={close}>
       <div
         ref={backdropRef}
         className={cn('absolute inset-0 bg-ink/90 backdrop-blur-xl transition-opacity duration-500', shown ? 'opacity-100' : 'opacity-0')}
       />
 
       <div className="relative flex h-full flex-col">
-        <div className={cn('container-site flex h-16 shrink-0 items-center justify-between font-mono text-[12px] text-paper-dim', fade)}>
-          <span>
-            {item.category} · {pad(index + 1)} / {items.length}
+        <div className={cn('container-site flex h-16 shrink-0 items-center justify-between text-sm text-paper-dim', fade)}>
+          <span className="flex gap-4">
+            <span className="text-paper">{labelFor(item)}</span>
+            <span className="tabular-nums">{pad(index + 1)} / {items.length}</span>
           </span>
           <button onClick={close} aria-label={t.portfolio.close} className="-mr-2 p-2 text-paper hover:text-signal transition-colors">
             <X size={24} />
@@ -265,14 +288,14 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
             {previous && (
               <img
                 key={`amb-prev-${previous.item.id}-${index}`}
-                src={previous.item.img}
+                src={small(previous.item)}
                 alt=""
                 className="absolute inset-0 h-full w-full scale-110 object-cover blur-[70px] saturate-150 animate-ambient-out"
               />
             )}
             <img
               key={`amb-${item.id}`}
-              src={item.img}
+              src={small(item)}
               alt=""
               className={cn('absolute inset-0 h-full w-full scale-110 object-cover blur-[70px] saturate-150', previous && 'animate-ambient-in')}
             />
@@ -294,17 +317,17 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
               className="relative h-full w-full overflow-hidden rounded-lg bg-ink-900 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out will-change-transform"
             >
               {previous && (
-                <img
+                <Picture
                   key={`prev-${previous.item.id}-${index}`}
-                  src={previous.item.img}
+                  item={previous.item}
                   alt=""
                   className={cn('absolute inset-0 h-full w-full object-cover', dir > 0 ? 'animate-swap-out-next' : 'animate-swap-out-prev')}
                 />
               )}
-              <img
+              <Picture
                 key={item.id}
-                src={item.img}
-                alt={t.portfolio.alt(item.category)}
+                item={item}
+                alt={altFor(item)}
                 className={cn(
                   'absolute inset-0 h-full w-full object-cover',
                   dir > 0 && 'animate-swap-in-next',
@@ -329,7 +352,7 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
                 key={it.id}
                 data-strip={i}
                 onClick={() => goTo(i)}
-                aria-label={`${it.category} ${i + 1}`}
+                aria-label={`${labelFor(it)} ${i + 1}`}
                 className={cn(
                   'h-11 md:h-14 aspect-video shrink-0 overflow-hidden rounded-[5px] transition duration-300',
                   i === index
@@ -337,7 +360,7 @@ const Lightbox = ({ items, startIndex, getThumb, onIndexChange, onClose, t }) =>
                     : 'opacity-35 hover:opacity-80'
                 )}
               >
-                <img src={it.img} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={small(it)} alt="" loading="lazy" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
