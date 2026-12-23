@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Tytuł, opis, hreflang, podgląd linku i dane strukturalne: src/data/seo.js (wstawia je scripts/prerender.js) -->
     <!--seo-->
-    <meta name="theme-color" content="#0c0c0b" />
+    <meta name="theme-color" content="#ffffff" />
     <script>
-      // Motyw przed pierwszym renderem (domyślnie ciemny, zapamiętany wybór ma pierwszeństwo)
+      // Motyw przed pierwszym renderem (domyślnie jasny, zapamiętany wybór ma pierwszeństwo)
       (function () {
-        var theme = 'dark';
+        var theme = 'light';
         try {
           var saved = localStorage.getItem('theme');
           if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (e) {}
         document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f1ea');
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0c0b');
       })();
     </script>
     <script>

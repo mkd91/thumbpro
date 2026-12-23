@@ -1,91 +1,82 @@
 import React from 'react';
-import { Section, SectionHeader, cn } from '../components/UI';
+import { Section, SectionTitle, ViewsPill, Words, cn } from '../components/UI';
 import { channels } from '../data/data';
 import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
 import { videoImage } from '../lib/images';
 import { formatSubscribers, formatViews } from '../lib/number';
-import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
 const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
 
-// Miniatura, tytuł i jedna liczba. Całość prowadzi do filmu.
-const Video = ({ video, views, viewsLabel, big, sizes }) => (
+// Miniatura, tytuł i wyświetlenia. Całość prowadzi do filmu.
+const Video = ({ video, views, big, sizes }) => (
   <a
     href={`https://www.youtube.com/watch?v=${video.videoId}`}
     target="_blank"
     rel="noopener noreferrer"
-    className="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+    className="group block rounded-[18px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
   >
-    <span className="block overflow-hidden rounded-xl bg-ink-800">
+    <span className={cn("block overflow-hidden bg-ink-800", big ? "rounded-[18px]" : "rounded-[14px]")}>
       <img
         {...videoImage(video)}
         sizes={sizes}
         alt=""
         loading="lazy"
-        className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
     </span>
-    <span className={cn("flex gap-x-4 gap-y-1 px-1 pt-3", big ? "items-start justify-between" : "flex-col sm:flex-row sm:justify-between")}>
+    <span className={cn("flex flex-col items-start gap-2.5 px-1 pt-3", big && "sm:flex-row sm:justify-between sm:gap-4 sm:pt-4")}>
       <span
         className={cn(
-          "line-clamp-2 leading-snug text-paper/80 transition-colors group-hover:text-paper",
-          big ? "text-[15px]" : "text-[13px] md:text-sm"
+          "line-clamp-2 font-medium leading-snug text-paper transition-colors duration-300 group-hover:text-signal-ink",
+          big ? "text-[15px] sm:pt-1 md:text-base" : "text-[13px] md:text-sm"
         )}
       >
         {video.title}
       </span>
-      <span className={cn("shrink-0 font-semibold tabular-nums text-paper", big ? "text-base leading-snug" : "text-sm")}>
-        {views}
-        <span className="sr-only"> {viewsLabel}</span>
-      </span>
+      <ViewsPill>{views}</ViewsPill>
     </span>
   </a>
 );
 
 // Karta kanału: kto to, ile wyświetleń mają razem te filmy i same miniatury.
 // `wide` – duża miniatura po lewej, dwie mniejsze po prawej; inaczej dwie mniejsze pod spodem.
-const ChannelCase = ({ channel, wide, linkToGame, as = 'h3', className }) => {
+const ChannelCase = ({ channel, wide, showGame, as = 'h3', className }) => {
   const Heading = as;
   const { language, t } = useLanguage();
   const live = useYouTubeStats();
-  const total = sum(channel.videos.map(live.views));
-  const gameName = games[channel.game].name[language];
+  // Na najwęższych telefonach zostaje sama liczba
+  const withLabel = (views) => (
+    <>
+      {formatViews(views, language)}
+      <span className="whitespace-pre max-[359px]:sr-only"> {t.results.views(views)}</span>
+    </>
+  );
 
   return (
-    <article data-reveal className={cn("flex flex-col rounded-[20px] border border-ink-700 bg-ink-900 p-3 pb-5 md:p-5 md:pb-6", className)}>
-      <header className="flex items-center gap-3 px-1 pb-4 md:gap-4 md:pb-5">
-        <img src={channel.avatar} alt="" referrerPolicy="no-referrer" className="h-12 w-12 shrink-0 rounded-full object-cover md:h-14 md:w-14" />
-        <div className="min-w-0 flex-1">
-          <Heading className="text-lg font-semibold leading-tight text-paper md:text-xl">
-            <a href={channel.url} target="_blank" rel="noopener noreferrer" className="hover:text-signal transition-colors">
+    <article data-reveal className={cn("card flex flex-col p-3 pb-5 md:p-5 md:pb-6", className)}>
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-3 px-1 pb-4 pt-1 sm:flex-nowrap md:gap-x-4 md:pb-5 md:pt-0">
+        <a href={channel.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="shrink-0">
+          <img src={channel.avatar} alt="" referrerPolicy="no-referrer" className="h-11 w-11 rounded-full object-cover md:h-[52px] md:w-[52px]" />
+        </a>
+        <div className="min-w-0 flex-1 max-sm:basis-[calc(100%-56px)]">
+          <Heading className="text-[17px] font-semibold leading-tight tracking-[-0.015em] text-paper md:text-[19px]">
+            <a href={channel.url} target="_blank" rel="noopener noreferrer" className="transition-colors duration-300 hover:text-signal-ink">
               {channel.name}
             </a>
           </Heading>
-          <p className={cn("mt-1 flex flex-wrap gap-x-3 text-sm text-paper-dim", !wide && "lg:max-xl:flex-col lg:max-xl:items-start")}>
-            {linkToGame && (
-              <a
-                href={pathFor(language, channel.game)}
-                className="text-paper underline decoration-ink-700 underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                {gameName}
-              </a>
-            )}
+          <p className={cn("mt-1 flex flex-wrap gap-x-3 text-[13px] text-paper-dim md:text-sm", !wide && "lg:max-xl:flex-col")}>
+            {showGame && <span className="font-medium text-paper">{games[channel.game].name[language]}</span>}
             <span>
               {formatSubscribers(live.subscribers(channel), language)} {t.results.subscribers}
             </span>
           </p>
         </div>
-        <p className="shrink-0 text-right">
-          <span className="poster normal-case block text-[34px] text-signal md:text-[44px]">{formatViews(total, language)}</span>
-          <span className={cn("mt-1.5 block max-w-[14ch] text-xs leading-tight text-paper-dim sm:max-w-none sm:text-sm", !wide && "lg:max-xl:max-w-[14ch]")}>
-            {t.results.viewsIn(channel.videos.length)}
-          </span>
-        </p>
+        <ViewsPill solid className="max-sm:ml-14">{withLabel(sum(channel.videos.map(live.views)))}</ViewsPill>
       </header>
 
-      <ul className={cn("grid flex-1 grid-cols-2 content-between gap-x-3 gap-y-5 md:gap-x-5", wide && "lg:grid-cols-[2.36fr_1fr] lg:gap-y-4")}>
+      <ul className={cn("grid flex-1 grid-cols-2 content-between gap-x-3 gap-y-5 md:gap-x-5", wide && "lg:grid-cols-[2.9fr_1fr] lg:gap-y-4")}>
         {channel.videos.map((video, i) => (
           <li
             key={video.videoId}
@@ -93,13 +84,12 @@ const ChannelCase = ({ channel, wide, linkToGame, as = 'h3', className }) => {
           >
             <Video
               video={video}
-              views={formatViews(live.views(video), language)}
-              viewsLabel={t.results.views}
+              views={withLabel(live.views(video))}
               big={i === 0}
               sizes={
                 i === 0
-                  ? wide ? "(min-width: 1320px) 840px, (min-width: 1024px) 66vw, 94vw" : "(min-width: 1320px) 590px, (min-width: 1024px) 46vw, 94vw"
-                  : wide ? "(min-width: 1320px) 355px, (min-width: 1024px) 28vw, 46vw" : "(min-width: 1320px) 285px, (min-width: 1024px) 22vw, 46vw"
+                  ? wide ? "(min-width: 1200px) 800px, (min-width: 1024px) 66vw, 92vw" : "(min-width: 1200px) 520px, (min-width: 1024px) 46vw, 92vw"
+                  : wide ? "(min-width: 1200px) 280px, (min-width: 1024px) 23vw, 46vw" : "(min-width: 1200px) 250px, (min-width: 1024px) 22vw, 46vw"
               }
             />
           </li>
@@ -120,11 +110,11 @@ const Cases = ({ game }) => {
       <Section id="casos" className="pb-0 md:pb-0">
         <div className="container-site">
           <ChannelCase channel={channel} wide as="h2" />
-          <figure data-reveal className="mx-auto mt-12 max-w-3xl text-center md:mt-16">
-            <blockquote className="text-[clamp(1.375rem,2.6vw,2rem)] font-medium leading-snug text-paper">
-              {`“${channel.quote[language]}”`}
+          <figure className="mx-auto mt-14 max-w-3xl text-center md:mt-20">
+            <blockquote data-reveal="words" className="title text-[clamp(1.5rem,3vw,2.25rem)] text-paper">
+              <Words text={`“${channel.quote[language]}”`} />
             </blockquote>
-            <figcaption className="mt-4 text-paper-dim">{channel.name}</figcaption>
+            <figcaption data-reveal style={{ '--d': '500ms' }} className="mt-5 text-paper-dim">{channel.name}</figcaption>
           </figure>
         </div>
       </Section>
@@ -133,13 +123,13 @@ const Cases = ({ game }) => {
 
   const videos = channels.flatMap((c) => c.videos);
   return (
-    <Section id="casos" className="pt-8 md:pt-16">
+    <Section id="casos">
       <div className="container-site">
-        <SectionHeader title={t.results.title(videos.length, formatViews(sum(videos.map(live.views)), language))} />
-        <div className="grid gap-4 md:gap-5 lg:grid-cols-2">
+        <SectionTitle>{t.results.title(videos.length, formatViews(sum(videos.map(live.views)), language))}</SectionTitle>
+        <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
           {channels.map((channel, i) => (
             // Pierwszy kanał na całą szerokość, dwa kanały Tonikiego obok siebie
-            <ChannelCase key={channel.id} channel={channel} wide={i === 0} linkToGame className={i === 0 ? "lg:col-span-2" : undefined} />
+            <ChannelCase key={channel.id} channel={channel} wide={i === 0} showGame className={i === 0 ? "lg:col-span-2" : undefined} />
           ))}
         </div>
       </div>

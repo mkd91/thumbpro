@@ -20,7 +20,7 @@ let lenis = null;
 
 export const initSmoothScroll = () => {
   if (prefersReducedMotion() || lenis) return () => {};
-  lenis = new Lenis({ duration: 1.15, anchors: { offset: -72 } });
+  lenis = new Lenis({ duration: 1.15, anchors: true });
   let id;
   const raf = (time) => {
     lenis.raf(time);
@@ -37,7 +37,7 @@ export const initSmoothScroll = () => {
 export const scrollToId = (id) => {
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: -72 });
+  if (lenis) lenis.scrollTo(el);
   else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 };
 
@@ -65,9 +65,12 @@ export const initReveal = () => {
     { rootMargin: '0px 0px -6% 0px' }
   );
   els.forEach((el) => {
-    // data-reveal="draw" – bez przesunięcia, tylko rysowanie odręcznych kresek w środku
-    el.classList.add(el.dataset.reveal === 'draw' ? 'reveal-draw' : 'reveal');
+    // data-reveal="words" – nagłówek wchodzi słowo po słowie (komponent Words)
+    el.classList.add(el.dataset.reveal === 'words' ? 'reveal-words' : 'reveal');
     observer.observe(el);
   });
   return () => observer.disconnect();
 };
+
+// Fala rozchodząca się po siatce w tle (Backdrop) z podanego punktu ekranu
+export const rippleFrom = (x, y) => window.dispatchEvent(new CustomEvent('grid-ripple', { detail: { x, y } }));

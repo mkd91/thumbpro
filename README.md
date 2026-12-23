@@ -14,6 +14,9 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Páginas de cada juego: textos, dirección y preguntas | `src/data/games.js` |
 | Casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
+| Colores (claro y oscuro), degradado del fondo y sombras | principio de `src/index.css` |
+| Cuadrícula 16:9 que se enciende | `src/components/Backdrop.jsx` |
+| Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |

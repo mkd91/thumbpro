@@ -11,7 +11,7 @@ export const games = {
     es: {
       title: ["Miniaturas", "de"],
       highlight: "Valorant",
-      desc: "Radiantes contra bronces, guías, cheaters y retos con streamers. Las hago para Black Valorant en Español y StarWraith, entre otros.",
+      desc: "Radiantes contra bronces, guías, cheaters y retos con streamers.",
       gallery: (n) => `${n} miniaturas de Valorant`,
       link: "Miniaturas de Valorant",
       alt: "Miniatura de YouTube de Valorant",
@@ -28,7 +28,7 @@ export const games = {
     en: {
       title: ["Thumbnails", "for"],
       highlight: "Valorant",
-      desc: "Radiants vs Bronzes, guides, cheater hunts and streamer challenges. I make them for Black Valorant en Español and StarWraith, among others.",
+      desc: "Radiants vs Bronzes, guides, cheater hunts and streamer challenges.",
       gallery: (n) => `${n} Valorant thumbnails`,
       link: "Valorant thumbnails",
       alt: "Valorant YouTube thumbnail",
@@ -45,7 +45,7 @@ export const games = {
     pl: {
       title: ["Miniatury", "do"],
       highlight: "Valoranta",
-      desc: "Radianci kontra brązy, poradniki, cheaterzy i wyzwania ze streamerami. Robię je m.in. dla Black Valorant en Español i StarWraith.",
+      desc: "Radianci kontra brązy, poradniki, cheaterzy i wyzwania ze streamerami.",
       gallery: (n) => `${n} ${miniatur(n)} do Valoranta`,
       link: "Miniatury do Valoranta",
       alt: "Miniatura na YouTube do Valoranta",
@@ -67,7 +67,7 @@ export const games = {
     es: {
       title: ["Miniaturas", "de"],
       highlight: "Overwatch 2",
-      desc: "Tier lists, guías de héroes, parches y cheaters. Las hago para Toniki, entre otros.",
+      desc: "Tier lists, guías de héroes, parches y cheaters.",
       gallery: (n) => `${n} miniaturas de Overwatch 2`,
       link: "Miniaturas de Overwatch 2",
       alt: "Miniatura de YouTube de Overwatch 2",
@@ -84,7 +84,7 @@ export const games = {
     en: {
       title: ["Thumbnails", "for"],
       highlight: "Overwatch 2",
-      desc: "Tier lists, hero guides, patches and cheaters. I make them for Toniki, among others.",
+      desc: "Tier lists, hero guides, patches and cheaters.",
       gallery: (n) => `${n} Overwatch 2 thumbnails`,
       link: "Overwatch 2 thumbnails",
       alt: "Overwatch 2 YouTube thumbnail",
@@ -101,7 +101,7 @@ export const games = {
     pl: {
       title: ["Miniatury", "do"],
       highlight: "Overwatcha 2",
-      desc: "Tier listy, poradniki do bohaterów, patche i cheaterzy. Robię je m.in. dla Tonikiego.",
+      desc: "Tier listy, poradniki do bohaterów, patche i cheaterzy.",
       gallery: (n) => `${n} ${miniatur(n)} do Overwatcha 2`,
       link: "Miniatury do Overwatcha 2",
       alt: "Miniatura na YouTube do Overwatcha 2",
@@ -123,7 +123,7 @@ export const games = {
     es: {
       title: ["Miniaturas", "de"],
       highlight: "Marvel Rivals",
-      desc: "Héroes nuevos, tier lists, pases de batalla y subidas a Celestial. Las hago para Toniki Marvel Rivals.",
+      desc: "Héroes nuevos, tier lists, pases de batalla y subidas a Celestial.",
       gallery: (n) => `${n} miniaturas de Marvel Rivals`,
       link: "Miniaturas de Marvel Rivals",
       alt: "Miniatura de YouTube de Marvel Rivals",
@@ -140,7 +140,7 @@ export const games = {
     en: {
       title: ["Thumbnails", "for"],
       highlight: "Marvel Rivals",
-      desc: "New heroes, tier lists, battle passes and climbs to Celestial. I make them for Toniki Marvel Rivals.",
+      desc: "New heroes, tier lists, battle passes and climbs to Celestial.",
       gallery: (n) => `${n} Marvel Rivals thumbnails`,
       link: "Marvel Rivals thumbnails",
       alt: "Marvel Rivals YouTube thumbnail",
@@ -157,7 +157,7 @@ export const games = {
     pl: {
       title: ["Miniatury", "do"],
       highlight: "Marvel Rivals",
-      desc: "Nowi bohaterowie, tier listy, karnety bojowe i droga do Celestiala. Robię je dla Toniki Marvel Rivals.",
+      desc: "Nowi bohaterowie, tier listy, karnety bojowe i droga do Celestiala.",
       gallery: (n) => `${n} ${miniatur(n)} do Marvel Rivals`,
       link: "Miniatury do Marvel Rivals",
       alt: "Miniatura na YouTube do Marvel Rivals",

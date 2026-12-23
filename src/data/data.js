@@ -1,9 +1,9 @@
 // --- STATYSTYKI ---
 export const stats = [
-  { key: "thumbnails", value: "5000+" },
+  { key: "thumbnails", value: { es: "5.000+", en: "5,000+", pl: "5000+" } },
   { key: "clients", value: "80+" },
   { key: "years", value: "7" },
-  { key: "delivery", value: "24–48h" },
+  { key: "delivery", value: { es: "24–48 h", en: "24–48h", pl: "24–48 h" } },
 ];
 
 // --- KALENDARZ ---
@@ -38,9 +38,6 @@ export const homeSelection = [
   'valorant-05', 'vlogs-01', 'overwatch-2-08',
 ].map((id) => byId[id]);
 
-// Trzy polaroidy w sekcji o autorze
-export const polaroids = ['valorant-23', 'overwatch-2-02', 'vlogs-11'].map((id) => byId[id]);
-
 // Rozkłada kilka list równomiernie, żeby obok siebie nie było samych miniatur z jednej gry
 const spread = (lists) =>
   lists
@@ -48,7 +45,7 @@ const spread = (lists) =>
     .sort((a, b) => a[0] - b[0])
     .map(([, item]) => item);
 
-// Ściana miniatur w Hero
+// Miniatury na zakrzywionym ekranie w Hero i w udawanym feedzie
 export const homeWall = spread([
   galleries.valorant.slice(0, 14),
   galleries['overwatch-2'].slice(0, 11),
@@ -160,40 +157,31 @@ export const channels = [
   },
 ];
 
-// --- KLIENCI (pasek "Confían en mí" + opinie, w tej samej kolejności co reviews w translations.js) ---
+// --- KLIENCI (zdanie o autorze + opinie, w tej samej kolejności co reviews w translations.js) ---
 export const clients = [
   {
     name: "StarWraith",
+    short: "StarWraith",
     image: "/canales/starwraith.webp",
     channelId: "UCdA-7YYxcgd0hLg6QwgNHYQ",
     subscribers: 172000,
-    socials: {
-      youtube: "https://www.youtube.com/@iamStarWraith",
-      twitch: "https://www.twitch.tv/starwraith",
-      x: "https://x.com/StarWraith",
-    },
+    url: "https://www.youtube.com/@iamStarWraith",
   },
   {
     name: "Toniki",
+    short: "Toniki",
     image: "/canales/toniki.webp",
     channelId: "UCsAIvqySBC0JBPYSVd-QmOw",
     subscribers: 298000,
-    socials: {
-      youtube: "https://www.youtube.com/@Toniki",
-      twitch: "https://www.twitch.tv/toniki",
-      x: "https://x.com/Toniki20",
-    },
+    url: "https://www.youtube.com/@Toniki",
   },
   {
     name: "Black Valorant en Español",
+    short: "Black",
     image: "/canales/black.webp",
     channelId: "UCD9BOMWDn1bHnHSZvoMuWOA",
     subscribers: 613000,
-    socials: {
-      youtube: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
-      twitch: "https://www.twitch.tv/blackelespanolito",
-      x: "https://x.com/BlackEspanolito",
-    },
+    url: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
   },
 ];
 

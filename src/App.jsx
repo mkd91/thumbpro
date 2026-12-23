@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import Backdrop from './components/Backdrop';
 import Navbar from './components/Navbar';
 import Footer from './sections/Footer';
 import GamePage from './pages/GamePage';
@@ -15,6 +16,7 @@ function App() {
 
   return (
     <>
+      <Backdrop />
       <Navbar />
       <main>
         {notFound ? <NotFoundPage /> : game ? <GamePage game={game} /> : <HomePage />}

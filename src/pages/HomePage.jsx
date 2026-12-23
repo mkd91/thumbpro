@@ -22,8 +22,7 @@ const HomePage = () => {
         title={t.hero.title}
         highlight={t.hero.highlight}
         desc={t.hero.desc}
-        note={t.hero.note}
-        wall={homeWall}
+        strip={homeWall}
         secondary={{ href: '#trabajos', label: t.hero.btnSecondary }}
       />
       <Proof />

@@ -261,7 +261,7 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onIndexChange
     <div role="dialog" aria-modal="true" aria-label={labelFor(item)} className="fixed inset-0 z-[60]" onClick={close}>
       <div
         ref={backdropRef}
-        className={cn('absolute inset-0 bg-ink/90 backdrop-blur-xl transition-opacity duration-500', shown ? 'opacity-100' : 'opacity-0')}
+        className={cn('absolute inset-0 bg-ink/85 backdrop-blur-2xl transition-opacity duration-500 dark:bg-ink/90', shown ? 'opacity-100' : 'opacity-0')}
       />
 
       <div className="relative flex h-full flex-col">
@@ -314,7 +314,7 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onIndexChange
           >
             <div
               ref={tiltRef}
-              className="relative h-full w-full overflow-hidden rounded-lg bg-ink-900 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out will-change-transform"
+              className="relative h-full w-full overflow-hidden rounded-[18px] bg-ink-900 shadow-thumb transition-transform duration-500 ease-out will-change-transform"
             >
               {previous && (
                 <Picture
@@ -354,10 +354,8 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onIndexChange
                 onClick={() => goTo(i)}
                 aria-label={`${labelFor(it)} ${i + 1}`}
                 className={cn(
-                  'h-11 md:h-14 aspect-video shrink-0 overflow-hidden rounded-[5px] transition duration-300',
-                  i === index
-                    ? 'opacity-100 ring-2 ring-signal ring-offset-2 ring-offset-ink scale-110'
-                    : 'opacity-35 hover:opacity-80'
+                  'h-11 md:h-14 aspect-video shrink-0 overflow-hidden rounded-[7px] transition duration-300 ease-out',
+                  i === index ? 'mx-1.5 scale-[1.18] opacity-100 shadow-thumb' : 'opacity-40 hover:opacity-90'
                 )}
               >
                 <img src={small(it)} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -376,7 +374,7 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onIndexChange
           }}
           aria-label={d < 0 ? t.portfolio.prev : t.portfolio.next}
           className={cn(
-            'absolute top-1/2 -translate-y-1/2 grid h-12 w-12 place-items-center rounded-full border border-ink-700 bg-ink/80 text-paper backdrop-blur hover:border-paper hover:bg-paper hover:text-ink',
+            'absolute top-1/2 -translate-y-1/2 grid h-12 w-12 place-items-center rounded-full bg-ink-900/90 text-paper shadow-soft backdrop-blur hover:text-signal-ink',
             d < 0 ? 'left-2 md:left-6' : 'right-2 md:right-6',
             'transition-[opacity,background-color,color,border-color] duration-500',
             shown ? 'opacity-100' : 'opacity-0'

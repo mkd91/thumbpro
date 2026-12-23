@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { Section, SectionHeader, cn } from '../components/UI';
+import { Section, SectionTitle, cn } from '../components/UI';
 import GameLinks from '../components/GameLinks';
 import Lightbox from '../components/Lightbox';
 import { galleries, homeSelection } from '../data/data';
@@ -29,25 +29,20 @@ const Portfolio = ({ game }) => {
   }, []);
 
   return (
-    <Section id="trabajos" className={game ? undefined : "border-t border-ink-700"}>
+    <Section id="trabajos">
       <div className="container-site">
-        <SectionHeader
-          title={game ? games[game][language].gallery(all.length) : t.portfolio.title}
-          note={game ? undefined : t.portfolio.note}
-          className="mb-8 md:mb-10"
-        />
+        <SectionTitle className="mb-7 md:mb-8">{game ? games[game][language].gallery(all.length) : t.portfolio.title}</SectionTitle>
 
-        <GameLinks className="mb-8" />
+        <GameLinks className="mb-8 md:mb-12" />
 
-        <ul ref={gridRef} className="group/grid grid grid-cols-2 gap-2 sm:gap-3 md:gap-4 lg:grid-cols-3">
+        <ul ref={gridRef} className="grid grid-cols-2 gap-2.5 sm:gap-4 md:gap-5 lg:grid-cols-3">
           {items.map((item, i) => (
             <li
               key={item.id}
-              className={cn(
-                "transition-opacity duration-500 [@media(pointer:fine)]:group-hover/grid:opacity-45 [@media(pointer:fine)]:hover:!opacity-100",
-                i >= FIRST && "animate-fade"
-              )}
-              style={i >= FIRST ? { animationDelay: `${((i - FIRST) % 12) * 40}ms` } : undefined}
+              // Pierwsze rzędy wchodzą przy przewijaniu, reszta (po kliknięciu "Ver las 52") od razu
+              {...(i < FIRST && { 'data-reveal': '' })}
+              className={i >= FIRST ? "animate-fade" : undefined}
+              style={i >= FIRST ? { animationDelay: `${((i - FIRST) % 12) * 40}ms` } : { '--d': `${(i % 3) * 70}ms` }}
             >
               <button
                 data-thumb={item.id}
@@ -57,16 +52,16 @@ const Portfolio = ({ game }) => {
                 }}
                 aria-label={`${t.portfolio.open}: ${labelFor(item)}`}
                 className={cn(
-                  "group relative block w-full overflow-hidden rounded-lg bg-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
+                  "group block w-full overflow-hidden rounded-[12px] bg-ink-800 transition duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[18px] [@media(pointer:fine)]:hover:-translate-y-1.5 [@media(pointer:fine)]:hover:shadow-thumb",
                   activeId === item.id && "invisible"
                 )}
               >
                 <img
                   {...gridImage(item)}
-                  sizes="(min-width: 1320px) 410px, (min-width: 1024px) 31vw, 47vw"
+                  sizes="(min-width: 1200px) 365px, (min-width: 1024px) 31vw, 47vw"
                   alt={altFor(item)}
                   loading="lazy"
-                  className="aspect-video w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.9,0.1,1)] group-hover:scale-[1.04]"
+                  className="aspect-video w-full object-cover"
                 />
               </button>
             </li>
@@ -74,7 +69,7 @@ const Portfolio = ({ game }) => {
         </ul>
 
         {items.length < all.length && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex justify-center md:mt-12">
             <button onClick={() => setExpanded(true)} className="btn-ghost">
               {t.portfolio.showAll(all.length)}
             </button>
