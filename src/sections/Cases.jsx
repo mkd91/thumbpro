@@ -63,7 +63,7 @@ const ChannelCase = ({ channel, wide, linkToGame, as = 'h3', className }) => {
               {channel.name}
             </a>
           </Heading>
-          <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-paper-dim">
+          <p className={cn("mt-1 flex flex-wrap gap-x-3 text-sm text-paper-dim", !wide && "lg:max-xl:flex-col lg:max-xl:items-start")}>
             {linkToGame && (
               <a
                 href={pathFor(language, channel.game)}
@@ -79,13 +79,13 @@ const ChannelCase = ({ channel, wide, linkToGame, as = 'h3', className }) => {
         </div>
         <p className="shrink-0 text-right">
           <span className="poster normal-case block text-[34px] text-signal md:text-[44px]">{formatViews(total, language)}</span>
-          <span className="mt-1.5 block max-w-[14ch] text-xs leading-tight text-paper-dim sm:max-w-none sm:text-sm">
+          <span className={cn("mt-1.5 block max-w-[14ch] text-xs leading-tight text-paper-dim sm:max-w-none sm:text-sm", !wide && "lg:max-xl:max-w-[14ch]")}>
             {t.results.viewsIn(channel.videos.length)}
           </span>
         </p>
       </header>
 
-      <ul className={cn("grid flex-1 grid-cols-2 content-between gap-x-3 gap-y-5 md:gap-x-5", wide && "lg:grid-cols-[2.36fr_1fr] lg:gap-y-0")}>
+      <ul className={cn("grid flex-1 grid-cols-2 content-between gap-x-3 gap-y-5 md:gap-x-5", wide && "lg:grid-cols-[2.36fr_1fr] lg:gap-y-4")}>
         {channel.videos.map((video, i) => (
           <li
             key={video.videoId}

@@ -23,14 +23,15 @@ const Testimonials = () => {
                 key={review.name}
                 data-reveal
                 style={{ '--d': `${i * 90}ms` }}
-                className="flex flex-col rounded-xl bg-ink-900 p-6 md:p-8"
+                // subgrid: linia nad podpisem na tej samej wysokości we wszystkich kartach
+                className="flex flex-col rounded-xl bg-ink-900 p-6 md:p-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0"
               >
                 <span aria-hidden="true" className="display text-6xl leading-none text-signal">“</span>
                 <blockquote className="mt-2 flex-1 text-[17px] leading-relaxed text-paper/90">
                   {review.text}
                 </blockquote>
 
-                <figcaption className="mt-10 flex items-center gap-3 sm:gap-4 border-t border-ink-700 pt-6">
+                <figcaption className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-4 border-t border-ink-700 pt-6">
                   <img src={client.image} alt="" className="h-11 w-11 rounded-full object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-paper leading-snug">{review.name}</p>
@@ -38,7 +39,8 @@ const Testimonials = () => {
                       {formatSubscribers(live.subscribers(client), language)} {t.results.subscribers}
                     </p>
                   </div>
-                  <div className="-mr-2 flex sm:mr-0 sm:gap-1">
+                  {/* Na wąskich kartach ikony schodzą pod nazwę */}
+                  <div className="-mr-2 flex sm:mr-0 sm:gap-1 max-[359px]:basis-full max-[359px]:pl-12 lg:max-xl:basis-full lg:max-xl:pl-[50px]">
                     {Object.entries(client.socials).map(([type, url]) => (
                       <a
                         key={type}
