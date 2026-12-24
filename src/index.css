@@ -311,6 +311,12 @@ main > .frame:last-child > .handles i:nth-child(n + 3) {
   filter: saturate(0.6) brightness(0.64);
 }
 
+/* Wielki napis w stopce: maska z liter "THUMBPRO" (krój "poster" zamieniony na krzywe) */
+.wordmark {
+  -webkit-mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
+  mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
+}
+
 /* Najczęściej wybierany plan: ciemna karta (w trybie ciemnym odróżnia ją ciepłe światło od dołu) */
 .plan-popular {
   background: linear-gradient(180deg, #211d1a 0%, #14110f 100%);

@@ -59,7 +59,7 @@ const Footer = () => {
 
       {/* Wielki napis: litery są oknem na ścianę miniatur, plus jest pomarańczowy jak w logo */}
       <div aria-hidden="true" className="relative mt-12 aspect-[1000/154] md:mt-20">
-        <div className="absolute inset-0 grid grid-cols-8 content-start overflow-hidden [mask:url(/wordmark.svg)_0_0/100%_auto_no-repeat]">
+        <div className="wordmark absolute inset-0 grid grid-cols-8 content-start overflow-hidden">
           {wordmarkWall.map((item) => <img key={item.id} src={small(item)} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />)}
         </div>
         <svg viewBox="0 0 1000 154" className="absolute inset-0 h-full w-full">
