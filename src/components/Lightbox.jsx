@@ -454,7 +454,7 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
   return createPortal(
     <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t.portfolio.title} tabIndex={-1} className="fixed inset-0 z-[60] overflow-hidden outline-none">
       {/* To samo tło, co na stronie: treść znika, a zostaje tylko siatka i miniatury */}
-      <div ref={veilRef} className={cn('absolute inset-0 isolate transition-opacity', shown ? 'opacity-100 duration-500' : 'opacity-0 duration-[420ms]')}>
+      <div ref={veilRef} className={cn('absolute inset-0 isolate bg-[var(--page)] transition-opacity', shown ? 'opacity-100 duration-500' : 'opacity-0 duration-[420ms]')}>
         <Backdrop />
       </div>
 
