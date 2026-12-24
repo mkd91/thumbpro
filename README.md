@@ -17,8 +17,9 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
-| Guías y tiradores del fondo | `Handles` en `src/components/UI.jsx` y `.guides` / `.handles` en `src/index.css` |
-| Luz naranja del fondo | `.glow-…` en `src/index.css` (`--glow` es la fuerza: 1 en claro, 0.6 en oscuro) |
+| Degradado de la cabecera y del contacto | `--dawn-a` (arriba) y `--dawn-b` (abajo), al principio de `src/index.css` |
+| Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
+| Antes y después | `src/sections/BeforeAfter.jsx` |
 | Redes sociales del pie | `social`, en `src/data/data.js` (vacío: la columna no sale) |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
 | Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
@@ -35,7 +36,16 @@ Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la origina
 - `valorant-53-960.webp`, calidad 76
 - `valorant-53-1600.avif`, calidad 58 (la que se ve al ampliar)
 
-Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante.
+Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante. La web no enseña cuántas hay de cada juego.
+
+## Añadir un antes y después
+
+Las dos imágenes tienen que tener el mismo encuadre. Se guardan en `public/antes-despues`, en 1920×1080, 1200×675 y 640×360 (calidad 78):
+
+- `4-antes-1920.webp`, `4-antes-1200.webp` y `4-antes-640.webp`
+- `4-despues-1920.webp`, `4-despues-1200.webp`, `4-despues-640.webp` y además `4-despues-320.webp` para elegirla debajo
+
+Después se añade `'4'` a `beforeAfter`, dentro de `src/data/data.js`. El orden de esa lista es el de la web.
 
 ## Añadir vídeos a un creador
 
@@ -43,11 +53,14 @@ En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del en
 
 - Si la miniatura está en el portfolio, `img` es su nombre (`/miniaturas/valorant-07`) y hace falta también el tamaño `-1600.webp`.
 - Sin `img`, la web enseña la miniatura que tiene YouTube.
-- Las tres primeras son las que asoman por la carpeta, y con un número impar de vídeos la primera sale a todo el ancho.
+- Las tres primeras son las que asoman por la carpeta, y la primera sale a todo el ancho en la página del creador.
 - `more` son las demás miniaturas del portfolio hechas para ese canal, que salen debajo sin visitas.
-- `made` es cuántas miniaturas se han hecho para él (por ejemplo, `1200` se ve como «1.200 miniaturas»). Con `null` no sale nada.
+- `made` es cuántas miniaturas se han hecho para él (por ejemplo, `1200` se ve como «+1.200 miniaturas»). Con `null` no sale nada.
+- `quote` es una frase de su opinión. Si no hay, no sale ninguna.
 
-Un creador nuevo necesita además su canal en `clients`, un logo en `public/canales` y su imagen para compartir en `public/og`.
+Los casos de las páginas de juego salen de `channels` y pueden tener tres o cuatro vídeos.
+
+Un creador nuevo necesita además su canal en `channels` o en `clients`, un logo en `public/canales` y su imagen para compartir en `public/og`.
 
 ## Simulador de miniaturas
 

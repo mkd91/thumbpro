@@ -3,6 +3,7 @@ import Hero from '../sections/Hero';
 import Proof from '../sections/Proof';
 import FeedZoom from '../sections/FeedZoom';
 import Creators from '../sections/Creators';
+import BeforeAfter from '../sections/BeforeAfter';
 import Portfolio from '../sections/Portfolio';
 import SimulatorTeaser from '../sections/SimulatorTeaser';
 import About from '../sections/About';
@@ -29,6 +30,7 @@ const HomePage = () => {
       <Proof />
       <FeedZoom />
       <Creators />
+      <BeforeAfter />
       <Portfolio />
       <SimulatorTeaser />
       <About />

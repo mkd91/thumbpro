@@ -5,7 +5,7 @@ import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
 import { gridImage } from '../lib/images';
 
-// Siatka miniatur z podglądem. `first` – tyle widać przed kliknięciem "Ver las 52".
+// Siatka miniatur z podglądem. `first` – tyle widać przed kliknięciem "Ver todas".
 const Gallery = ({ items: all, first = 18 }) => {
   const { language, t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
@@ -39,7 +39,7 @@ const Gallery = ({ items: all, first = 18 }) => {
         {items.map((item, i) => (
           <li
             key={item.id}
-            // Pierwsze rzędy wchodzą przy przewijaniu, reszta (po kliknięciu "Ver las 52") od razu
+            // Pierwsze rzędy wchodzą przy przewijaniu, reszta (po kliknięciu "Ver todas") od razu
             {...(i < first && { 'data-reveal': '' })}
             className={i >= first ? "animate-fade" : undefined}
             style={i >= first ? { animationDelay: `${((i - first) % 12) * 40}ms` } : { '--d': `${(i % 3) * 70}ms` }}
@@ -68,7 +68,7 @@ const Gallery = ({ items: all, first = 18 }) => {
       {items.length < all.length && (
         <div className="mt-10 flex justify-center md:mt-12">
           <button onClick={() => setExpanded(true)} className="btn-ghost">
-            <Roll>{t.portfolio.showAll(all.length)}</Roll>
+            <Roll>{t.portfolio.showAll}</Roll>
           </button>
         </div>
       )}

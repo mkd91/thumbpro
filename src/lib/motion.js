@@ -39,17 +39,6 @@ export const lockScroll = (locked) => {
   document.body.style.overflow = locked ? 'hidden' : '';
 };
 
-// --- ZAZNACZONA SEKCJA ---
-// Sekcja na środku ekranu dostaje klasę "on": jej uchwyty (Handles w UI.jsx) robią się pomarańczowe
-export const initFrames = () => {
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('on', isIntersecting)),
-    { rootMargin: '-50% 0px -50% 0px' }
-  );
-  document.querySelectorAll('.frame').forEach((el) => observer.observe(el));
-  return () => observer.disconnect();
-};
-
 // --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU ---
 // Elementy z atrybutem data-reveal pojawiają się, gdy wjadą na ekran.
 // Klasa "reveal" dodawana jest dopiero z JS, więc bez JS wszystko jest po prostu widoczne.

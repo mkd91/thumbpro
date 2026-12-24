@@ -7,6 +7,13 @@ export const gridImage = (item) => ({
   srcSet: `${item.src}-640.webp 640w, ${item.src}-960.webp 960w`,
 });
 
+// Suwak "antes / después" (np. "1-antes")
+const COMPARE_WIDTHS = [640, 1200, 1920];
+export const beforeAfterImage = (name) => ({
+  src: `/antes-despues/${name}-1200.webp`,
+  srcSet: COMPARE_WIDTHS.map((w) => `/antes-despues/${name}-${w}.webp ${w}w`).join(', '),
+});
+
 export const VIDEO_WIDTHS = [640, 960, 1600];
 
 // Miniatura filmu: nasz plik albo, jeśli go nie mamy, obrazek z YouTube

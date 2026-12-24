@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays } from 'lucide-react';
-import { Roll, Section, SectionTitle, cn } from '../components/UI';
+import { Dawn, Roll, Rule, Section, SectionTitle, cn } from '../components/UI';
 import CallFields from '../components/CallFields';
 import { callUrl } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
@@ -79,7 +79,10 @@ const Contact = () => {
   const booksOnline = isCall && callUrl;
 
   return (
-    <Section id="contacto" glow="end">
+    <Section id="contacto" rule={false}>
+      <Dawn className="top-0" />
+      <Rule className="rule-dawn top-10 md:top-12" />
+      <Rule className="rule-dawn bottom-[calc(2.5rem+var(--m))] top-auto md:bottom-[calc(3rem+var(--m))]" />
       <span id="llamada" aria-hidden="true" className="absolute top-0" />
       <div className="container-site">
         <SectionTitle>{c.title}</SectionTitle>

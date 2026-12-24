@@ -1,11 +1,10 @@
 import React from 'react';
 import { cn } from './UI';
-import { galleries } from '../data/data';
 import { GAMES, games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
 import { pathFor } from '../lib/routes';
 
-const pill = "flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[14px] font-medium transition duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+const pill = "flex h-10 items-center whitespace-nowrap rounded-full px-5 text-[14px] font-medium transition duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
 const active = "gloss";
 const inactive = "bg-ink-900 text-paper-dim shadow-soft hover:-translate-y-0.5 hover:text-paper";
 
@@ -29,7 +28,6 @@ const GameLinks = ({ className }) => {
             <li key={key}>
               <a href={pathFor(language, { game: key })} aria-current={current ? 'page' : undefined} className={cn(pill, current ? active : inactive)}>
                 {games[key].name[language]}
-                <span className={cn("tabular-nums", current ? "text-white/80" : "text-paper-mute")}>{galleries[key].length}</span>
               </a>
             </li>
           );

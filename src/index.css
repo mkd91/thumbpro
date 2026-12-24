@@ -19,12 +19,13 @@
   --signal-ink: 244 84 0;             /* pomarańcz liczb i małych napisów */
   --signal-soft: 255 128 48;          /* jasne tło pigułek (używane z przezroczystością) */
 
-  /* Tło: prawie biel, a na niej linie pomocnicze i pomarańczowe poświaty (--glow: ich krycie) */
-  --page: #fcfcfb;
-  --glow: 1;
+  /* Tło: bardzo jasny pomarańcz z siatką linii, a na górze strony gradient (Dawn w UI.jsx) od `a` do `b` */
+  --page: #fff9f5;
+  --dawn-a: #fff4ec;
+  --dawn-b: #ffd3b2;
   --panel: 18 16 15;
-  --guide: 24 18 14 / 0.09;
-  --handle: 24 18 14 / 0.28;
+  --guide: 90 44 16 / 0.12;
+  --cross: 60 28 10 / 0.5;
 
   --ghost-a: 255 255 255;
   --ghost-b: 247 240 235;
@@ -51,10 +52,11 @@
   --signal-soft: 255 128 48;
 
   --page: #0d0c0b;
-  --glow: 0.6;
+  --dawn-a: #17110e;
+  --dawn-b: #58290f;
   --panel: 23 20 18;
-  --guide: 255 240 230 / 0.09;
-  --handle: 255 240 230 / 0.3;
+  --guide: 255 236 224 / 0.1;
+  --cross: 255 236 224 / 0.5;
 
   --ghost-a: 48 42 38;
   --ghost-b: 35 31 28;
@@ -233,127 +235,88 @@ html[lang="pl"] #top .poster {
 }
 
 /* --- TŁO STRONY --- */
-/* Poświaty (komponent Glow): elipsy, które łagodnie gasną do zera przed górą i dołem swojego pola, więc nigdzie nie widać krawędzi */
-.glow {
-  position: absolute;
-  inset: 0 min(0px, 50% - 320px); /* na telefonie szersza niż ekran, żeby nie była wąskim słupkiem */
-  z-index: -15;
-  opacity: var(--glow);
-  pointer-events: none;
-}
-/* Za miniaturami na górze strony; środek jest tuż nad dołem sekcji */
-.glow-hero {
-  top: auto;
-  bottom: -430px;
-  height: 1020px;
-  background:
-    radial-gradient(46% 41% at 50% 46%, rgb(255 112 34 / 0.46), rgb(255 114 36 / 0.41) 20%, rgb(255 120 44 / 0.28) 42%, rgb(255 132 60 / 0.14) 64%, rgb(255 140 70 / 0.04) 86%, transparent),
-    radial-gradient(75% 50% at 50% 50%, rgb(255 170 112 / 0.36), rgb(255 176 120 / 0.19) 50%, rgb(255 176 120 / 0.05) 80%, transparent);
-}
-/* Za nagłówkiem symulatora */
-.glow-top {
-  bottom: auto;
-  top: -260px;
-  height: 1000px;
-  background: radial-gradient(62% 50% at 50% 50%, rgb(255 134 60 / 0.3), rgb(255 140 70 / 0.25) 26%, rgb(255 148 82 / 0.13) 55%, rgb(255 156 94 / 0.03) 84%, transparent);
-}
-/* Delikatna, za kartami */
-.glow-soft {
-  background: radial-gradient(62% 50% at 50% 50%, rgb(255 146 78 / 0.23), rgb(255 150 84 / 0.19) 28%, rgb(255 154 90 / 0.09) 60%, rgb(255 158 96 / 0.02) 86%, transparent);
-}
-/* Zachód słońca nad stopką (dolna połowa jest już za nią) */
-.glow-end {
-  top: 30%;
-  bottom: -420px;
-  background: radial-gradient(58% 50% at 50% 50%, rgb(255 112 34 / 0.46), rgb(255 116 40 / 0.38) 24%, rgb(255 126 52 / 0.2) 50%, rgb(255 138 68 / 0.06) 78%, transparent);
-}
-
-/* Linie pomocnicze (komponent Backdrop) */
 :root {
-  --edge: max(9px, calc(50% - 632px));  /* linie pomocnicze: tuż za brzegami treści */
-}
-.guides::before,
-.guides::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  width: 1px;
-  background: rgb(var(--guide));
-}
-.guides::before { left: var(--edge); }
-.guides::after { right: var(--edge); }
-
-.handles {
-  position: absolute;
-  inset: 0 var(--edge);
-  border-top: 1px solid rgb(var(--guide));
-  pointer-events: none;
-}
-.frame.on > .handles {
-  z-index: 1;
-}
-.frame.on > .handles i {
-  box-shadow: 0 0 0 1.5px rgb(var(--signal));
-}
-/* Bez linii i uchwytów przy ciemnym bloku (feed, stopka) i między zdaniem z About a opiniami (jedna ramka) */
-.panel + .frame > .handles,
-.frame-joined > .handles {
-  border-top: 0;
-}
-.panel + .frame > .handles i:nth-child(-n + 2),
-.frame-joined > .handles i:nth-child(-n + 2),
-.frame:has(+ .panel, + .frame-joined) > .handles i:nth-child(n + 3),
-main > .frame:last-child > .handles i:nth-child(n + 3) {
-  display: none;
-}
-.handles i,
-.selection i {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: rgb(var(--ink-900));
-  box-shadow: 0 0 0 1.5px rgb(var(--handle));
-  transition: box-shadow 0.5s var(--ease);
-}
-/* Słowo w nagłówku strony: uchwyty wyskakują, gdy kursor je kliknie (CLICK_AT w Hero.jsx) */
-.selection i {
-  width: 11px;
-  height: 11px;
-  margin: -5px;
-  background: #fff;
-  box-shadow: 0 0 0 2px #1a0d05;
-  animation: handle-in 0.3s var(--ease) 1.86s both;
-}
-.selection i:nth-child(1) { left: 0; top: 0; }
-.selection i:nth-child(2) { right: 0; top: 0; }
-.selection i:nth-child(3) { left: 0; bottom: 0; }
-.selection i:nth-child(4) { right: 0; bottom: 0; }
-.slot .selection i {
-  box-shadow: 0 0 0 2px rgb(var(--signal));
-  animation: none;
-}
-@keyframes handle-in {
-  from { transform: scale(0); }
-  60% { transform: scale(1.25); }
-}
-.handles i:nth-child(1) { left: -4px; top: -5px; }
-.handles i:nth-child(2) { right: -4px; top: -5px; }
-.handles i:nth-child(3) { left: -4px; bottom: -5px; }
-.handles i:nth-child(4) { right: -4px; bottom: -5px; }
-
-/* Ciemny blok z zaokrąglonymi rogami (feed, stopka): dzieci mają data-theme="dark" */
-.panel {
-  position: relative;
-  margin-inline: 8px;
-  border-radius: 28px;
-  background: rgb(var(--panel));
-  color: rgb(var(--paper));
-  overflow: clip;
+  --edge: max(9px, calc(50% - 632px));   /* pionowe linie strony: tuż za brzegami treści */
+  --m: 8px;                              /* bloki (gradient, feed, stopka): odstęp od brzegu ekranu, róg i ich własne linie */
+  --round: 28px;
+  --cell: max(16px, calc(50% - 632px));
 }
 @media (min-width: 768px) {
+  :root {
+    --m: 14px;
+    --round: 44px;
+    --cell: max(30px, calc(50% - 632px));
+  }
+}
+@layer components {
+  .guides::before,
+  .guides::after,
+  .dawn::before,
+  .dawn::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    background: rgb(var(--guide));
+  }
+  .guides::before { left: var(--edge); }
+  .guides::after { right: var(--edge); }
+
+  /* Linia nad sekcją: za pionowymi gaśnie aż do brzegu ekranu. Na przecięciach są krzyżyki. */
+  .rule {
+    --x: var(--edge);
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -5;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--guide)) var(--x), rgb(var(--guide)) calc(100% - var(--x)), transparent);
+    pointer-events: none;
+  }
+  .rule i {
+    position: absolute;
+    top: -5px;
+    width: 11px;
+    height: 11px;
+    background:
+      linear-gradient(rgb(var(--cross)) 0 0) center / 100% 1px no-repeat,
+      linear-gradient(rgb(var(--cross)) 0 0) center / 1px 100% no-repeat;
+  }
+  .rule i:first-child { left: calc(var(--x) - 5px); }
+  .rule i:last-child { right: calc(var(--x) - 5px); }
+  /* Bez linii zaraz pod ciemnym blokiem (feed) i między zdaniem z About a opiniami */
+  .panel + .frame > .rule,
+  .frame-joined > .rule {
+    display: none;
+  }
+
+  /* Blok z gradientem (Dawn) i linie w nim */
+  .dawn {
+    position: absolute;
+    inset: var(--m);
+    z-index: -6;
+    border-radius: var(--round);
+    background: linear-gradient(180deg, var(--dawn-a), var(--dawn-b));
+    pointer-events: none;
+  }
+  .dawn::before { left: var(--cell); }
+  .dawn::after { right: var(--cell); }
+  .dawn-hero {
+    bottom: calc(clamp(270px, 27vw, 560px) * 0.42); /* szerokość miniatury w ArcStrip */
+  }
+  .rule-dawn {
+    --x: var(--cell);
+    inset-inline: var(--m);
+    background: rgb(var(--guide));
+  }
+
+  /* Ciemny blok z zaokrąglonymi rogami (feed, stopka): dzieci mają data-theme="dark" */
   .panel {
-    margin-inline: 14px;
-    border-radius: 44px;
+    position: relative;
+    margin-inline: var(--m);
+    border-radius: var(--round);
+    background: rgb(var(--panel));
+    color: rgb(var(--paper));
+    overflow: clip;
   }
 }
 

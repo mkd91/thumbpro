@@ -52,13 +52,13 @@ const CreatorPage = ({ creator: id }) => {
       </div>
     );
 
-  // Przy nieparzystej liczbie pierwsza miniatura zajmuje cały rząd
-  const card = (video, i, videos) => {
-    const big = i === 0 && videos.length % 2 === 1;
+  // Pierwsza miniatura kanału zajmuje cały rząd
+  const card = (video, i) => {
+    const big = i === 0;
     const place = all.indexOf(video);
     const flies = place < 3; // wystawała z teczki
     return (
-      <li key={video.videoId} {...(!flies && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-2" : undefined}>
+      <li key={video.videoId} {...(!flies && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-full" : undefined}>
         <Video
           raised
           big={big}
@@ -110,7 +110,7 @@ const CreatorPage = ({ creator: id }) => {
             </header>
 
             {groups.length > 1 && <div {...lands('creator-heading', { color: onPanel })}>{heading(groups[0], true)}</div>}
-            <ul>{card(groups[0].videos[0], 0, groups[0].videos)}</ul>
+            <ul>{card(groups[0].videos[0], 0)}</ul>
           </div>
         </div>
 
@@ -118,8 +118,9 @@ const CreatorPage = ({ creator: id }) => {
           {groups.map((group, g) => (
             <div key={group.channel.name}>
               {g > 0 && heading(group)}
-              <ul className="grid gap-x-6 gap-y-9 md:grid-cols-2 md:gap-y-12">
-                {group.videos.map((video, i) => (g || i) ? card(video, i, group.videos) : null)}
+              {/* Reszta po dwie w rzędzie, a gdy są tylko trzy – wszystkie w jednym */}
+              <ul className={cn("grid gap-x-6 gap-y-9 md:gap-y-12", group.videos.length === 4 ? "md:grid-cols-3 md:gap-x-5" : "md:grid-cols-2")}>
+                {group.videos.map((video, i) => (g || i) ? card(video, i) : null)}
               </ul>
               <div className="mt-14 md:mt-20">
                 <Gallery items={group.more} />
@@ -129,13 +130,15 @@ const CreatorPage = ({ creator: id }) => {
         </div>
       </section>
 
-      <div className="container-site pb-20 md:pb-28">
-        <Quote text={quote[language]} name={client.name} />
-      </div>
+      {quote && (
+        <div className="container-site pb-20 md:pb-28">
+          <Quote text={quote[language]} name={client.name} />
+        </div>
+      )}
 
       <Section className="pb-10 md:pb-12">
         <nav aria-label={t.creators.more} className="container-site">
-          <ul className="flex justify-center gap-5 pt-14 [--k:0.44] max-[359px]:[--k:0.38] sm:gap-14 sm:[--k:0.72] md:gap-24 md:pt-20">
+          <ul className="flex justify-center gap-4 pt-10 [--k:0.31] max-[359px]:[--k:0.26] sm:gap-8 sm:pt-14 sm:[--k:0.52] md:gap-12 md:pt-16 md:[--k:0.58] lg:gap-20 lg:pt-20 lg:[--k:0.72]">
             {creators.filter((c) => c.id !== id).map((other, i) => (
               <li key={other.id}><Folder compact creator={other} index={i} /></li>
             ))}

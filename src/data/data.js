@@ -28,7 +28,7 @@ export const galleries = {
   valorant: gallery('valorant', 52),
   'overwatch-2': gallery('overwatch-2', 41),
   'marvel-rivals': gallery('marvel-rivals', 31),
-  deadlock: gallery('deadlock', 18),
+  deadlock: gallery('deadlock', 16),
   cs2: gallery('cs2', 8),
   vlogs: gallery('vlogs', 14),
 };
@@ -50,6 +50,10 @@ const spread = (lists) =>
     .sort((a, b) => a[0] - b[0])
     .map(([, item]) => item);
 
+// Suwak "antes / después" na stronie głównej. Każda para to dwa obrazki tego samego kadru:
+// /antes-despues/<n>-antes-{640,1200,1920}.webp i <n>-despues-{320,640,1200,1920}.webp
+export const beforeAfter = ['1', '2', '3'];
+
 // Miniatury na zakrzywionym ekranie w Hero i w udawanym feedzie
 export const homeWall = spread([
   galleries.valorant.slice(0, 14),
@@ -69,7 +73,7 @@ export const wordmarkWall = [
 
 // --- KANAŁY KLIENTÓW ---
 // Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
-// Film bez `img` bierze miniaturę z YouTube. `quote` to dosłowny fragment opinii z translations.js.
+// Film bez `img` bierze miniaturę z YouTube. `quote` to dosłowny fragment opinii z translations.js (bez niej nie ma cytatu).
 export const channels = [
   {
     id: 'black',
@@ -168,6 +172,38 @@ export const channels = [
       },
     ],
   },
+  {
+    id: 'zok3r',
+    game: 'deadlock',
+    name: "ZoK3R Deadlock",
+    url: "https://www.youtube.com/@ZoK3RDeadlock",
+    channelId: "UCKT121ijYlp4Y6yZtlmZ8PA",
+    avatar: "/canales/zok3r.webp",
+    subscribers: 11800,
+    videos: [
+      {
+        videoId: "NHyMwpI0dXQ",
+        title: "*NUEVA* GUÍA COMPLETA de DEADLOCK para PRINCIPIANTES",
+        views: 168387,
+      },
+      {
+        videoId: "6kK04MlIxKE",
+        title: "ASÍ JUEGAN SU ROL los MEJORES del MUNDO en Deadlock | Guía Completa",
+        views: 113710,
+      },
+      {
+        videoId: "b0g2pdlGUJQ",
+        title: "50 cosas que aprendí tras 2000h en Deadlock",
+        views: 113651,
+      },
+      {
+        videoId: "eumpqi2VirI",
+        title: "GUÍA COMPLETA de DEADLOCK para PRINCIPIANTES",
+        img: "/miniaturas/deadlock-10",
+        views: 109866,
+      },
+    ],
+  },
 ];
 
 // --- KLIENCI (pod zdaniem o autorze i w opiniach, w tej samej kolejności co reviews w translations.js) ---
@@ -215,11 +251,11 @@ export const featuredCase = {
 // `groups`: miniatury z podziałem na kanały (Toniki ma dwa):
 //   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwsze trzy wystają z teczki),
 //   `more` – pozostałe z portfolio zrobione dla tego kanału.
-// `quote`: dosłowny fragment opinii z translations.js.
-// `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "1.200 miniaturas"; null – nic).
+// `quote`: dosłowny fragment opinii z translations.js (opcjonalnie).
+// `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "+1.200 miniaturas"; null – nic).
 // `colors`: przód teczki u góry, przód u dołu i tył u góry, tył u dołu.
 // `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
-const [black, toniki, tonikiRivals] = channels;
+const [black, toniki, tonikiRivals, zok3r] = channels;
 const pick = (game, numbers) => numbers.map((n) => byId[`${game}-${String(n).padStart(2, '0')}`]);
 
 export const creators = [
@@ -334,6 +370,22 @@ export const creators = [
           },
         ],
         more: [...pick('valorant', [3, 15, 6, 25, 28, 36, 37, 40, 43, 44, 47, 48, 49, 50, 52]), ...pick('cs2', [3, 5, 8])],
+      },
+    ],
+  },
+  {
+    id: 'zok3r',
+    client: { ...zok3r, short: "ZoK3R", image: zok3r.avatar },
+    made: null,
+    colors: ['#ffffff', '#ece9e5', '#cbc5be'],
+    panel: ['#e7e3de', '#d3cdc6'],
+    onPanel: '#18120e',
+    groups: [
+      {
+        channel: zok3r,
+        videos: zok3r.videos,
+        // Bez miniatur dwóch poradników, które są już wyżej
+        more: galleries.deadlock.filter(({ id }) => !['deadlock-03', 'deadlock-10'].includes(id)),
       },
     ],
   },

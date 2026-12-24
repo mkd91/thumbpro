@@ -53,7 +53,7 @@ export const translations = {
     // Teczki twórców na stronie głównej i ich strony (/creadores/black)
     creators: {
       title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
-      made: (count) => `${count} miniaturas`,
+      made: (count) => `+${count} miniaturas`,
       heading: "Miniaturas para",
       all: "Creadores",
       more: "Más creadores",
@@ -62,10 +62,16 @@ export const translations = {
         description: `Miniaturas de YouTube diseñadas para ${name} (${subscribers} suscriptores). Entrega en 24–48\u00a0h y revisiones incluidas. 5 miniaturas por 150\u00a0€.`
       })
     },
+    beforeAfter: {
+      title: "Antes y después",
+      before: "Antes",
+      after: "Después",
+      example: (n) => `Ver ejemplo ${n}`
+    },
     portfolio: {
       title: "Portfolio",
       all: "Todo",
-      showAll: (count) => `Ver las ${count}`,
+      showAll: "Ver todas",
       open: "Ampliar",
       close: "Cerrar",
       prev: "Anterior",
@@ -282,7 +288,7 @@ export const translations = {
     },
     creators: {
       title: (count) => `Over ${count} thumbnails.\nHere are a few`,
-      made: (count) => `${count} thumbnails`,
+      made: (count) => `${count}+ thumbnails`,
       heading: "Thumbnails for",
       all: "Creators",
       more: "More creators",
@@ -291,10 +297,16 @@ export const translations = {
         description: `YouTube thumbnails designed for ${name} (${subscribers} subscribers). 24–48h delivery, revisions included. 5 thumbnails for $175.`
       })
     },
+    beforeAfter: {
+      title: "Before and after",
+      before: "Before",
+      after: "After",
+      example: (n) => `Show example ${n}`
+    },
     portfolio: {
       title: "Portfolio",
       all: "All",
-      showAll: (count) => `Show all ${count}`,
+      showAll: "Show all",
       open: "Enlarge",
       close: "Close",
       prev: "Previous",
@@ -514,7 +526,7 @@ export const translations = {
     },
     creators: {
       title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
-      made: (count) => `${count} miniatur`,
+      made: (count) => `${count}+ miniatur`,
       heading: "Miniatury dla kanału",
       all: "Twórcy",
       more: "Więcej twórców",
@@ -523,10 +535,16 @@ export const translations = {
         description: `Miniatury na YouTube dla kanału ${name} (${subscribers} subskrypcji). Realizacja w 24–48\u00a0h, poprawki w cenie. 5 miniatur za 650\u00a0zł.`
       })
     },
+    beforeAfter: {
+      title: "Przed i po",
+      before: "Przed",
+      after: "Po",
+      example: (n) => `Pokaż przykład ${n}`
+    },
     portfolio: {
       title: "Portfolio",
       all: "Wszystkie",
-      showAll: (count) => `Pokaż wszystkie ${count}`,
+      showAll: "Pokaż wszystkie",
       open: "Powiększ",
       close: "Zamknij",
       prev: "Poprzednia",

@@ -8,14 +8,13 @@ import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import SimulatorPage from './pages/SimulatorPage';
 import { useLanguage } from './context/LanguageContext';
-import { initFrames, initReveal, initSmoothAnchors } from './lib/motion';
+import { initReveal, initSmoothAnchors } from './lib/motion';
 
 function App() {
   const { game, creator, simulator, notFound } = useLanguage();
 
   useEffect(() => initSmoothAnchors(), []);
   useEffect(() => initReveal(), []);
-  useEffect(() => initFrames(), []);
 
   const page = () => {
     if (notFound) return <NotFoundPage />;

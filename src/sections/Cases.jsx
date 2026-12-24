@@ -7,11 +7,30 @@ import { useLanguage } from '../context/LanguageContext';
 import { formatSubscribers } from '../lib/number';
 import { useYouTubeStats } from '../lib/youtube';
 
-// Strona gry: kanał klienta z trzema filmami (duża miniatura po lewej, dwie mniejsze po prawej) i jego cytat
+// Trzy filmy: duża miniatura po lewej, dwie mniejsze po prawej. Cztery: dwa rzędy po dwa
+// (na telefonie duża, dwie małe i znowu duża).
+const LAYOUTS = {
+  3: {
+    grid: 'content-between gap-y-5 lg:grid-cols-[2.9fr_1fr] lg:gap-y-4',
+    big: (i) => i === 0,
+    item: ['col-span-2 lg:col-span-1 lg:row-span-2', '', 'lg:self-end'],
+    sizes: ['(min-width: 1200px) 800px, (min-width: 1024px) 66vw, 92vw', '(min-width: 1200px) 280px, (min-width: 1024px) 23vw, 46vw'],
+  },
+  4: {
+    grid: 'gap-y-6 md:gap-y-8',
+    half: true,
+    big: (i) => i % 3 === 0,
+    item: ['col-span-2 md:col-span-1', '', '', 'col-span-2 md:col-span-1'],
+    sizes: ['(min-width: 1200px) 540px, (min-width: 768px) 45vw, 92vw', '(min-width: 1200px) 540px, 45vw'],
+  },
+};
+
+// Strona gry: kanał klienta z jego filmami i cytat (jeśli mamy jego opinię)
 const Cases = ({ game }) => {
   const { language, t } = useLanguage();
   const live = useYouTubeStats();
   const channel = channels.find((c) => c.game === game);
+  const layout = LAYOUTS[channel.videos.length];
 
   return (
     <Section id="casos" className="pb-0 md:pb-0">
@@ -33,22 +52,20 @@ const Cases = ({ game }) => {
             </div>
           </header>
 
-          <ul className="grid flex-1 grid-cols-2 content-between gap-x-3 gap-y-5 md:gap-x-5 lg:grid-cols-[2.9fr_1fr] lg:gap-y-4">
+          <ul className={cn("grid flex-1 grid-cols-2 gap-x-3 md:gap-x-5", layout.grid)}>
             {channel.videos.map((video, i) => (
-              <li key={video.videoId} className={cn(i === 0 && "col-span-2 lg:col-span-1 lg:row-span-2", i === 2 && "lg:self-end")}>
-                <Video
-                  video={video}
-                  big={i === 0}
-                  sizes={i === 0 ? "(min-width: 1200px) 800px, (min-width: 1024px) 66vw, 92vw" : "(min-width: 1200px) 280px, (min-width: 1024px) 23vw, 46vw"}
-                />
+              <li key={video.videoId} className={layout.item[i]}>
+                <Video video={video} big={layout.big(i)} half={layout.half} sizes={layout.sizes[layout.big(i) ? 0 : 1]} />
               </li>
             ))}
           </ul>
         </article>
 
-        <div className="mt-14 md:mt-20">
-          <Quote text={channel.quote[language]} name={channel.name} />
-        </div>
+        {channel.quote && (
+          <div className="mt-14 md:mt-20">
+            <Quote text={channel.quote[language]} name={channel.name} />
+          </div>
+        )}
       </div>
     </Section>
   );

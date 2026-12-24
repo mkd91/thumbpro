@@ -1,5 +1,3 @@
-import { miniatur } from '../lib/plural';
-
 // Strony gier: adresy, nagłówki, opisy dla Google i pytania w trzech językach.
 // Klucze muszą zgadzać się z `galleries` i `channels` w data.js. Kolejność = kolejność w menu na stronie.
 // `title` to dwie części nagłówka, `highlight` trafia na pomarańczowe tło (jak "click" na stronie głównej).
@@ -12,7 +10,6 @@ export const games = {
       title: ["Miniaturas", "de"],
       highlight: "Valorant",
       desc: "Radiantes contra bronces, guías, cheaters y retos con streamers.",
-      gallery: (n) => `${n} miniaturas de Valorant`,
       link: "Miniaturas de Valorant",
       alt: "Miniatura de YouTube de Valorant",
       meta: {
@@ -29,7 +26,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "Valorant",
       desc: "Radiants vs Bronzes, guides, cheater hunts and streamer challenges.",
-      gallery: (n) => `${n} Valorant thumbnails`,
       link: "Valorant thumbnails",
       alt: "Valorant YouTube thumbnail",
       meta: {
@@ -46,7 +42,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "Valoranta",
       desc: "Radianci kontra brązy, poradniki, cheaterzy i wyzwania ze streamerami.",
-      gallery: (n) => `${n} ${miniatur(n)} do Valoranta`,
       link: "Miniatury do Valoranta",
       alt: "Miniatura na YouTube do Valoranta",
       meta: {
@@ -68,7 +63,6 @@ export const games = {
       title: ["Miniaturas", "de"],
       highlight: "Overwatch 2",
       desc: "Tier lists, guías de héroes, parches y cheaters.",
-      gallery: (n) => `${n} miniaturas de Overwatch 2`,
       link: "Miniaturas de Overwatch 2",
       alt: "Miniatura de YouTube de Overwatch 2",
       meta: {
@@ -85,7 +79,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "Overwatch 2",
       desc: "Tier lists, hero guides, patches and cheaters.",
-      gallery: (n) => `${n} Overwatch 2 thumbnails`,
       link: "Overwatch 2 thumbnails",
       alt: "Overwatch 2 YouTube thumbnail",
       meta: {
@@ -102,7 +95,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "Overwatcha 2",
       desc: "Tier listy, poradniki do bohaterów, patche i cheaterzy.",
-      gallery: (n) => `${n} ${miniatur(n)} do Overwatcha 2`,
       link: "Miniatury do Overwatcha 2",
       alt: "Miniatura na YouTube do Overwatcha 2",
       meta: {
@@ -124,7 +116,6 @@ export const games = {
       title: ["Miniaturas", "de"],
       highlight: "Marvel Rivals",
       desc: "Héroes nuevos, tier lists, pases de batalla y subidas a Celestial.",
-      gallery: (n) => `${n} miniaturas de Marvel Rivals`,
       link: "Miniaturas de Marvel Rivals",
       alt: "Miniatura de YouTube de Marvel Rivals",
       meta: {
@@ -141,7 +132,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "Marvel Rivals",
       desc: "New heroes, tier lists, battle passes and climbs to Celestial.",
-      gallery: (n) => `${n} Marvel Rivals thumbnails`,
       link: "Marvel Rivals thumbnails",
       alt: "Marvel Rivals YouTube thumbnail",
       meta: {
@@ -158,7 +148,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "Marvel Rivals",
       desc: "Nowi bohaterowie, tier listy, karnety bojowe i droga do Celestiala.",
-      gallery: (n) => `${n} ${miniatur(n)} do Marvel Rivals`,
       link: "Miniatury do Marvel Rivals",
       alt: "Miniatura na YouTube do Marvel Rivals",
       meta: {
@@ -180,7 +169,6 @@ export const games = {
       title: ["Miniaturas", "de"],
       highlight: "Deadlock",
       desc: "Tier lists, guías para empezar, parches y coaching.",
-      gallery: (n) => `${n} miniaturas de Deadlock`,
       link: "Miniaturas de Deadlock",
       alt: "Miniatura de YouTube de Deadlock",
       meta: {
@@ -193,7 +181,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "Deadlock",
       desc: "Tier lists, beginner guides, patches and coaching.",
-      gallery: (n) => `${n} Deadlock thumbnails`,
       link: "Deadlock thumbnails",
       alt: "Deadlock YouTube thumbnail",
       meta: {
@@ -206,7 +193,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "Deadlocka",
       desc: "Tier listy, poradniki dla początkujących, patche i coaching.",
-      gallery: (n) => `${n} ${miniatur(n)} do Deadlocka`,
       link: "Miniatury do Deadlocka",
       alt: "Miniatura na YouTube do Deadlocka",
       meta: {
@@ -224,7 +210,6 @@ export const games = {
       title: ["Miniaturas", "de"],
       highlight: "CS2",
       desc: "Aperturas de cajas, skins y jugadas de pros.",
-      gallery: (n) => `${n} miniaturas de CS2`,
       link: "Miniaturas de CS2",
       alt: "Miniatura de YouTube de CS2",
       meta: {
@@ -237,7 +222,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "CS2",
       desc: "Case openings, skins and pro plays.",
-      gallery: (n) => `${n} CS2 thumbnails`,
       link: "CS2 thumbnails",
       alt: "CS2 YouTube thumbnail",
       meta: {
@@ -250,7 +234,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "CS2",
       desc: "Otwieranie skrzynek, skiny i akcje zawodowców.",
-      gallery: (n) => `${n} ${miniatur(n)} do CS2`,
       link: "Miniatury do CS2",
       alt: "Miniatura na YouTube do CS2",
       meta: {
@@ -268,7 +251,6 @@ export const games = {
       title: ["Miniaturas", "para"],
       highlight: "vlogs",
       desc: "Viajes, comida, eventos y retos, a partir de tus fotos.",
-      gallery: (n) => `${n} miniaturas de vlogs`,
       link: "Miniaturas para vlogs",
       alt: "Miniatura de YouTube para un vlog",
       meta: {
@@ -281,7 +263,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "vlogs",
       desc: "Travel, food, events and challenges, built from your photos.",
-      gallery: (n) => `${n} vlog thumbnails`,
       link: "Vlog thumbnails",
       alt: "Vlog YouTube thumbnail",
       meta: {
@@ -294,7 +275,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "vlogów",
       desc: "Podróże, jedzenie, wydarzenia i wyzwania, na podstawie Twoich zdjęć.",
-      gallery: (n) => `${n} ${miniatur(n)} do vlogów`,
       link: "Miniatury do vlogów",
       alt: "Miniatura na YouTube do vloga",
       meta: {

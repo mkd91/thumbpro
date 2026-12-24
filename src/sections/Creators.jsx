@@ -15,7 +15,7 @@ const Creators = () => {
       <div className="container-site">
         <SectionTitle className="mb-0 max-w-[22ch] md:mb-0">{t.creators.title(thumbnails[language].replace('+', ''))}</SectionTitle>
         {/* Miejsce nad teczkami jest na miniatury, które z nich wyjeżdżają */}
-        <ul className="grid gap-28 pt-36 [--k:0.94] max-[359px]:[--k:0.82] sm:[--k:1] md:grid-cols-3 md:gap-4 md:pt-[8.5rem] md:[--k:0.64] lg:pt-44 lg:[--k:0.92] xl:[--k:1.06]">
+        <ul className="grid gap-28 pt-36 [--k:0.94] max-[359px]:[--k:0.82] sm:[--k:1] md:grid-cols-2 md:gap-x-4 md:gap-y-32 lg:grid-cols-4 lg:gap-3 lg:pt-36 lg:[--k:0.68] xl:pt-40 xl:[--k:0.8]">
           {creators.map((creator, i) => (
             <li key={creator.id} className="flex justify-center">
               <Folder creator={creator} index={i} />

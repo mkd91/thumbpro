@@ -17,13 +17,13 @@ const ViewsLabel = ({ views }) => {
 };
 
 // Miniatura, tytuł i wyświetlenia. Całość prowadzi do filmu.
-// `big` – główna miniatura, `raised` – leży wprost na stronie (z cieniem), a nie na karcie.
+// `big` – główna miniatura, `half` – na komputerze dwie takie same w rzędzie, `raised` – leży wprost na stronie (z cieniem), a nie na karcie.
 // `land` – tu ląduje miniatura, która wyjechała z teczki (patrz Folder).
-const Video = ({ video, big, raised, land, sizes }) => {
+const Video = ({ video, big, half, raised, land, sizes }) => {
   const views = useYouTubeStats().views(video);
   const Tag = video.videoId ? 'a' : 'div'; // sama miniatura, jeśli nie mamy linku do filmu
   const link = video.videoId && { href: `https://www.youtube.com/watch?v=${video.videoId}`, target: '_blank', rel: 'noopener noreferrer' };
-  const radius = big ? 'rounded-[18px] md:rounded-[22px]' : 'rounded-[14px] md:rounded-[18px]';
+  const radius = big && !half ? 'rounded-[18px] md:rounded-[22px]' : 'rounded-[14px] md:rounded-[18px]';
 
   return (
     <Tag
@@ -51,11 +51,11 @@ const Video = ({ video, big, raised, land, sizes }) => {
         />
       </span>
       {video.title && (
-        <span className={cn("flex flex-col items-start gap-2.5 px-1 pt-3", (big || raised) && "sm:flex-row sm:justify-between sm:gap-4 sm:pt-4")}>
+        <span className={cn("flex flex-col items-start gap-2.5 px-1 pt-3", half ? "md:flex-row md:justify-between md:gap-4 md:pt-4" : (big || raised) && "sm:flex-row sm:justify-between sm:gap-4 sm:pt-4")}>
           <span
             className={cn(
               "line-clamp-2 font-medium leading-snug text-paper transition-colors duration-300 group-hover:text-signal-ink",
-              big ? "text-[15px] sm:pt-1 md:text-[17px]" : raised ? "text-[15px] sm:pt-1" : "text-[13px] md:text-sm"
+              half ? "text-[13px] md:pt-1 md:text-[15px]" : big ? "text-[15px] sm:pt-1 md:text-[17px]" : raised ? "text-[15px] sm:pt-1" : "text-[13px] md:text-sm"
             )}
           >
             {video.title}

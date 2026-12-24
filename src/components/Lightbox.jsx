@@ -495,11 +495,8 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
           <button onClick={() => move(-1)} aria-label={t.portfolio.prev} className={cn(round, 'h-11 w-11 hover:bg-ink-800')}>
             <Previous size={21} />
           </button>
-          <p aria-live="polite" className="min-w-[178px] whitespace-nowrap px-1 text-center text-[15px] font-semibold tracking-[-0.01em]">
+          <p aria-live="polite" className="min-w-[132px] whitespace-nowrap px-1 text-center text-[15px] font-semibold tracking-[-0.01em]">
             {labelFor(item)}
-            <span className="ml-2.5 font-medium tabular-nums text-paper-dim">
-              {mod(index, items.length) + 1} / {items.length}
-            </span>
           </p>
           <button onClick={() => move(1)} aria-label={t.portfolio.next} className={cn(round, 'h-11 w-11 hover:bg-ink-800')}>
             <Next size={21} />

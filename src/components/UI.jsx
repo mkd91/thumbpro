@@ -6,22 +6,18 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-// Uchwyty zaznaczenia jak w Photoshopie: rogi sekcji na liniach pomocniczych (Backdrop).
-// Sekcja, którą właśnie widać, jest "zaznaczona" i jej uchwyty są pomarańczowe.
-export const Handles = () => (
-  <span aria-hidden="true" className="handles">
-    <i /><i /><i /><i />
-  </span>
+// Pozioma linia z krzyżykami tam, gdzie przecina pionowe linie strony (Backdrop) albo bloku Dawn (`rule-dawn`)
+export const Rule = ({ className }) => (
+  <span aria-hidden="true" className={cn("rule", className)}><i /><i /></span>
 );
 
-// Pomarańczowa poświata tła: pod liniami pomocniczymi, nad kolorem strony (.glow-* w index.css).
-// Rodzic ma `position: relative`, ale nie może tworzyć własnej warstwy (z-index, transform), bo poświata wyszłaby na wierzch.
-export const Glow = ({ type }) => <span aria-hidden="true" className={`glow glow-${type}`} />;
+// Blok z pionowym gradientem, od prawie białego do jasnego pomarańczu: nagłówek strony i kontakt.
+// Leży pod treścią. Rodzic ma `position: relative`, ale bez własnej warstwy (z-index, transform).
+export const Dawn = ({ className }) => <span aria-hidden="true" className={cn("dawn", className)} />;
 
-export const Section = ({ children, id, glow, className }) => (
-  <section id={id} className={cn("frame relative py-20 md:py-28", glow && "[overflow-x:clip]", className)}>
-    {glow && <Glow type={glow} />}
-    <Handles />
+export const Section = ({ children, id, rule = true, className }) => (
+  <section id={id} className={cn("frame relative py-20 md:py-28", className)}>
+    {rule && <Rule />}
     {children}
   </section>
 );

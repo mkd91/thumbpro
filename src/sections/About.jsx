@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Handles } from '../components/UI';
+import { Rule } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 import { clamp, prefersReducedMotion } from '../lib/motion';
 
@@ -49,7 +49,7 @@ const About = () => {
 
   return (
     <section id="sobre-mi" className="frame relative px-5 pt-24 md:px-8 md:pt-32">
-      <Handles />
+      <Rule />
       <p ref={ref} className="title mx-auto max-w-[21ch] text-center text-[clamp(2rem,5.4vw,4.25rem)] !leading-[1.1]">
         {t.about.text.split(' ').map((word, i) => (
           <React.Fragment key={i}>

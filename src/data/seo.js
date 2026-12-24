@@ -1,4 +1,4 @@
-import { channels, creatorVideos, creators, galleries, homeSelection } from './data';
+import { beforeAfter, channels, creatorVideos, creators, galleries, homeSelection } from './data';
 import { games } from './games';
 import { pageMeta } from './meta';
 import { simulator } from './simulator';
@@ -168,6 +168,7 @@ const pageImages = ({ game, creator, simulator: isTool }) => {
   return [
     ...videoFiles(channels.filter((c) => !game || c.game === game).flatMap((c) => c.videos)),
     ...(game ? galleries[game] : homeSelection).map((item) => `${item.src}-960.webp`),
+    ...(game ? [] : beforeAfter.map((name) => `/antes-despues/${name}-despues-1920.webp`)),
   ];
 };
 

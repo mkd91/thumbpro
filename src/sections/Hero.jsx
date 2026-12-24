@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import ArcStrip from '../components/ArcStrip';
-import { Glow, Roll, cn } from '../components/UI';
+import { Dawn, Roll, Rule, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 
 const WORD_DELAY = 90;
@@ -36,7 +36,9 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
 
   return (
     <section id="top" className="relative pt-[7.5rem] text-center [overflow-x:clip] md:pt-[9.5rem]">
-      <Glow type="hero" />
+      {/* Blok z gradientem kończy się w połowie miniatur */}
+      <Dawn className="dawn-hero" />
+      <Rule className="rule-dawn top-[90px] md:top-[112px]" />
       <div className="container-site">
         <h1
           className={cn("poster mx-auto", !fit && "text-[min(18.8vw,6.5rem)] md:text-[clamp(5.5rem,9.7vw,8.75rem)]")}
@@ -51,8 +53,6 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
               <span className="inline-block animate-press rounded-[0.12em] bg-signal px-[0.14em] pb-[0.02em] pt-[0.09em] text-night" style={{ animationDelay: `${CLICK_AT - 90}ms` }}>
                 {highlight}
               </span>
-              {/* Kliknięte słowo jest zaznaczone jak warstwa w Photoshopie */}
-              <span aria-hidden="true" className="selection absolute inset-0 text-[1rem]"><i /><i /><i /><i /></span>
               <Cursor />
             </span>
           </span>
@@ -60,7 +60,7 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
 
         <p className="mx-auto mt-9 max-w-[50ch] animate-fade text-balance text-[17px] leading-relaxed text-paper-dim [animation-delay:480ms] md:mt-11 md:text-lg">{desc}</p>
 
-        <div className="mt-8 flex animate-fade justify-center gap-2.5 [animation-delay:580ms] sm:gap-3 max-sm:[&>a]:flex-1 max-sm:[&>a]:px-3 max-sm:[&>a]:text-[15px]">
+        <div className="mt-8 flex animate-fade justify-center gap-2.5 min-[380px]:max-sm:mx-3 [animation-delay:580ms] sm:gap-3 max-sm:[&>a]:flex-1 max-sm:[&>a]:px-3 max-sm:[&>a]:text-[15px]">
           <a href="#contacto" className="btn-primary group">
             <Roll>{t.hero.btnPrimary}</Roll>
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -69,7 +69,10 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
         </div>
       </div>
 
-      <ArcStrip items={strip} className="mt-6 animate-fade [animation-delay:520ms] md:mt-4" />
+      <div className="relative mt-6 md:mt-4">
+        <Rule className="rule-dawn top-2.5 md:top-5" />
+        <ArcStrip items={strip} className="animate-fade [animation-delay:520ms]" />
+      </div>
     </section>
   );
 };
