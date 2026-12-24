@@ -224,7 +224,7 @@ const Simulator = () => {
 
       {/* --- USTAWIENIA --- (w telefonie podgląd jest między miniaturą a resztą pól) */}
       <div className="contents lg:sticky lg:top-[100px] lg:grid lg:gap-3">
-        <div className="card p-4">
+        <div className="card p-4 sm:max-lg:px-[calc(50%-180px)]">
           <button
             type="button"
             onClick={() => choose(active)}
