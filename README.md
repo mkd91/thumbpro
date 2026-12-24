@@ -22,7 +22,9 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Antes y después | `src/sections/BeforeAfter.jsx` |
 | Redes sociales del pie | `social`, en `src/data/data.js` |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
-| Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
+| Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
+| Fondo de cada carpeta en la portada | `--field-a` y `--field-b`, al principio de `src/index.css` |
+| Luz naranja del plan más elegido | `.plan-popular`, en `src/index.css` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |
@@ -53,7 +55,7 @@ En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del en
 
 - Si la miniatura está en el portfolio, `img` es su nombre (`/miniaturas/valorant-07`) y hace falta también el tamaño `-1600.webp`.
 - Sin `img`, la web enseña la miniatura que tiene YouTube.
-- Las tres primeras son las que asoman por la carpeta, y la primera sale a todo el ancho en la página del creador.
+- Las cinco primeras son las que salen en la carpeta (si hay menos, se completan con las de `more`), y la primera sale a todo el ancho en la página del creador.
 - `more` son las demás miniaturas del portfolio hechas para ese canal, que salen debajo sin visitas.
 - `made` es cuántas miniaturas se han hecho para él (por ejemplo, `1200` se ve como «+1.200 miniaturas»). Con `null` no sale nada.
 - `quote` es una frase de su opinión. Si no hay, no sale ninguna.

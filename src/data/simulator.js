@@ -47,10 +47,6 @@ export const simulator = {
     note: "Simulación orientativa, sin relación con YouTube. Tamaños medidos en diciembre de 2026.",
     cta: "¿No te convence?",
     order: "Te hago una nueva",
-    teaser: {
-      title: "Mírala en YouTube antes de subirla",
-      btn: "Abrir el simulador",
-    },
     faq: [
       {
         q: "¿Qué tamaño tiene que tener una miniatura de YouTube?",
@@ -119,10 +115,6 @@ export const simulator = {
     note: "An approximate simulation, not affiliated with YouTube. Sizes measured in December 2026.",
     cta: "Not convinced?",
     order: "I'll make you a new one",
-    teaser: {
-      title: "See it on YouTube before you upload it",
-      btn: "Open the simulator",
-    },
     faq: [
       {
         q: "What size should a YouTube thumbnail be?",
@@ -191,10 +183,6 @@ export const simulator = {
     note: "Symulacja orientacyjna, niezwiązana z YouTube. Rozmiary zmierzone w grudniu 2026.",
     cta: "Nie przekonuje Cię?",
     order: "Zrobię Ci nową",
-    teaser: {
-      title: "Zobacz ją na YouTube, zanim ją dodasz",
-      btn: "Otwórz symulator",
-    },
     faq: [
       {
         q: "Jaki rozmiar powinna mieć miniatura na YouTube?",

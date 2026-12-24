@@ -7,7 +7,7 @@ import { simulator } from '../data/simulator';
 import { useLanguage } from '../context/LanguageContext';
 import { formatViews } from '../lib/number';
 import { LIMITS, NEIGHBOURS, THEMES } from './data';
-import { loadSettings, readImage, saveSettings, takeFiles } from './files';
+import { loadSettings, readImage, saveSettings } from './files';
 import { Home, Mobile, Related, SearchResults, Sizes } from './views';
 
 const VIEWS = { home: Home, mobile: Mobile, search: SearchResults, related: Related, sizes: Sizes };
@@ -122,11 +122,6 @@ const Simulator = () => {
   const slotRef = useRef(0);
 
   useEffect(() => saveSettings({ title, channel, group, dark }), [title, channel, group, dark]);
-
-  // Miniatura wybrana na stronie głównej
-  useEffect(() => {
-    takeFiles().then((files) => files.length && add(files));
-  }, [add]);
 
   // Upuszczenie i wklejenie działa na całej stronie
   useEffect(() => {
