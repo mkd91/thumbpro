@@ -2,7 +2,7 @@ import React from 'react';
 import Hero from '../sections/Hero';
 import Proof from '../sections/Proof';
 import FeedZoom from '../sections/FeedZoom';
-import Cases from '../sections/Cases';
+import Creators from '../sections/Creators';
 import Portfolio from '../sections/Portfolio';
 import About from '../sections/About';
 import Workflow from '../sections/Workflow';
@@ -27,7 +27,7 @@ const HomePage = () => {
       />
       <Proof />
       <FeedZoom />
-      <Cases />
+      <Creators />
       <Portfolio />
       <About />
       <Testimonials />

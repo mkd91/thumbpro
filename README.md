@@ -1,6 +1,6 @@
 # thumbpro.es
 
-Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego. Hecha con React, Vite y Tailwind.
+Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego y otra por creador. Hecha con React, Vite y Tailwind.
 
 ## Publicar
 
@@ -12,11 +12,12 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | --- | --- |
 | Textos de la web en los tres idiomas | `src/data/translations.js` |
 | Páginas de cada juego: textos, dirección y preguntas | `src/data/games.js` |
-| Casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
+| Carpetas y páginas de creadores, casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), degradado del fondo y sombras | principio de `src/index.css` |
 | Cuadrícula 16:9 que se enciende | `src/components/Backdrop.jsx` |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
+| Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |
@@ -31,6 +32,16 @@ Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la origina
 - `valorant-53-1600.avif`, calidad 58 (la que se ve al ampliar)
 
 Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante.
+
+## Añadir vídeos a un creador
+
+En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del enlace de YouTube (`videoId`), el título y las visitas. Las visitas se actualizan solas; las que se escriben ahí son por si YouTube no responde.
+
+- Si la miniatura está en el portfolio, `img` es su nombre (`/miniaturas/valorant-07`) y hace falta también el tamaño `-1600.webp`.
+- Sin `img`, la web enseña la miniatura que tiene YouTube.
+- Las tres primeras son las que asoman por la carpeta, y con un número impar de vídeos la primera sale a todo el ancho.
+
+Un creador nuevo necesita además su canal en `clients`, un logo en `public/canales` y su imagen para compartir en `public/og`.
 
 ## Llamadas de 15 minutos
 

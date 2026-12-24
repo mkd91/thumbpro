@@ -26,7 +26,7 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 // Pływające menu. Podświetlenie przesuwa się pod sekcję, którą właśnie widać, albo pod wskazany link.
 const Navbar = () => {
-  const { language, game, notFound, sectionHref, t } = useLanguage();
+  const { language, game, creator, notFound, sectionHref, t } = useLanguage();
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -71,7 +71,7 @@ const Navbar = () => {
   const close = () => setIsOpen(false);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
+    <header style={{ viewTransitionName: 'nav' }} className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
       <nav
         className={cn(
           "pointer-events-auto mx-auto max-w-[1080px] overflow-hidden bg-ink-900/85 shadow-card backdrop-blur-xl transition-[border-radius] duration-300 dark:bg-ink-900/80 lg:overflow-visible",
@@ -79,7 +79,7 @@ const Navbar = () => {
         )}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 md:h-16 md:pl-6 md:pr-2.5">
-          <a href={game || notFound ? pathFor(language) : '#top'} aria-label="ThumbPro+" onClick={close} className="rounded-full py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
+          <a href={game || creator || notFound ? pathFor(language) : '#top'} aria-label="ThumbPro+" onClick={close} className="rounded-full py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
             <Wordmark />
           </a>
 

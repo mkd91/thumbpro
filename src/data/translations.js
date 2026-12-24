@@ -50,6 +50,15 @@ export const translations = {
       views: (n) => (n >= 1e6 ? "de visitas" : "visitas"),
       subscribers: "suscriptores"
     },
+    // Strony twórców (/creadores/black). `views` jest puste, dopóki nie ma filmów z wyświetleniami
+    creators: {
+      heading: "Miniaturas para",
+      more: "Más creadores",
+      meta: ({ name, subscribers, videos, views }) => ({
+        title: `Miniaturas para ${name} | ThumbPro+`,
+        description: `Miniaturas de YouTube diseñadas para ${name} (${subscribers} suscriptores)${views ? `: ${views} de visitas en ${videos} vídeos` : ""}. Entrega en 24–48 h. 5 miniaturas por 150 €.`
+      })
+    },
     portfolio: {
       title: "Portfolio",
       all: "Todo",
@@ -266,6 +275,14 @@ export const translations = {
       title: (count, views) => `${views}+ views from ${count} thumbnails`,
       views: () => "views",
       subscribers: "subscribers"
+    },
+    creators: {
+      heading: "Thumbnails for",
+      more: "More creators",
+      meta: ({ name, subscribers, videos, views }) => ({
+        title: `Thumbnails for ${name} | ThumbPro+`,
+        description: `YouTube thumbnails designed for ${name} (${subscribers} subscribers)${views ? `: ${views} views across ${videos} videos` : ""}. 24–48h delivery. 5 thumbnails for $175.`
+      })
     },
     portfolio: {
       title: "Portfolio",
@@ -486,6 +503,14 @@ export const translations = {
       title: (count, views) => `Ponad ${views} wyświetleń w ${count} miniaturach`,
       views: () => "wyświetleń",
       subscribers: "subskrypcji"
+    },
+    creators: {
+      heading: "Miniatury dla kanału",
+      more: "Więcej twórców",
+      meta: ({ name, subscribers, videos, views }) => ({
+        title: `Miniatury dla kanału ${name} | ThumbPro+`,
+        description: `Miniatury na YouTube dla kanału ${name} (${subscribers} subskrypcji)${views ? `: ${views} wyświetleń w ${videos} filmach` : ""}. Realizacja w 24–48 h. 5 miniatur za 650 zł.`
+      })
     },
     portfolio: {
       title: "Portfolio",

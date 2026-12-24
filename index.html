@@ -25,6 +25,23 @@
         if (location.pathname === '/' && (lang === 'en' || lang === 'pl')) location.replace('/' + lang + location.hash);
       } catch (e) {}
     </script>
+    <!-- Płynne przejście między stronami. Tutaj, a nie w index.css: przeglądarka musi je znać przed pierwszym rysowaniem -->
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <!-- Chrome pobiera stronę już po najechaniu na link do niej, więc otwiera się od razu -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": { "and": [{ "href_matches": "/*" }, { "not": { "selector_matches": "[href*='#']" } }] },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>

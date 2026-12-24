@@ -7,7 +7,7 @@ import { pathFor } from '../lib/routes';
 
 // Wybór języka: mała lista rozwijana, a z `inline` (menu w telefonie) – trzy skróty obok siebie
 const LanguageSwitch = ({ inline = false }) => {
-  const { language, game, setLanguage, t } = useLanguage();
+  const { language, route, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -29,7 +29,7 @@ const LanguageSwitch = ({ inline = false }) => {
       // Prawdziwy link: Google trafia po nim do pozostałych wersji językowych
       <a
         key={lang.code}
-        href={pathFor(lang.code, game)}
+        href={pathFor(lang.code, route)}
         hrefLang={lang.code}
         lang={lang.code}
         aria-label={lang.name}

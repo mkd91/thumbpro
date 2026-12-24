@@ -170,7 +170,7 @@ const FeedZoom = () => {
           aria-label={featuredCase.title}
           className="absolute block aspect-video overflow-hidden shadow-thumb focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
         >
-          <img src={featuredCase.img} alt="" className="h-full w-full object-cover" />
+          <img src={`${featuredCase.img}-1280.webp`} alt="" className="h-full w-full object-cover" />
         </a>
 
         <div ref={captionRef} className="pointer-events-none absolute flex items-center gap-3 opacity-0 md:gap-4">

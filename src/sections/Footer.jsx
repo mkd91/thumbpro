@@ -13,7 +13,7 @@ const Footer = () => {
         <ul className="flex flex-wrap justify-center gap-x-7 gap-y-3 text-[15px]">
           {GAMES.map((game) => (
             <li key={game}>
-              <a href={pathFor(language, game)} className="text-paper-dim transition-colors duration-300 hover:text-paper">
+              <a href={pathFor(language, { game })} className="text-paper-dim transition-colors duration-300 hover:text-paper">
                 {games[game][language].link}
               </a>
             </li>

@@ -27,7 +27,7 @@ const GameLinks = ({ className }) => {
           const current = key === game;
           return (
             <li key={key}>
-              <a href={pathFor(language, key)} aria-current={current ? 'page' : undefined} className={cn(pill, current ? active : inactive)}>
+              <a href={pathFor(language, { game: key })} aria-current={current ? 'page' : undefined} className={cn(pill, current ? active : inactive)}>
                 {games[key].name[language]}
                 <span className={cn("tabular-nums", current ? "text-white/80" : "text-paper-mute")}>{galleries[key].length}</span>
               </a>

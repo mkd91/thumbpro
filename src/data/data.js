@@ -186,11 +186,97 @@ export const clients = [
 ];
 
 // --- WYRÓŻNIONY FILM (scena "feed") ---
+// `widths`: rozmiary pliku, jeśli inne niż 640, 960 i 1600.
 export const featuredCase = {
   title: "SI CRUZAS LA LÍNEA GANAS 100€",
-  img: "/miniaturas/casos/si-cruzas-la-linea-1280.webp",
+  img: "/miniaturas/casos/si-cruzas-la-linea",
+  widths: [640, 960, 1280],
   avatar: "/canales/black.webp",
   videoId: "VWx8QlHNFNI",
   channel: "Black Valorant en Español",
   views: 407385,
 };
+
+// --- TWÓRCY ---
+// Teczki na stronie głównej i strona każdego twórcy (np. /creadores/black).
+// `groups`: filmy z podziałem na kanały (Toniki ma dwa), od najczęściej oglądanych. Pierwsze trzy miniatury wystają z teczki.
+// `quote`: dosłowny fragment opinii z translations.js.
+// `colors`: przód teczki u góry, przód u dołu i tył u góry, tył u dołu.
+const [black, toniki, tonikiRivals] = channels;
+
+export const creators = [
+  {
+    id: 'black',
+    client: clients[0],
+    quote: black.quote,
+    colors: ['#ff3f50', '#f8182e', '#c90c20'],
+    groups: [
+      {
+        channel: black,
+        videos: [
+          ...black.videos,
+          {
+            videoId: "RPTw-7sJFf0",
+            title: "20 PRO TIPS que DEBERÍAS SABER en VALORANT (2026)",
+            img: "/miniaturas/valorant-07",
+            views: 451000,
+          },
+          featuredCase,
+        ],
+      },
+    ],
+  },
+  {
+    id: 'toniki',
+    client: clients[1],
+    quote: tonikiRivals.quote,
+    colors: ['#ffb975', '#f39345', '#cf6d22'],
+    groups: [
+      { channel: toniki, videos: toniki.videos },
+      {
+        channel: tonikiRivals,
+        videos: [
+          ...tonikiRivals.videos.slice(0, 2),
+          {
+            videoId: "MQe3p4dIB38",
+            title: "MI PRIMERA VEZ CON DEADPOOL: QUE ROL ES MEJOR?",
+            img: "/miniaturas/marvel-rivals-01",
+            views: 99000,
+          },
+          ...tonikiRivals.videos.slice(2),
+          {
+            videoId: "Hb6ZRzCeag8",
+            title: "EL FIN DE LA TRILOGÍA de KINGSMAN: LOS CECE FILES",
+            img: "/miniaturas/marvel-rivals-03",
+            views: 94000,
+          },
+          {
+            videoId: "VlZD0CvUeLo",
+            title: "ASÍ CONSIGO LLEGAR A CELESTIAL en MARVEL RIVALS!!",
+            img: "/miniaturas/marvel-rivals-15",
+            views: 90000,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'starwraith',
+    client: clients[2],
+    quote: {
+      es: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido.",
+      en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
+      pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
+    },
+    colors: ['#48403d', '#292422', '#141110'],
+    // Tymczasowo miniatury z portfolio: linki do filmów dośle Kuba
+    groups: [
+      {
+        channel: clients[2],
+        videos: ['valorant-15', 'valorant-03', 'valorant-36', 'valorant-47'].map((id) => ({ img: byId[id].src, widths: [640, 960] })),
+      },
+    ],
+  },
+];
+
+export const creatorVideos = (creator) => creator.groups.flatMap((group) => group.videos);

@@ -35,3 +35,5 @@ const compact = (n, language, thousandDecimals) => {
 export const formatViews = (n, language) => compact(n, language, n < 1e4 ? 1 : 0);
 // Subskrypcje: 89 900 -> "89,9 K"
 export const formatSubscribers = (n, language) => compact(n, language, n < 1e5 ? 1 : 0);
+
+export const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);

@@ -79,9 +79,28 @@
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
 }
 
-/* Płynne przejście między stroną główną a stronami gier (tam, gdzie przeglądarka to potrafi) */
-@view-transition {
-  navigation: auto;
+/* Przejście między stronami (włącza je @view-transition w index.html): miniatury i logo wyjeżdżają z teczki
+   na swoje miejsca na stronie twórcy (Folder i CreatorPage) */
+::view-transition-group(sheet-0),
+::view-transition-group(sheet-1),
+::view-transition-group(sheet-2),
+::view-transition-group(creator-avatar) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Kolejność taka jak w teczce, także przy powrocie. Menu zostaje na wierzchu i się nie rusza. */
+::view-transition-group(sheet-2) { z-index: 1; }
+::view-transition-group(sheet-1) { z-index: 2; }
+::view-transition-group(sheet-0) { z-index: 3; }
+::view-transition-group(folder-front) { z-index: 4; }
+::view-transition-group(creator-avatar) { z-index: 5; }
+::view-transition-group(nav) { z-index: 6; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 html {
