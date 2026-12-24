@@ -53,7 +53,10 @@ const Navbar = () => {
       { rootMargin: '-40% 0px -60% 0px' }
     );
     SECTIONS.map(([id]) => document.getElementById(id)).filter(Boolean).forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      setActiveSection('');
+    };
   }, [game, creator, simulator]);
 
   useIsomorphicLayoutEffect(() => {
