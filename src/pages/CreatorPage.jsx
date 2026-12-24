@@ -14,10 +14,12 @@ import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' };
+// Nazwa dla przejścia między stronami (patrz Folder i index.css)
+const lands = (name, style) => ({ 'data-land': name, style: { ...style, viewTransitionName: name } });
 
 // Tył teczki twórcy na całą szerokość strony. W przejściu ze strony głównej (Folder) mała teczka rośnie właśnie do niego.
 const FolderBack = ({ panel: [top, bottom], className }) => (
-  <div aria-hidden="true" data-land="folder-back" style={{ viewTransitionName: 'folder-back' }} className={cn("absolute [--tab:38px] md:[--tab:46px]", className)}>
+  <div aria-hidden="true" {...lands('folder-back')} className={cn("absolute [--tab:38px] md:[--tab:46px]", className)}>
     <span className="absolute left-0 top-0 h-[calc(var(--tab)+1px)] w-[132px] rounded-tl-[28px] md:w-[178px] md:rounded-tl-[44px]" style={{ background: top }} />
     <svg viewBox="0 0 60 40" preserveAspectRatio="none" className="absolute left-[131px] top-0 h-[calc(var(--tab)+1px)] w-[62px] md:left-[177px] md:w-[76px]">
       <path d="M0 0 C34 0 24 40 60 40 H0 Z" fill={top} />
@@ -54,14 +56,14 @@ const CreatorPage = ({ creator: id }) => {
   const card = (video, i, videos) => {
     const big = i === 0 && videos.length % 2 === 1;
     const place = all.indexOf(video);
-    const lands = place < 3;
+    const flies = place < 3; // wystawała z teczki
     return (
-      <li key={video.videoId} {...(!lands && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-2" : undefined}>
+      <li key={video.videoId} {...(!flies && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-2" : undefined}>
         <Video
           raised
           big={big}
           video={video}
-          land={lands ? `sheet-${place}` : undefined}
+          land={flies ? `sheet-${place}` : undefined}
           sizes={big ? "(min-width: 1200px) 1136px, 92vw" : "(min-width: 1200px) 556px, (min-width: 768px) 45vw, 92vw"}
         />
       </li>
@@ -77,7 +79,7 @@ const CreatorPage = ({ creator: id }) => {
 
           <a
             href={`${pathFor(language)}#casos`}
-            style={{ color: onPanel }}
+            {...lands('creator-back', { color: onPanel })}
             className="group absolute left-[30px] top-px flex h-[38px] items-center gap-1.5 rounded-full text-[14px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-current md:left-[42px] md:h-[46px] md:text-[15px]"
           >
             <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -88,14 +90,13 @@ const CreatorPage = ({ creator: id }) => {
             <header style={{ color: onPanel }} className="mb-7 mt-7 flex items-center gap-x-4 md:mb-11 md:mt-12 md:gap-x-7">
               <a href={client.url} {...outside} tabIndex={-1} aria-hidden="true" className="shrink-0">
                 <img
-                  data-land="creator-avatar"
-                  style={{ viewTransitionName: 'creator-avatar' }}
+                  {...lands('creator-avatar')}
                   src={client.image}
                   alt=""
                   className="h-[72px] w-[72px] rounded-full object-cover shadow-[0_10px_24px_-10px_rgb(20_8_2/0.6)] md:h-[100px] md:w-[100px] lg:h-[124px] lg:w-[124px]"
                 />
               </a>
-              <div className="min-w-0">
+              <div {...lands('creator-title')} className="min-w-0">
                 <h1 className="poster text-[min(12.4vw,4rem)] md:text-[5.75rem] lg:text-[7.25rem]">
                   <span className="sr-only">{t.creators.heading} </span>
                   <span className="inline-block animate-word-in">{client.short}</span>
@@ -108,7 +109,7 @@ const CreatorPage = ({ creator: id }) => {
               </div>
             </header>
 
-            <div style={{ color: onPanel }}>{heading(groups[0], true)}</div>
+            {groups.length > 1 && <div {...lands('creator-heading', { color: onPanel })}>{heading(groups[0], true)}</div>}
             <ul>{card(groups[0].videos[0], 0, groups[0].videos)}</ul>
           </div>
         </div>

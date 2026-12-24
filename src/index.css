@@ -99,12 +99,24 @@
 @keyframes folder-drop {
   to { opacity: 0; transform: translateY(38%); }
 }
+/* Napisy na teczce pojawiają się, gdy jest już prawie na miejscu */
+::view-transition-new(creator-back),
+::view-transition-new(creator-title),
+::view-transition-new(creator-heading) {
+  animation: land-text 0.42s var(--ease) 0.26s both;
+}
+@keyframes land-text {
+  from { opacity: 0; transform: translateY(10px); }
+}
 /* Kolejność taka jak w teczce, także przy powrocie. Menu zostaje na wierzchu i się nie rusza. */
 ::view-transition-group(folder-back) { z-index: 1; }
 ::view-transition-group(sheet-2) { z-index: 2; }
 ::view-transition-group(sheet-1) { z-index: 3; }
 ::view-transition-group(sheet-0) { z-index: 4; }
 ::view-transition-group(folder-front) { z-index: 5; }
+::view-transition-group(creator-back),
+::view-transition-group(creator-title),
+::view-transition-group(creator-heading),
 ::view-transition-group(creator-avatar) { z-index: 6; }
 ::view-transition-group(nav) { z-index: 7; }
 @media (prefers-reduced-motion: reduce) {
