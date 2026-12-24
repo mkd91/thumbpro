@@ -76,8 +76,9 @@
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
 }
 
-/* Przejście między stronami (włącza je @view-transition w index.html): miniatury i logo wyjeżdżają z teczki
-   na swoje miejsca na stronie twórcy (Folder i CreatorPage) */
+/* Przejście między stronami (włącza je @view-transition w index.html): tył teczki rośnie do nagłówka strony twórcy,
+   a miniatury i logo lecą z niej na swoje miejsca (Folder i CreatorPage) */
+::view-transition-group(folder-back),
 ::view-transition-group(sheet-0),
 ::view-transition-group(sheet-1),
 ::view-transition-group(sheet-2),
@@ -85,13 +86,27 @@
   animation-duration: 0.7s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Mała teczka i duży nagłówek mają różne proporcje: oba obrazki wypełniają wspólną, rosnącą ramkę */
+::view-transition-old(folder-back),
+::view-transition-new(folder-back) {
+  height: 100%;
+  object-fit: fill;
+}
+/* Przód teczki opada i znika */
+::view-transition-old(folder-front) {
+  animation: folder-drop 0.38s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes folder-drop {
+  to { opacity: 0; transform: translateY(38%); }
+}
 /* Kolejność taka jak w teczce, także przy powrocie. Menu zostaje na wierzchu i się nie rusza. */
-::view-transition-group(sheet-2) { z-index: 1; }
-::view-transition-group(sheet-1) { z-index: 2; }
-::view-transition-group(sheet-0) { z-index: 3; }
-::view-transition-group(folder-front) { z-index: 4; }
-::view-transition-group(creator-avatar) { z-index: 5; }
-::view-transition-group(nav) { z-index: 6; }
+::view-transition-group(folder-back) { z-index: 1; }
+::view-transition-group(sheet-2) { z-index: 2; }
+::view-transition-group(sheet-1) { z-index: 3; }
+::view-transition-group(sheet-0) { z-index: 4; }
+::view-transition-group(folder-front) { z-index: 5; }
+::view-transition-group(creator-avatar) { z-index: 6; }
+::view-transition-group(nav) { z-index: 7; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
