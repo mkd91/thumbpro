@@ -161,7 +161,10 @@ const videoFiles = (videos) =>
 // Mapa strony: każda strona gry ze swoją całą galerią (w HTML jest tylko początek)
 const pageImages = ({ game, creator, simulator: isTool }) => {
   if (isTool) return [];
-  if (creator) return videoFiles(creatorVideos(creators.find((c) => c.id === creator)));
+  if (creator) {
+    const page = creators.find((c) => c.id === creator);
+    return [...videoFiles(creatorVideos(page)), ...page.groups.flatMap((group) => group.more).map((item) => `${item.src}-960.webp`)];
+  }
   return [
     ...videoFiles(channels.filter((c) => !game || c.game === game).flatMap((c) => c.videos)),
     ...(game ? galleries[game] : homeSelection).map((item) => `${item.src}-960.webp`),

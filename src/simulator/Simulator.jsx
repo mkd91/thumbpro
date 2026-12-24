@@ -329,7 +329,7 @@ const Simulator = () => {
       {/* --- PODGLĄD --- */}
       <div className="card order-2 min-w-0 overflow-hidden lg:order-none">
         <div className="flex flex-wrap items-center gap-2 p-3">
-          <div role="tablist" aria-label={t.viewsLabel} className="-mx-3 flex gap-1 overflow-x-auto px-3 [scrollbar-width:none]">
+          <div role="tablist" aria-label={t.viewsLabel} className="-mx-3 flex gap-1 overflow-x-auto px-3 [scrollbar-width:none] max-sm:gap-0 max-sm:[mask-image:linear-gradient(to_right,#000_86%,transparent)]">
             {Object.keys(VIEWS).map((key) => (
               <button
                 key={key}
@@ -337,7 +337,7 @@ const Simulator = () => {
                 role="tab"
                 aria-selected={view === key}
                 onClick={() => setView(key)}
-                className={cn("h-10 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold transition-colors duration-300", focusRing, view === key ? "gloss" : "text-paper-dim hover:text-paper")}
+                className={cn("h-10 whitespace-nowrap rounded-full px-3 text-[14px] font-semibold transition-colors duration-300 sm:px-4", focusRing, view === key ? "gloss" : "text-paper-dim hover:text-paper")}
               >
                 {t.views[key]}
               </button>
