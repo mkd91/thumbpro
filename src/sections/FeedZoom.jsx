@@ -169,7 +169,7 @@ const FeedZoom = () => {
   const url = `https://www.youtube.com/watch?v=${featuredCase.videoId}`;
 
   return (
-    <section ref={sectionRef} data-theme="dark" className={cn("panel mt-10 md:mt-14", reduced ? "h-[100svh]" : "h-[300vh]")}>
+    <section ref={sectionRef} data-theme="dark" className={cn("panel mt-10 md:mt-14", reduced ? "h-[100svh]" : "h-[240vh] md:h-[300vh]")}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={titleRef} className="container-site relative pt-28 text-center md:pt-32">
           <h2 data-reveal="words" className="title mx-auto max-w-[18ch] text-[clamp(2rem,4.2vw,3.25rem)]">

@@ -63,10 +63,11 @@ const SimulatorTeaser = () => {
                 open(e.dataTransfer.files);
               }}
               className={cn(
-                "group grid aspect-video w-full place-content-center justify-items-center rounded-[14px] border-2 border-dashed bg-ink-900 text-center transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[18px]",
-                over ? "border-signal bg-signal/10" : "border-paper/20 hover:border-signal"
+                "slot group relative grid aspect-video w-full place-content-center justify-items-center rounded-[4px] border-2 border-dashed bg-ink-900 text-center transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-signal",
+                over ? "border-signal bg-signal/10" : "border-signal/50 hover:border-signal"
               )}
             >
+              <span aria-hidden="true" className="selection pointer-events-none absolute inset-[-1px]"><i /><i /><i /><i /></span>
               <ImagePlus size={26} className="pointer-events-none mb-2.5 text-signal-ink transition-transform duration-300 group-hover:-translate-y-0.5" />
               <span className="pointer-events-none hidden text-[17px] font-semibold tracking-[-0.015em] [@media(pointer:fine)]:block">{t.drop}</span>
               <span className="pointer-events-none text-[17px] font-semibold tracking-[-0.015em] [@media(pointer:fine)]:hidden">{t.choose}</span>

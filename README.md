@@ -1,6 +1,6 @@
 # thumbpro.es
 
-Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego y otra por creador. Hecha con React, Vite y Tailwind.
+Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego, otra por creador y un simulador de miniaturas. Hecha con React, Vite y Tailwind.
 
 ## Publicar
 
@@ -13,9 +13,12 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Textos de la web en los tres idiomas | `src/data/translations.js` |
 | Páginas de cada juego: textos, dirección y preguntas | `src/data/games.js` |
 | Carpetas y páginas de creadores, casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
+| Simulador: textos y preguntas | `src/data/simulator.js` |
+| Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
-| Colores (claro y oscuro), degradado del fondo y sombras | principio de `src/index.css` |
-| Cuadrícula 16:9 que se enciende | `src/components/Backdrop.jsx` |
+| Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
+| Guías y tiradores del fondo | `Handles` en `src/components/UI.jsx` y `.guides` / `.handles` en `src/index.css` |
+| Redes sociales del pie | `social`, en `src/data/data.js` (vacío: la columna no sale) |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
 | Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
 | Miniaturas | `public/miniaturas` |
@@ -40,8 +43,14 @@ En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del en
 - Si la miniatura está en el portfolio, `img` es su nombre (`/miniaturas/valorant-07`) y hace falta también el tamaño `-1600.webp`.
 - Sin `img`, la web enseña la miniatura que tiene YouTube.
 - Las tres primeras son las que asoman por la carpeta, y con un número impar de vídeos la primera sale a todo el ancho.
+- `more` son las demás miniaturas del portfolio hechas para ese canal, que salen debajo sin visitas.
+- `made` es cuántas miniaturas se han hecho para él (por ejemplo, `300` se ve como «+300 miniaturas»). Con `null` no sale nada.
 
 Un creador nuevo necesita además su canal en `clients`, un logo en `public/canales` y su imagen para compartir en `public/og`.
+
+## Simulador de miniaturas
+
+Está en `/simulador-miniaturas`, `/en/thumbnail-simulator` y `/pl/symulator-miniatur`. La imagen no se sube a ningún sitio: se abre en el navegador de quien la prueba. Los tamaños están medidos en YouTube el 24/12/2026; si YouTube los cambia, se corrigen en `src/simulator/data.js` y `src/simulator/views.jsx`.
 
 ## Llamadas de 15 minutos
 

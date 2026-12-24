@@ -52,7 +52,7 @@ export const translations = {
     },
     // Teczki twórców na stronie głównej i ich strony (/creadores/black)
     creators: {
-      title: (count) => `Más de ${count} miniaturas. Estas son algunas`,
+      title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
       made: (count) => `+${count} miniaturas`,
       heading: "Miniaturas para",
       all: "Creadores",
@@ -281,7 +281,7 @@ export const translations = {
       subscribers: "subscribers"
     },
     creators: {
-      title: (count) => `Over ${count} thumbnails. Here are a few`,
+      title: (count) => `Over ${count} thumbnails.\nHere are a few`,
       made: (count) => `${count}+ thumbnails`,
       heading: "Thumbnails for",
       all: "Creators",
@@ -513,7 +513,7 @@ export const translations = {
       subscribers: "subskrypcji"
     },
     creators: {
-      title: (count) => `Ponad ${count} miniatur. Oto kilka z nich`,
+      title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
       made: (count) => `ponad ${count} miniatur`,
       heading: "Miniatury dla kanału",
       all: "Twórcy",

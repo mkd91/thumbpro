@@ -22,14 +22,13 @@ export const Section = ({ children, id, className }) => (
 );
 
 // Tekst pocięty na słowa, które wchodzą jedno po drugim (rodzic musi mieć data-reveal="words").
-// Twarde spacje ("4 M") nie rozdzielają słów.
+// Twarde spacje ("4 M") nie rozdzielają słów, a \n zaczyna nową linię.
 export const Words = ({ text }) =>
-  text.split(' ').map((word, i) => (
-    <React.Fragment key={i}>
-      {i > 0 && ' '}
-      <span className="word" style={{ '--i': i }}>{word}</span>
-    </React.Fragment>
-  ));
+  text.split(/([ \n])/).map((part, i) => {
+    if (part === ' ') return ' ';
+    if (part === '\n') return <br key={i} />;
+    return <span key={i} className="word" style={{ '--i': i / 2 }}>{part}</span>;
+  });
 
 export const SectionTitle = ({ children, className }) => (
   <h2 data-reveal="words" className={cn("title mx-auto mb-10 max-w-[20ch] text-center text-[clamp(2rem,4.2vw,3.25rem)] md:mb-14", className)}>

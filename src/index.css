@@ -50,7 +50,7 @@
   --signal-soft: 255 128 48;
 
   --page: #0d0c0b;
-  --panel: 18 16 15;
+  --panel: 23 20 18;
   --guide: 255 240 230 / 0.09;
   --handle: 255 240 230 / 0.3;
 
@@ -294,6 +294,10 @@ main > .frame:last-child > .handles i:nth-child(n + 3) {
 .selection i:nth-child(2) { right: 0; top: 0; }
 .selection i:nth-child(3) { left: 0; bottom: 0; }
 .selection i:nth-child(4) { right: 0; bottom: 0; }
+.slot .selection i {
+  box-shadow: 0 0 0 2px rgb(var(--signal));
+  animation: none;
+}
 @keyframes handle-in {
   from { transform: scale(0); }
   60% { transform: scale(1.25); }

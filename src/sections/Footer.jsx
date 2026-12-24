@@ -9,7 +9,7 @@ import { pathFor } from '../lib/routes';
 
 
 const FooterLink = ({ href, external, children }) => (
-  <li>
+  <li className="break-inside-avoid">
     <a
       href={href}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
@@ -44,7 +44,7 @@ const Footer = () => {
               <FooterLink key={id} href={pathFor(language, { creator: id })}>{`${t.creators.heading} ${client.short}`}</FooterLink>
             ))}
           </ul>
-          <ul>
+          <ul className="max-sm:col-span-2 max-sm:columns-2 max-sm:gap-x-8">
             {GAMES.map((game) => (
               <FooterLink key={game} href={pathFor(language, { game })}>{games[game][language].link}</FooterLink>
             ))}
