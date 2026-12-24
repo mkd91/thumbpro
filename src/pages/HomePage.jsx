@@ -30,9 +30,9 @@ const HomePage = () => {
       <Cases />
       <Portfolio />
       <About />
+      <Testimonials />
       <Workflow />
       <Pricing />
-      <Testimonials />
       <FAQ />
       <Contact />
     </>

@@ -127,7 +127,7 @@ export const translations = {
       }
     },
     testimonials: {
-      title: "Lo dicen ellos",
+      title: "Pregúntales a nuestros clientes",
       reviews: [
         {
           name: "Black Valorant en Español",
@@ -344,7 +344,7 @@ export const translations = {
       }
     },
     testimonials: {
-      title: "In their words",
+      title: "Ask our clients",
       reviews: [
         {
           name: "Black Valorant en Español",
@@ -564,7 +564,7 @@ export const translations = {
       }
     },
     testimonials: {
-      title: "Mówią oni",
+      title: "Zapytaj naszych klientów",
       reviews: [
         {
           name: "Black Valorant en Español",

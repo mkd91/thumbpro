@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { clients } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { clamp, prefersReducedMotion } from '../lib/motion';
 
-// Jedno zdanie, którego słowa zapalają się w miarę przewijania, i kanały klientów
+// Jedno zdanie, którego słowa zapalają się w miarę przewijania. Zaraz pod nim są opinie klientów (Testimonials).
 const About = () => {
   const { t } = useLanguage();
   const ref = useRef(null);
@@ -48,7 +47,7 @@ const About = () => {
   }, [t]);
 
   return (
-    <section id="sobre-mi" className="container-site py-24 md:py-40">
+    <section id="sobre-mi" className="container-site pt-24 md:pt-40">
       <p ref={ref} className="title mx-auto max-w-[21ch] text-center text-[clamp(2rem,5.4vw,4.25rem)] !leading-[1.1]">
         {t.about.text.split(' ').map((word, i) => (
           <React.Fragment key={i}>
@@ -57,27 +56,6 @@ const About = () => {
           </React.Fragment>
         ))}
       </p>
-
-      <ul className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-6 sm:gap-x-12 md:mt-20">
-        {clients.map((client, i) => (
-          <li key={client.name} data-reveal style={{ '--d': `${i * 90}ms` }}>
-            <a
-              href={client.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center gap-3 text-[16px] font-semibold tracking-[-0.02em] transition-colors duration-300 hover:text-signal-ink sm:flex-row sm:gap-4 sm:text-[20px]"
-            >
-              <img
-                src={client.image}
-                alt=""
-                loading="lazy"
-                className="h-16 w-16 rounded-full object-cover shadow-soft transition-transform duration-500 ease-out group-hover:scale-110"
-              />
-              {client.short}
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 };

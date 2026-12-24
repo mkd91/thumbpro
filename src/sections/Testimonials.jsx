@@ -1,5 +1,5 @@
 import React from 'react';
-import { Section, SectionTitle } from '../components/UI';
+import { Section, Words } from '../components/UI';
 import { clients } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { formatSubscribers } from '../lib/number';
@@ -12,7 +12,10 @@ const Testimonials = () => {
   return (
     <Section id="opiniones">
       <div className="container-site">
-        <SectionTitle>{t.testimonials.title}</SectionTitle>
+        {/* Dalszy ciąg zdania z About, dlatego mniejszy nagłówek niż w innych sekcjach */}
+        <h2 data-reveal="words" className="title mx-auto mb-8 text-center text-[clamp(1.5rem,2.7vw,2.125rem)] md:mb-10">
+          <Words text={t.testimonials.title} />
+        </h2>
 
         <div className="grid gap-4 md:gap-5 lg:grid-cols-3">
           {t.testimonials.reviews.map((review, i) => {

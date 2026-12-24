@@ -16,9 +16,9 @@ const Wordmark = () => (
 const SECTIONS = [
   ['casos', 'results'],
   ['trabajos', 'work'],
+  ['opiniones', 'reviews'],
   ['proceso', 'process'],
   ['precios', 'pricing'],
-  ['opiniones', 'reviews'],
   ['faq', 'faq'],
 ];
 
