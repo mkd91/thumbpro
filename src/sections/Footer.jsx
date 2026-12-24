@@ -7,12 +7,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { small } from '../lib/images';
 import { pathFor } from '../lib/routes';
 
-
-const FooterLink = ({ href, external, children }) => (
+const FooterLink = ({ href, children }) => (
   <li className="break-inside-avoid">
     <a
       href={href}
-      {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
       className="inline-block py-[5px] text-paper-dim transition-colors duration-300 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
     >
       {children}
@@ -20,18 +18,28 @@ const FooterLink = ({ href, external, children }) => (
   </li>
 );
 
+// Okrągły znaczek z podpisem: powrót na górę i nasze profile
+const Badge = ({ icon, children, ...props }) => (
+  <a {...props} className="group inline-flex h-fit w-fit items-center gap-2.5 whitespace-nowrap font-semibold text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
+    <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-paper/10 transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-paper/20">{icon}</span>
+    {children}
+  </a>
+);
+
 const Footer = () => {
   const { language, sectionHref, t } = useLanguage();
 
   return (
     <footer data-theme="dark" className="panel mb-2 px-5 pb-6 pt-12 md:mb-3.5 md:px-12 md:pb-9 md:pt-16">
-      <div className="mx-auto flex max-w-[1136px] flex-col gap-10 text-[15px] md:flex-row md:justify-between">
-        <a href="#top" className="group inline-flex h-fit w-fit items-center gap-2 font-semibold text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-paper/10 transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-paper/20"><ArrowUp size={17} /></span>
-          {t.footer.top}
-        </a>
+      <div className="mx-auto flex max-w-[1136px] flex-col gap-10 text-[15px] lg:flex-row lg:justify-between">
+        <div className="flex h-fit shrink-0 flex-wrap gap-x-7 gap-y-3 lg:flex-col">
+          <Badge href="#top" icon={<ArrowUp size={17} />}>{t.footer.top}</Badge>
+          {social.map(({ name, handle, url }) => (
+            <Badge key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name}: ${handle}`} icon={name[0]}>{handle}</Badge>
+          ))}
+        </div>
 
-        <nav aria-label="ThumbPro+" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:flex sm:flex-wrap sm:gap-x-16 lg:gap-x-20">
+        <nav aria-label="ThumbPro+" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:flex lg:gap-x-14 xl:gap-x-20">
           <ul>
             <FooterLink href={sectionHref('trabajos')}>{t.nav.work}</FooterLink>
             <FooterLink href={pathFor(language, { simulator: true })}>{simulator[language].title}</FooterLink>
@@ -49,11 +57,6 @@ const Footer = () => {
               <FooterLink key={game} href={pathFor(language, { game })}>{games[game][language].link}</FooterLink>
             ))}
           </ul>
-          {social.length > 0 && (
-            <ul>
-              {social.map(({ name, url }) => <FooterLink key={name} href={url} external>{name}</FooterLink>)}
-            </ul>
-          )}
         </nav>
       </div>
 

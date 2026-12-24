@@ -7,8 +7,8 @@ export const stats = [
 ];
 
 // --- MEDIA SPOŁECZNOŚCIOWE ---
-// Linki w stopce, np. { name: 'X', url: 'https://x.com/...' }. Dopóki lista jest pusta, kolumny nie ma.
-export const social = [];
+// Profile w stopce, pod przyciskiem powrotu na górę. W kółku jest pierwsza litera nazwy.
+export const social = [{ name: 'X', handle: '@KubaFX', url: 'https://x.com/KubaFX' }];
 
 // --- KALENDARZ ---
 // Link do rezerwacji (np. "https://cal.com/kubafx/15min"). Dopóki jest null, formularz
@@ -376,7 +376,7 @@ export const creators = [
   {
     id: 'zok3r',
     client: { ...zok3r, short: "ZoK3R", image: zok3r.avatar },
-    made: null,
+    made: 500,
     colors: ['#ffffff', '#ece9e5', '#cbc5be'],
     panel: ['#e7e3de', '#d3cdc6'],
     onPanel: '#18120e',

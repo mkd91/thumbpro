@@ -20,7 +20,7 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Degradado de la cabecera y del contacto | `--dawn-a` (arriba) y `--dawn-b` (abajo), al principio de `src/index.css` |
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
 | Antes y después | `src/sections/BeforeAfter.jsx` |
-| Redes sociales del pie | `social`, en `src/data/data.js` (vacío: la columna no sale) |
+| Redes sociales del pie | `social`, en `src/data/data.js` |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
 | Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
 | Miniaturas | `public/miniaturas` |
