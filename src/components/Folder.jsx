@@ -11,7 +11,7 @@ import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
 // Wszystkie wymiary dla teczki 330×232 px; w innym rozmiarze skaluje ją zmienna --k
-const BACK = 'M0 24 Q0 0 24 0 H104 C122 0 124 26 142 26 H306 Q330 26 330 50 V208 Q330 232 306 232 H24 Q0 232 0 208 Z';
+const BACK = 'M0 24 A24 24 0 0 1 24 0 H104 C122 0 124 26 142 26 H306 A24 24 0 0 1 330 50 V208 A24 24 0 0 1 306 232 H24 A24 24 0 0 1 0 208 Z';
 // Trzy miniatury jedna za drugą: szerokość i położenie w teczce zamkniętej, otwartej i otwartej na telefonie
 const SHEETS = [
   { width: 286, closed: 42, open: -66, phone: -50 },

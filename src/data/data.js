@@ -268,7 +268,7 @@ export const creators = [
       en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
       pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
     },
-    colors: ['#48403d', '#292422', '#141110'],
+    colors: ['#544a46', '#332c29', '#1a1614'],
     // Tymczasowo miniatury z portfolio: linki do filmów dośle Kuba
     groups: [
       {
