@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import ArcStrip from '../components/ArcStrip';
-import { Roll, cn } from '../components/UI';
+import { Glow, Roll, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 
 const WORD_DELAY = 90;
@@ -35,7 +35,8 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
   const words = title[1].split(' ');
 
   return (
-    <section id="top" className="relative overflow-hidden pt-[7.5rem] text-center md:pt-[9.5rem]">
+    <section id="top" className="relative pt-[7.5rem] text-center [overflow-x:clip] md:pt-[9.5rem]">
+      <Glow type="hero" />
       <div className="container-site">
         <h1
           className={cn("poster mx-auto", !fit && "text-[min(18.8vw,6.5rem)] md:text-[clamp(5.5rem,9.7vw,8.75rem)]")}

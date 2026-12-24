@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ImagePlus, Moon, Shuffle, Sun, Timer, TriangleAlert, X } from 'lucide-react';
+import { ArrowRight, ImagePlus, Moon, Shuffle, Sun, TriangleAlert, X } from 'lucide-react';
 import { cn } from '../components/UI';
 import { channels, clients, featuredCase } from '../data/data';
 import { GAMES, games } from '../data/games';
@@ -118,7 +118,6 @@ const Simulator = () => {
   const [seed, setSeed] = useState(0);
   const [filter, setFilter] = useState(null); // gray | blur
   const [dragging, setDragging] = useState(false);
-  const [test, setTest] = useState({ step: null, wins: 0, rounds: 0 }); // step: focus | show | ask
   const inputRef = useRef(null);
   const slotRef = useRef(0);
 
@@ -155,13 +154,6 @@ const Simulator = () => {
     return () => Object.entries(events).forEach(([name, handler]) => window.removeEventListener(name, handler));
   }, [add, setActive, versions.length]);
 
-  // Test: kropka, sekunda feedu, pytanie
-  useEffect(() => {
-    if (test.step !== 'focus' && test.step !== 'show') return;
-    const id = setTimeout(() => setTest((now) => ({ ...now, step: now.step === 'focus' ? 'show' : 'ask' })), 1000);
-    return () => clearTimeout(id);
-  }, [test.step]);
-
   const current = versions[active];
   const mine = {
     key: 'mine',
@@ -197,13 +189,6 @@ const Simulator = () => {
     slotRef.current = slot;
     inputRef.current.click();
   };
-  const startTest = () => {
-    if (view === 'sizes') setView('home');
-    setFilter(null);
-    setSeed((now) => now + 1);
-    setTest((now) => ({ ...now, step: 'focus' }));
-  };
-  const answer = (win) => setTest(({ wins, rounds }) => ({ step: null, wins: wins + win, rounds: rounds + 1 }));
 
   const View = VIEWS[view];
   const warning = broken ? t.warnings.broken : current && warningFor(current, t);
@@ -344,9 +329,7 @@ const Simulator = () => {
             ))}
           </div>
           <div className="ml-auto flex items-center gap-2 max-md:w-full">
-            {test.rounds > 0 && <span className="whitespace-nowrap px-1 text-[14px] font-semibold tabular-nums text-signal-ink max-md:order-last max-md:ml-auto">{t.test.score(test.wins, test.rounds)}</span>}
-            <Toggle on={false} onClick={startTest} icon={Timer}>{t.test.start}</Toggle>
-            <Toggle on={false} onClick={() => setSeed(seed + 1)} icon={Shuffle} label={t.shuffle}><span className="max-md:hidden">{t.shuffle}</span></Toggle>
+            <Toggle on={false} onClick={() => setSeed(seed + 1)} icon={Shuffle}>{t.shuffle}</Toggle>
             <Toggle on={false} onClick={() => setDark(!dark)} icon={dark ? Sun : Moon} label={dark ? t.light : t.dark} />
           </div>
         </div>
@@ -358,25 +341,6 @@ const Simulator = () => {
           <div aria-hidden="true" className={cn("select-none", filter === 'gray' && "grayscale", filter === 'blur' && "blur-[5px]")}>
             <View items={items} mine={mine} t={t} />
           </div>
-
-          {(test.step === 'focus' || test.step === 'ask') && (
-            <div className="absolute inset-0 pt-[190px] text-center md:pt-[230px]" style={{ background: 'var(--u-bg)', color: 'var(--u-text)' }}>
-              {test.step === 'focus' ? (
-                <p className="font-sans text-[15px]">
-                  <span className="mx-auto mb-4 block h-4 w-4 rounded-full bg-signal" />
-                  {t.test.focus}
-                </p>
-              ) : (
-                <div className="px-6 font-sans">
-                  <p className="title text-[clamp(1.5rem,3vw,2.25rem)]">{t.test.ask}</p>
-                  <div className="mt-6 flex justify-center gap-3">
-                    <button type="button" autoFocus onClick={() => answer(1)} className="btn-primary">{t.test.mine}</button>
-                    <button type="button" onClick={() => answer(0)} className="btn bg-[color:var(--u-fill)]">{t.test.other}</button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
 
           {dragging && (
             <div className="absolute inset-0 bg-signal/90 pt-[190px] text-center font-sans text-white md:pt-[230px]">

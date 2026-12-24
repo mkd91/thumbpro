@@ -173,6 +173,50 @@ export const games = {
     },
   },
 
+  deadlock: {
+    name: { es: "Deadlock", en: "Deadlock", pl: "Deadlock" },
+    slug: { es: "miniaturas-deadlock", en: "deadlock-thumbnails", pl: "miniatury-deadlock" },
+    es: {
+      title: ["Miniaturas", "de"],
+      highlight: "Deadlock",
+      desc: "Tier lists, guías para empezar, parches y coaching.",
+      gallery: (n) => `${n} miniaturas de Deadlock`,
+      link: "Miniaturas de Deadlock",
+      alt: "Miniatura de YouTube de Deadlock",
+      meta: {
+        title: "Miniaturas de Deadlock para YouTube | ThumbPro+",
+        description: "Miniaturas de Deadlock para YouTube: tier lists, guías para empezar, parches y coaching. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+      },
+      price: "¿Cuánto cuesta una miniatura de Deadlock?",
+    },
+    en: {
+      title: ["Thumbnails", "for"],
+      highlight: "Deadlock",
+      desc: "Tier lists, beginner guides, patches and coaching.",
+      gallery: (n) => `${n} Deadlock thumbnails`,
+      link: "Deadlock thumbnails",
+      alt: "Deadlock YouTube thumbnail",
+      meta: {
+        title: "Deadlock Thumbnail Designer for YouTube | ThumbPro+",
+        description: "Custom Deadlock thumbnails for YouTube: tier lists, beginner guides, patches and coaching. 24–48h delivery, revisions included. 5 thumbnails for $175.",
+      },
+      price: "How much does a Deadlock thumbnail cost?",
+    },
+    pl: {
+      title: ["Miniatury", "do"],
+      highlight: "Deadlocka",
+      desc: "Tier listy, poradniki dla początkujących, patche i coaching.",
+      gallery: (n) => `${n} ${miniatur(n)} do Deadlocka`,
+      link: "Miniatury do Deadlocka",
+      alt: "Miniatura na YouTube do Deadlocka",
+      meta: {
+        title: "Miniatury do Deadlocka na YouTube | ThumbPro+",
+        description: "Miniatury do Deadlocka na YouTube: tier listy, poradniki dla początkujących, patche i coaching. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
+      },
+      price: "Ile kosztuje miniatura do Deadlocka?",
+    },
+  },
+
   cs2: {
     name: { es: "CS2", en: "CS2", pl: "CS2" },
     slug: { es: "miniaturas-cs2", en: "cs2-thumbnails", pl: "miniatury-cs2" },

@@ -37,14 +37,6 @@ export const simulator = {
     light: "Claro",
     gray: "Blanco y negro",
     blur: "De lejos",
-    test: {
-      start: "Prueba de 1 segundo",
-      focus: "Mira el punto",
-      ask: "¿Cuál has visto primero?",
-      mine: "La mía",
-      other: "Otra",
-      score: (wins, rounds) => `La tuya: ${wins} de ${rounds}`,
-    },
     sizes: {
       homeLarge: "Inicio, pantalla grande",
       home: "Inicio, portátil",
@@ -53,16 +45,16 @@ export const simulator = {
       mobile: "Móvil, dos columnas",
     },
     note: "Simulación orientativa, sin relación con YouTube. Tamaños medidos en diciembre de 2026.",
-    cta: "¿No se ve la primera?",
-    order: "Te hago una que sí",
+    cta: "¿No te convence?",
+    order: "Te hago una nueva",
     teaser: {
-      title: "Ponla a prueba antes de subirla",
+      title: "Mírala en YouTube antes de subirla",
       btn: "Abrir el simulador",
     },
     faq: [
       {
         q: "¿Qué tamaño tiene que tener una miniatura de YouTube?",
-        a: "YouTube recomienda 3840×2160 píxeles, con un mínimo de 640 de ancho, en formato 16:9 y en JPG, PNG o GIF. Desde el ordenador puede pesar hasta 50 MB; desde el móvil, 2 MB.",
+        a: "YouTube recomienda 3840×2160 píxeles (4K), con un mínimo de 640 de ancho, en formato 16:9 y en JPG, PNG o GIF. Desde el ordenador puede pesar hasta 50 MB; desde el móvil, 2 MB.",
       },
       {
         q: "¿Se guarda mi miniatura en algún sitio?",
@@ -117,14 +109,6 @@ export const simulator = {
     light: "Light",
     gray: "Black and white",
     blur: "From afar",
-    test: {
-      start: "1-second test",
-      focus: "Look at the dot",
-      ask: "Which one did you see first?",
-      mine: "Mine",
-      other: "Another one",
-      score: (wins, rounds) => `Yours: ${wins} of ${rounds}`,
-    },
     sizes: {
       homeLarge: "Home, large screen",
       home: "Home, laptop",
@@ -133,16 +117,16 @@ export const simulator = {
       mobile: "Mobile, two columns",
     },
     note: "An approximate simulation, not affiliated with YouTube. Sizes measured in December 2026.",
-    cta: "Not the first one you see?",
-    order: "I'll make you one that is",
+    cta: "Not convinced?",
+    order: "I'll make you a new one",
     teaser: {
-      title: "Test it before you upload it",
+      title: "See it on YouTube before you upload it",
       btn: "Open the simulator",
     },
     faq: [
       {
         q: "What size should a YouTube thumbnail be?",
-        a: "YouTube recommends 3840×2160 pixels, at least 640 px wide, with a 16:9 aspect ratio, in JPG, PNG or GIF. It can weigh up to 50 MB from a computer and 2 MB from a phone.",
+        a: "YouTube recommends 3840×2160 pixels (4K), at least 640 px wide, with a 16:9 aspect ratio, in JPG, PNG or GIF. It can weigh up to 50 MB from a computer and 2 MB from a phone.",
       },
       {
         q: "Is my thumbnail stored anywhere?",
@@ -197,14 +181,6 @@ export const simulator = {
     light: "Jasny",
     gray: "Czarno-białe",
     blur: "Z daleka",
-    test: {
-      start: "Test 1 sekundy",
-      focus: "Patrz na kropkę",
-      ask: "Którą widać było pierwszą?",
-      mine: "Moją",
-      other: "Inną",
-      score: (wins, rounds) => `Twoja: ${wins} z ${rounds}`,
-    },
     sizes: {
       homeLarge: "Główna, duży ekran",
       home: "Główna, laptop",
@@ -213,16 +189,16 @@ export const simulator = {
       mobile: "Telefon, dwie kolumny",
     },
     note: "Symulacja orientacyjna, niezwiązana z YouTube. Rozmiary zmierzone w grudniu 2026.",
-    cta: "Nie rzuca się w oczy pierwsza?",
-    order: "Zrobię Ci taką, która się rzuca",
+    cta: "Nie przekonuje Cię?",
+    order: "Zrobię Ci nową",
     teaser: {
-      title: "Sprawdź ją, zanim ją dodasz",
+      title: "Zobacz ją na YouTube, zanim ją dodasz",
       btn: "Otwórz symulator",
     },
     faq: [
       {
         q: "Jaki rozmiar powinna mieć miniatura na YouTube?",
-        a: "YouTube zaleca 3840×2160 pikseli, przy szerokości co najmniej 640, w proporcjach 16:9, w formacie JPG, PNG lub GIF. Z komputera może ważyć do 50 MB, a z telefonu do 2 MB.",
+        a: "YouTube zaleca 3840×2160 pikseli (4K), przy szerokości co najmniej 640, w proporcjach 16:9, w formacie JPG, PNG lub GIF. Z komputera może ważyć do 50 MB, a z telefonu do 2 MB.",
       },
       {
         q: "Czy moja miniatura jest gdzieś zapisywana?",

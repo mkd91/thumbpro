@@ -12,7 +12,7 @@ export const translations = {
     meta: {
       // Tytuł do ok. 60 znaków, opis do ok. 155 – dłuższe Google ucina
       title: "Diseñador de miniaturas de YouTube para gaming | ThumbPro+",
-      description: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Entrega en 24–48 h y revisiones incluidas. 5 miniaturas por 150 €.",
+      description: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 y vlogs. Entrega en 24–48 h y revisiones incluidas. 5 miniaturas por 150 €.",
       service: "Diseño de miniaturas de YouTube"
     },
     nav: {
@@ -32,7 +32,7 @@ export const translations = {
     hero: {
       title: ["Miniaturas", "que hacen"],
       highlight: "click",
-      desc: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, CS2 y vlogs. Entrega en 24–\u206048 h.",
+      desc: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 y vlogs. Entrega en 24–\u206048 h.",
       btnPrimary: "Pedir miniatura",
       btnSecondary: "Ver portfolio"
     },
@@ -53,7 +53,7 @@ export const translations = {
     // Teczki twórców na stronie głównej i ich strony (/creadores/black)
     creators: {
       title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
-      made: (count) => `+${count} miniaturas`,
+      made: (count) => `${count} miniaturas`,
       heading: "Miniaturas para",
       all: "Creadores",
       more: "Más creadores",
@@ -86,7 +86,7 @@ export const translations = {
       title: "Precios",
       popular: "El más elegido",
       perMonth: "/ mes",
-      facts: ["Factura en todos los pedidos", "Transferencia, PayPal o tarjeta", "Cancela cuando quieras"],
+      facts: ["JPG en Full HD y 4K", "Factura en todos los pedidos", "Transferencia, PayPal o tarjeta", "Cancela cuando quieras"],
       starter: {
         title: "Starter",
         price: "150 €",
@@ -173,8 +173,8 @@ export const translations = {
           a: "Sí. Todos los planes incluyen revisiones sin coste adicional."
         },
         {
-          q: "¿Qué archivos recibo?",
-          a: "Un JPG de alta calidad en 1920×1080 (Full HD), optimizado para YouTube."
+          q: "¿En qué formato recibo las miniaturas?",
+          a: "En JPG de alta calidad y en dos tamaños: Full HD (1920×1080) y 4K (3840×2160), el que recomienda YouTube."
         },
         {
           q: "¿Cómo funciona el plan mensual?",
@@ -243,7 +243,7 @@ export const translations = {
   en: {
     meta: {
       title: "YouTube Thumbnail Designer for Gaming Channels | ThumbPro+",
-      description: "Custom YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, CS2 and vlogs. 24–48h delivery, revisions included. 5 thumbnails for $175.",
+      description: "Custom YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 and vlogs. 24–48h delivery, revisions included. 5 thumbnails for $175.",
       service: "YouTube thumbnail design"
     },
     nav: {
@@ -263,7 +263,7 @@ export const translations = {
     hero: {
       title: ["Thumbnails", "that get"],
       highlight: "clicks",
-      desc: "YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, CS2 and vlogs. Delivered in 24–\u206048h.",
+      desc: "YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 and vlogs. Delivered in 24–\u206048h.",
       btnPrimary: "Order a thumbnail",
       btnSecondary: "See portfolio"
     },
@@ -282,7 +282,7 @@ export const translations = {
     },
     creators: {
       title: (count) => `Over ${count} thumbnails.\nHere are a few`,
-      made: (count) => `${count}+ thumbnails`,
+      made: (count) => `${count} thumbnails`,
       heading: "Thumbnails for",
       all: "Creators",
       more: "More creators",
@@ -315,7 +315,7 @@ export const translations = {
       title: "Pricing",
       popular: "Most chosen",
       perMonth: "/ month",
-      facts: ["Invoice with every order", "Bank transfer, PayPal or card", "Cancel anytime"],
+      facts: ["JPG in Full HD and 4K", "Invoice with every order", "Bank transfer, PayPal or card", "Cancel anytime"],
       starter: {
         title: "Starter",
         price: "$175",
@@ -405,8 +405,8 @@ export const translations = {
           a: "Yes. Every plan includes revisions at no extra cost."
         },
         {
-          q: "What files do I get?",
-          a: "A high-quality 1920×1080 (Full HD) JPG, optimized for YouTube."
+          q: "What format do the thumbnails come in?",
+          a: "High-quality JPG in two sizes: Full HD (1920×1080) and 4K (3840×2160), the one YouTube recommends."
         },
         {
           q: "How does the monthly plan work?",
@@ -475,7 +475,7 @@ export const translations = {
   pl: {
     meta: {
       title: "Miniatury na YouTube dla twórców gamingowych | ThumbPro+",
-      description: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, CS2 i vlogów. Realizacja w 24–48 h, poprawki w cenie. 5 miniatur za 650 zł.",
+      description: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, Deadlocka, CS2 i vlogów. Realizacja w 24–48 h, poprawki w cenie. 5 miniatur za 650 zł.",
       service: "Projektowanie miniatur na YouTube"
     },
     nav: {
@@ -495,7 +495,7 @@ export const translations = {
     hero: {
       title: ["Miniatury,", "w które się"],
       highlight: "klika",
-      desc: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, CS2 i vlogów. Gotowe w 24–\u206048 h.",
+      desc: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, Deadlocka, CS2 i vlogów. Gotowe w 24–\u206048 h.",
       btnPrimary: "Zamów miniaturę",
       btnSecondary: "Zobacz portfolio"
     },
@@ -514,7 +514,7 @@ export const translations = {
     },
     creators: {
       title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
-      made: (count) => `ponad ${count} miniatur`,
+      made: (count) => `${count} miniatur`,
       heading: "Miniatury dla kanału",
       all: "Twórcy",
       more: "Więcej twórców",
@@ -547,7 +547,7 @@ export const translations = {
       title: "Cennik",
       popular: "Najpopularniejszy",
       perMonth: "/ mies.",
-      facts: ["Faktura do każdego zamówienia", "Przelew, PayPal lub karta", "Rezygnujesz, kiedy chcesz"],
+      facts: ["JPG w Full HD i 4K", "Faktura do każdego zamówienia", "Przelew, PayPal lub karta", "Rezygnujesz, kiedy chcesz"],
       starter: {
         title: "Starter",
         price: "650 zł",
@@ -633,8 +633,8 @@ export const translations = {
           a: "Tak. Wszystkie pakiety obejmują poprawki bez dodatkowych kosztów."
         },
         {
-          q: "Jakie pliki dostanę?",
-          a: "JPG w wysokiej jakości, 1920×1080 (Full HD), zoptymalizowany pod YouTube."
+          q: "W jakim formacie dostanę miniatury?",
+          a: "W JPG wysokiej jakości, w dwóch rozmiarach: Full HD (1920×1080) i 4K (3840×2160), czyli w takim, jaki zaleca YouTube."
         },
         {
           q: "Jak działa pakiet miesięczny?",

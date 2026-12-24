@@ -19,7 +19,7 @@ const Pricing = () => {
   };
 
   return (
-    <Section id="precios">
+    <Section id="precios" glow="soft">
       <div className="container-site">
         <SectionTitle>{t.services.title}</SectionTitle>
 

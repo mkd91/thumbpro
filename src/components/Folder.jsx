@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useMediaQuery } from '../lib/media';
 import { prefersReducedMotion } from '../lib/motion';
 import { videoImage } from '../lib/images';
-import { formatSubscribers } from '../lib/number';
+import { formatSubscribers, formatWhole } from '../lib/number';
 import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
@@ -123,7 +123,7 @@ const Folder = ({ creator, index = 0, compact }) => {
       {!compact && (
         <span className="mt-0.5 block text-[15px] text-paper-dim">
           {formatSubscribers(live.subscribers(client), language)} {t.results.subscribers}
-          {made && <span className="mt-0.5 block font-semibold text-signal-ink">{t.creators.made(made)}</span>}
+          {made && <span className="mt-0.5 block font-semibold text-signal-ink">{t.creators.made(formatWhole(made, language))}</span>}
         </span>
       )}
     </a>

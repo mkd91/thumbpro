@@ -18,6 +18,7 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
 | Guías y tiradores del fondo | `Handles` en `src/components/UI.jsx` y `.guides` / `.handles` en `src/index.css` |
+| Luz naranja del fondo | `.glow-…` en `src/index.css` (`--glow` es la fuerza: 1 en claro, 0.6 en oscuro) |
 | Redes sociales del pie | `social`, en `src/data/data.js` (vacío: la columna no sale) |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
 | Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
@@ -44,7 +45,7 @@ En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del en
 - Sin `img`, la web enseña la miniatura que tiene YouTube.
 - Las tres primeras son las que asoman por la carpeta, y con un número impar de vídeos la primera sale a todo el ancho.
 - `more` son las demás miniaturas del portfolio hechas para ese canal, que salen debajo sin visitas.
-- `made` es cuántas miniaturas se han hecho para él (por ejemplo, `300` se ve como «+300 miniaturas»). Con `null` no sale nada.
+- `made` es cuántas miniaturas se han hecho para él (por ejemplo, `1200` se ve como «1.200 miniaturas»). Con `null` no sale nada.
 
 Un creador nuevo necesita además su canal en `clients`, un logo en `public/canales` y su imagen para compartir en `public/og`.
 

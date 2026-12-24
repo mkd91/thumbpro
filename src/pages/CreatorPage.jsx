@@ -9,7 +9,7 @@ import Contact from '../sections/Contact';
 import { creatorVideos, creators } from '../data/data';
 import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
-import { formatSubscribers } from '../lib/number';
+import { formatSubscribers, formatWhole } from '../lib/number';
 import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
@@ -104,7 +104,7 @@ const CreatorPage = ({ creator: id }) => {
                 <p className="mt-1.5 flex animate-fade flex-wrap gap-x-4 text-[15px] font-medium [animation-delay:160ms] md:mt-2 md:text-[17px]">
                   {/* Przy dwóch kanałach subskrypcje są w ich nagłówkach */}
                   {groups.length === 1 && <a href={client.url} {...outside} className="transition-opacity duration-300 hover:opacity-70">{subscribers(client)}</a>}
-                  {made && <span>{t.creators.made(made)}</span>}
+                  {made && <span>{t.creators.made(formatWhole(made, language))}</span>}
                 </p>
               </div>
             </header>

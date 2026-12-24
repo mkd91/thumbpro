@@ -79,7 +79,7 @@ const Contact = () => {
   const booksOnline = isCall && callUrl;
 
   return (
-    <Section id="contacto">
+    <Section id="contacto" glow="end">
       <span id="llamada" aria-hidden="true" className="absolute top-0" />
       <div className="container-site">
         <SectionTitle>{c.title}</SectionTitle>

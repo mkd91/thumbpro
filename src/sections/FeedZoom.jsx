@@ -58,7 +58,8 @@ const FeedZoom = () => {
   });
 
   const centerIndex = cols + Math.floor(cols / 2); // środek drugiego rzędu
-  const cards = Array.from({ length: cols * 3 }, (_, i) => feedPool[(i * 5 + 3) % feedPool.length]);
+  // Krok 39 i start 24 dobrane tak, żeby obok siebie nie było dwóch miniatur z tej samej gry
+  const cards = Array.from({ length: cols * 3 }, (_, i) => feedPool[(i * 39 + 24) % feedPool.length]);
 
   useEffect(() => {
     const section = sectionRef.current;

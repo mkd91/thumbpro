@@ -28,6 +28,7 @@ export const galleries = {
   valorant: gallery('valorant', 52),
   'overwatch-2': gallery('overwatch-2', 41),
   'marvel-rivals': gallery('marvel-rivals', 31),
+  deadlock: gallery('deadlock', 18),
   cs2: gallery('cs2', 8),
   vlogs: gallery('vlogs', 14),
 };
@@ -39,7 +40,7 @@ export const homeSelection = [
   'valorant-02', 'overwatch-2-01', 'marvel-rivals-01',
   'vlogs-02', 'valorant-01', 'overwatch-2-07',
   'marvel-rivals-11', 'cs2-01', 'valorant-03',
-  'valorant-05', 'vlogs-01', 'overwatch-2-08',
+  'deadlock-04', 'vlogs-01', 'overwatch-2-08',
 ].map((id) => byId[id]);
 
 // Rozkłada kilka list równomiernie, żeby obok siebie nie było samych miniatur z jednej gry
@@ -54,6 +55,7 @@ export const homeWall = spread([
   galleries.valorant.slice(0, 14),
   galleries['overwatch-2'].slice(0, 11),
   galleries['marvel-rivals'].slice(0, 9),
+  galleries.deadlock.slice(0, 5),
   galleries.vlogs.slice(0, 5),
   galleries.cs2.slice(0, 3),
 ]);
@@ -214,7 +216,7 @@ export const featuredCase = {
 //   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwsze trzy wystają z teczki),
 //   `more` – pozostałe z portfolio zrobione dla tego kanału.
 // `quote`: dosłowny fragment opinii z translations.js.
-// `made`: ile miniatur dla niego powstało, np. 300 (pokazuje się jako "+300 miniaturas"; null – nic).
+// `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "1.200 miniaturas"; null – nic).
 // `colors`: przód teczki u góry, przód u dołu i tył u góry, tył u dołu.
 // `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
 const [black, toniki, tonikiRivals] = channels;
@@ -224,7 +226,7 @@ export const creators = [
   {
     id: 'black',
     client: clients[0],
-    made: null,
+    made: 1000,
     quote: black.quote,
     colors: ['#ff3f50', '#f8182e', '#c90c20'],
     panel: ['#e8162c', '#bf0b1e'],
@@ -249,7 +251,7 @@ export const creators = [
   {
     id: 'toniki',
     client: clients[1],
-    made: null,
+    made: 1200,
     quote: tonikiRivals.quote,
     colors: ['#ffb975', '#f39345', '#cf6d22'],
     panel: ['#f8a052', '#ec8a37'],
@@ -291,7 +293,7 @@ export const creators = [
   {
     id: 'starwraith',
     client: clients[2],
-    made: null,
+    made: 1000,
     quote: {
       es: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido.",
       en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",

@@ -19,8 +19,9 @@
   --signal-ink: 244 84 0;             /* pomarańcz liczb i małych napisów */
   --signal-soft: 255 128 48;          /* jasne tło pigułek (używane z przezroczystością) */
 
-  /* Tło: biel u góry, bardzo jasny pomarańcz u dołu */
-  --page: #f7f7f6;
+  /* Tło: prawie biel, a na niej linie pomocnicze i pomarańczowe poświaty (--glow: ich krycie) */
+  --page: #fcfcfb;
+  --glow: 1;
   --panel: 18 16 15;
   --guide: 24 18 14 / 0.09;
   --handle: 24 18 14 / 0.28;
@@ -50,6 +51,7 @@
   --signal-soft: 255 128 48;
 
   --page: #0d0c0b;
+  --glow: 0.6;
   --panel: 23 20 18;
   --guide: 255 240 230 / 0.09;
   --handle: 255 240 230 / 0.3;
@@ -128,7 +130,7 @@
 }
 
 html {
-  background: rgb(var(--ink));
+  background: var(--page);
 }
 
 body {
@@ -230,11 +232,43 @@ html[lang="pl"] #top .poster {
   line-height: 1;
 }
 
-/* --- TŁO STRONY --- (komponent Backdrop) */
-.page-bg {
-  background: var(--page);
+/* --- TŁO STRONY --- */
+/* Poświaty (komponent Glow): elipsy, które łagodnie gasną do zera przed górą i dołem swojego pola, więc nigdzie nie widać krawędzi */
+.glow {
+  position: absolute;
+  inset: 0 min(0px, 50% - 320px); /* na telefonie szersza niż ekran, żeby nie była wąskim słupkiem */
+  z-index: -15;
+  opacity: var(--glow);
+  pointer-events: none;
+}
+/* Za miniaturami na górze strony; środek jest tuż nad dołem sekcji */
+.glow-hero {
+  top: auto;
+  bottom: -430px;
+  height: 1020px;
+  background:
+    radial-gradient(46% 41% at 50% 46%, rgb(255 112 34 / 0.46), rgb(255 114 36 / 0.41) 20%, rgb(255 120 44 / 0.28) 42%, rgb(255 132 60 / 0.14) 64%, rgb(255 140 70 / 0.04) 86%, transparent),
+    radial-gradient(75% 50% at 50% 50%, rgb(255 170 112 / 0.36), rgb(255 176 120 / 0.19) 50%, rgb(255 176 120 / 0.05) 80%, transparent);
+}
+/* Za nagłówkiem symulatora */
+.glow-top {
+  bottom: auto;
+  top: -260px;
+  height: 1000px;
+  background: radial-gradient(62% 50% at 50% 50%, rgb(255 134 60 / 0.3), rgb(255 140 70 / 0.25) 26%, rgb(255 148 82 / 0.13) 55%, rgb(255 156 94 / 0.03) 84%, transparent);
+}
+/* Delikatna, za kartami */
+.glow-soft {
+  background: radial-gradient(62% 50% at 50% 50%, rgb(255 146 78 / 0.23), rgb(255 150 84 / 0.19) 28%, rgb(255 154 90 / 0.09) 60%, rgb(255 158 96 / 0.02) 86%, transparent);
+}
+/* Zachód słońca nad stopką (dolna połowa jest już za nią) */
+.glow-end {
+  top: 30%;
+  bottom: -420px;
+  background: radial-gradient(58% 50% at 50% 50%, rgb(255 112 34 / 0.46), rgb(255 116 40 / 0.38) 24%, rgb(255 126 52 / 0.2) 50%, rgb(255 138 68 / 0.06) 78%, transparent);
 }
 
+/* Linie pomocnicze (komponent Backdrop) */
 :root {
   --edge: max(9px, calc(50% - 632px));  /* linie pomocnicze: tuż za brzegami treści */
 }

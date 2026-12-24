@@ -67,11 +67,6 @@ export default {
           '84%': { transform: 'scale(0.84)' },
           to: { opacity: '1', transform: 'none' },
         },
-        // Światło w tle
-        drift: {
-          from: { transform: 'translate3d(-12%, 0, 0)' },
-          to: { transform: 'translate3d(12%, -8%, 0)' },
-        },
         // Przełączanie obrazków w podglądzie
         'swap-in-next': {
           from: { opacity: '0', transform: 'translateX(6%) scale(1.04)' },
@@ -97,7 +92,6 @@ export default {
         pop: 'pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both',
         press: 'press 0.32s ease-in-out both',
         'cursor-in': 'cursor-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both',
-        drift: 'drift 22s ease-in-out infinite alternate',
         'swap-in-next': 'swap-in-next 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
         'swap-in-prev': 'swap-in-prev 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
         'swap-out-next': 'swap-out-next 0.45s ease both',

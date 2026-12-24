@@ -14,8 +14,13 @@ export const Handles = () => (
   </span>
 );
 
-export const Section = ({ children, id, className }) => (
-  <section id={id} className={cn("frame relative py-20 md:py-28", className)}>
+// Pomarańczowa poświata tła: pod liniami pomocniczymi, nad kolorem strony (.glow-* w index.css).
+// Rodzic ma `position: relative`, ale nie może tworzyć własnej warstwy (z-index, transform), bo poświata wyszłaby na wierzch.
+export const Glow = ({ type }) => <span aria-hidden="true" className={`glow glow-${type}`} />;
+
+export const Section = ({ children, id, glow, className }) => (
+  <section id={id} className={cn("frame relative py-20 md:py-28", glow && "[overflow-x:clip]", className)}>
+    {glow && <Glow type={glow} />}
     <Handles />
     {children}
   </section>

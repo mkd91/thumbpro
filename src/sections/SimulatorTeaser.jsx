@@ -42,7 +42,7 @@ const SimulatorTeaser = () => {
   };
 
   return (
-    <Section id="simulador" className="[overflow-x:clip]">
+    <Section id="simulador" glow="soft">
       <div className="container-site">
         <SectionTitle>{t.teaser.title}</SectionTitle>
 
