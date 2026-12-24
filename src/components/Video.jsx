@@ -6,7 +6,7 @@ import { formatViews } from '../lib/number';
 import { useYouTubeStats } from '../lib/youtube';
 
 // "636 K visitas"; na najwęższych telefonach zostaje sama liczba
-export const ViewsLabel = ({ views }) => {
+const ViewsLabel = ({ views }) => {
   const { language, t } = useLanguage();
   return (
     <>

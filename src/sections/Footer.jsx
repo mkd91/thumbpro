@@ -1,40 +1,75 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
+import { creators, social, wordmarkWall } from '../data/data';
 import { GAMES, games } from '../data/games';
+import { simulator } from '../data/simulator';
 import { useLanguage } from '../context/LanguageContext';
+import { small } from '../lib/images';
 import { pathFor } from '../lib/routes';
 
+
+const FooterLink = ({ href, external, children }) => (
+  <li>
+    <a
+      href={href}
+      {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+      className="inline-block py-[5px] text-paper-dim transition-colors duration-300 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+    >
+      {children}
+    </a>
+  </li>
+);
+
 const Footer = () => {
-  const { language, t } = useLanguage();
+  const { language, sectionHref, t } = useLanguage();
 
   return (
-    <footer className="overflow-hidden pt-8 md:pt-14">
-      <div className="container-site">
-        <ul className="flex flex-wrap justify-center gap-x-7 gap-y-3 text-[15px]">
-          {GAMES.map((game) => (
-            <li key={game}>
-              <a href={pathFor(language, { game })} className="text-paper-dim transition-colors duration-300 hover:text-paper">
-                {games[game][language].link}
-              </a>
-            </li>
-          ))}
-        </ul>
+    <footer data-theme="dark" className="panel mb-2 px-5 pb-6 pt-12 md:mb-3.5 md:px-12 md:pb-9 md:pt-16">
+      <div className="mx-auto flex max-w-[1136px] flex-col gap-10 text-[15px] md:flex-row md:justify-between">
+        <a href="#top" className="group inline-flex h-fit w-fit items-center gap-2 font-semibold text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-paper/10 transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-paper/20"><ArrowUp size={17} /></span>
+          {t.footer.top}
+        </a>
 
-        <div className="mt-8 flex flex-col items-center gap-3 text-[13px] text-paper-mute sm:flex-row sm:justify-center sm:gap-7">
-          <p>
-            {/* Rok z przeglądarki, bo HTML powstaje przy budowaniu i po Nowym Roku byłby stary */}
-            © <span suppressHydrationWarning ref={(el) => el && (el.textContent = new Date().getFullYear())}>{new Date().getFullYear()}</span> ThumbPro+. {t.footer.rights}
-          </p>
-          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors duration-300 hover:text-paper">
-            {t.footer.top}
-            <ArrowUp size={14} />
-          </a>
-        </div>
+        <nav aria-label="ThumbPro+" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:flex sm:flex-wrap sm:gap-x-16 lg:gap-x-20">
+          <ul>
+            <FooterLink href={sectionHref('trabajos')}>{t.nav.work}</FooterLink>
+            <FooterLink href={pathFor(language, { simulator: true })}>{simulator[language].title}</FooterLink>
+            {[['precios', 'pricing'], ['faq', 'faq'], ['llamada', 'call']].map(([id, key]) => (
+              <FooterLink key={id} href={sectionHref(id)}>{t.nav[key]}</FooterLink>
+            ))}
+          </ul>
+          <ul>
+            {creators.map(({ id, client }) => (
+              <FooterLink key={id} href={pathFor(language, { creator: id })}>{`${t.creators.heading} ${client.short}`}</FooterLink>
+            ))}
+          </ul>
+          <ul>
+            {GAMES.map((game) => (
+              <FooterLink key={game} href={pathFor(language, { game })}>{games[game][language].link}</FooterLink>
+            ))}
+          </ul>
+          {social.length > 0 && (
+            <ul>
+              {social.map(({ name, url }) => <FooterLink key={name} href={url} external>{name}</FooterLink>)}
+            </ul>
+          )}
+        </nav>
       </div>
 
-      {/* Znak na całą szerokość strony */}
-      <p aria-hidden="true" className="poster ghost-mark mt-8 select-none whitespace-nowrap text-center text-[21.4vw] !leading-[0.8] md:mt-10">
-        ThumbPro+
+      {/* Wielki napis: litery są oknem na ścianę miniatur, plus jest pomarańczowy jak w logo */}
+      <div aria-hidden="true" className="relative mt-12 aspect-[1000/154] md:mt-20">
+        <div className="absolute inset-0 grid grid-cols-8 content-start overflow-hidden [mask:url(/wordmark.svg)_0_0/100%_auto_no-repeat]">
+          {wordmarkWall.map((item) => <img key={item.id} src={small(item)} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />)}
+        </div>
+        <svg viewBox="0 0 1000 154" className="absolute inset-0 h-full w-full">
+          <path d="M937.2 147.2V108.7H903V80.1H937.2V41.6H965.8V80.1H1000V108.7H965.8V147.2Z" className="fill-signal" />
+        </svg>
+      </div>
+
+      <p className="mt-6 text-center text-[13px] text-paper-mute md:mt-8">
+        {/* Rok z przeglądarki, bo HTML powstaje przy budowaniu i po Nowym Roku byłby stary */}
+        © <span suppressHydrationWarning ref={(el) => el && (el.textContent = new Date().getFullYear())}>{new Date().getFullYear()}</span> ThumbPro+. {t.footer.rights}
       </p>
     </footer>
   );

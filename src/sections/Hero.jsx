@@ -1,9 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import ArcStrip from '../components/ArcStrip';
 import { Roll, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
-import { prefersReducedMotion, rippleFrom } from '../lib/motion';
 
 const WORD_DELAY = 90;
 const CLICK_AT = 1750; // ms: kursor dojeżdża i "klika" (patrz cursor-in w tailwind.config.js)
@@ -33,18 +32,7 @@ const Cursor = () => (
 // Nagłówek na środku i miniatury na zakrzywionym ekranie pod spodem
 const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
   const { t } = useLanguage();
-  const boxRef = useRef(null);
   const words = title[1].split(' ');
-
-  // W chwili "kliknięcia" od wyróżnionego słowa rozchodzi się fala po siatce w tle
-  useEffect(() => {
-    if (prefersReducedMotion() || window.scrollY > 200) return;
-    const id = setTimeout(() => {
-      const r = boxRef.current.getBoundingClientRect();
-      rippleFrom(r.right, r.bottom);
-    }, CLICK_AT);
-    return () => clearTimeout(id);
-  }, []);
 
   return (
     <section id="top" className="relative overflow-hidden pt-[7.5rem] text-center md:pt-[9.5rem]">
@@ -58,10 +46,12 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
             {words.map((word, i) => (
               <React.Fragment key={i}><Word index={i + 1}>{word}</Word>{' '}</React.Fragment>
             ))}
-            <span ref={boxRef} className={cn("relative inline-block animate-pop", !fit && "max-md:mt-[0.12em]")} style={{ animationDelay: `${140 + (words.length + 1) * WORD_DELAY}ms` }}>
+            <span className={cn("relative inline-block animate-pop", !fit && "max-md:mt-[0.12em]")} style={{ animationDelay: `${140 + (words.length + 1) * WORD_DELAY}ms` }}>
               <span className="inline-block animate-press rounded-[0.12em] bg-signal px-[0.14em] pb-[0.02em] pt-[0.09em] text-night" style={{ animationDelay: `${CLICK_AT - 90}ms` }}>
                 {highlight}
               </span>
+              {/* Kliknięte słowo jest zaznaczone jak warstwa w Photoshopie */}
+              <span aria-hidden="true" className="selection absolute inset-0 text-[1rem]"><i /><i /><i /><i /></span>
               <Cursor />
             </span>
           </span>

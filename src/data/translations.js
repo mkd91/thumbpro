@@ -21,7 +21,8 @@ export const translations = {
       process: "Proceso",
       pricing: "Precios",
       reviews: "Opiniones",
-      faq: "FAQ",
+      simulator: "Simulador",
+      faq: "Preguntas frecuentes",
       contact: "Pedir miniatura",
       call: "Llamada de 15 min",
       langName: "Idioma",
@@ -45,18 +46,20 @@ export const translations = {
       title: "En un feed lleno, gana la que se ve primero"
     },
     results: {
-      title: (count, views) => `+${views} de visitas en ${count} miniaturas`,
       // "636 K visitas", ale "1,2 M de visitas" (tak jak na hiszpańskim YouTube)
       views: (n) => (n >= 1e6 ? "de visitas" : "visitas"),
       subscribers: "suscriptores"
     },
-    // Strony twórców (/creadores/black). `views` jest puste, dopóki nie ma filmów z wyświetleniami
+    // Teczki twórców na stronie głównej i ich strony (/creadores/black)
     creators: {
+      title: (count) => `Más de ${count} miniaturas. Estas son algunas`,
+      made: (count) => `+${count} miniaturas`,
       heading: "Miniaturas para",
+      all: "Creadores",
       more: "Más creadores",
-      meta: ({ name, subscribers, videos, views }) => ({
+      meta: ({ name, subscribers }) => ({
         title: `Miniaturas para ${name} | ThumbPro+`,
-        description: `Miniaturas de YouTube diseñadas para ${name} (${subscribers} suscriptores)${views ? `: ${views} de visitas en ${videos} vídeos` : ""}. Entrega en 24–48 h. 5 miniaturas por 150 €.`
+        description: `Miniaturas de YouTube diseñadas para ${name} (${subscribers} suscriptores). Entrega en 24–48\u00a0h y revisiones incluidas. 5 miniaturas por 150\u00a0€.`
       })
     },
     portfolio: {
@@ -83,6 +86,7 @@ export const translations = {
       title: "Precios",
       popular: "El más elegido",
       perMonth: "/ mes",
+      facts: ["Factura en todos los pedidos", "Transferencia, PayPal o tarjeta", "Cancela cuando quieras"],
       starter: {
         title: "Starter",
         price: "150 €",
@@ -248,6 +252,7 @@ export const translations = {
       process: "Process",
       pricing: "Pricing",
       reviews: "Reviews",
+      simulator: "Simulator",
       faq: "FAQ",
       contact: "Order a thumbnail",
       call: "15-min call",
@@ -272,16 +277,18 @@ export const translations = {
       title: "In a crowded feed, the one seen first wins"
     },
     results: {
-      title: (count, views) => `${views}+ views from ${count} thumbnails`,
       views: () => "views",
       subscribers: "subscribers"
     },
     creators: {
+      title: (count) => `Over ${count} thumbnails. Here are a few`,
+      made: (count) => `${count}+ thumbnails`,
       heading: "Thumbnails for",
+      all: "Creators",
       more: "More creators",
-      meta: ({ name, subscribers, videos, views }) => ({
+      meta: ({ name, subscribers }) => ({
         title: `Thumbnails for ${name} | ThumbPro+`,
-        description: `YouTube thumbnails designed for ${name} (${subscribers} subscribers)${views ? `: ${views} views across ${videos} videos` : ""}. 24–48h delivery. 5 thumbnails for $175.`
+        description: `YouTube thumbnails designed for ${name} (${subscribers} subscribers). 24–48h delivery, revisions included. 5 thumbnails for $175.`
       })
     },
     portfolio: {
@@ -308,6 +315,7 @@ export const translations = {
       title: "Pricing",
       popular: "Most chosen",
       perMonth: "/ month",
+      facts: ["Invoice with every order", "Bank transfer, PayPal or card", "Cancel anytime"],
       starter: {
         title: "Starter",
         price: "$175",
@@ -476,7 +484,8 @@ export const translations = {
       process: "Proces",
       pricing: "Cennik",
       reviews: "Opinie",
-      faq: "FAQ",
+      simulator: "Symulator",
+      faq: "Częste pytania",
       contact: "Zamów miniaturę",
       call: "Rozmowa 15 min",
       langName: "Język",
@@ -500,16 +509,18 @@ export const translations = {
       title: "W zatłoczonym feedzie wygrywa ta, którą widać pierwszą"
     },
     results: {
-      title: (count, views) => `Ponad ${views} wyświetleń w ${count} miniaturach`,
       views: () => "wyświetleń",
       subscribers: "subskrypcji"
     },
     creators: {
+      title: (count) => `Ponad ${count} miniatur. Oto kilka z nich`,
+      made: (count) => `ponad ${count} miniatur`,
       heading: "Miniatury dla kanału",
+      all: "Twórcy",
       more: "Więcej twórców",
-      meta: ({ name, subscribers, videos, views }) => ({
+      meta: ({ name, subscribers }) => ({
         title: `Miniatury dla kanału ${name} | ThumbPro+`,
-        description: `Miniatury na YouTube dla kanału ${name} (${subscribers} subskrypcji)${views ? `: ${views} wyświetleń w ${videos} filmach` : ""}. Realizacja w 24–48 h. 5 miniatur za 650 zł.`
+        description: `Miniatury na YouTube dla kanału ${name} (${subscribers} subskrypcji). Realizacja w 24–48\u00a0h, poprawki w cenie. 5 miniatur za 650\u00a0zł.`
       })
     },
     portfolio: {
@@ -536,6 +547,7 @@ export const translations = {
       title: "Cennik",
       popular: "Najpopularniejszy",
       perMonth: "/ mies.",
+      facts: ["Faktura do każdego zamówienia", "Przelew, PayPal lub karta", "Rezygnujesz, kiedy chcesz"],
       starter: {
         title: "Starter",
         price: "650 zł",

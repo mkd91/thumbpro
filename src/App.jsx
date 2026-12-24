@@ -6,18 +6,21 @@ import CreatorPage from './pages/CreatorPage';
 import GamePage from './pages/GamePage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
+import SimulatorPage from './pages/SimulatorPage';
 import { useLanguage } from './context/LanguageContext';
-import { initReveal, initSmoothScroll } from './lib/motion';
+import { initFrames, initReveal, initSmoothAnchors } from './lib/motion';
 
 function App() {
-  const { game, creator, notFound } = useLanguage();
+  const { game, creator, simulator, notFound } = useLanguage();
 
-  useEffect(() => initSmoothScroll(), []);
+  useEffect(() => initSmoothAnchors(), []);
   useEffect(() => initReveal(), []);
+  useEffect(() => initFrames(), []);
 
   const page = () => {
     if (notFound) return <NotFoundPage />;
     if (creator) return <CreatorPage creator={creator} />;
+    if (simulator) return <SimulatorPage />;
     return game ? <GamePage game={game} /> : <HomePage />;
   };
 

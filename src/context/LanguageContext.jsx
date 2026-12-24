@@ -6,13 +6,14 @@ import { matchRoute, pathFor } from '../lib/routes';
 
 const LanguageContext = createContext();
 
-// Sekcje, które są też na stronach gier i twórców (reszta jest tylko na stronie głównej)
+// Sekcje, które są też na stronach gier, twórców i symulatora (reszta jest tylko na stronie głównej)
 const GAME_PAGE_SECTIONS = ['trabajos', 'precios', 'faq', 'contacto', 'llamada'];
 const CREATOR_PAGE_SECTIONS = ['contacto', 'llamada'];
+const SIMULATOR_PAGE_SECTIONS = ['faq', 'contacto', 'llamada'];
 
 export const LanguageProvider = ({ route: initialRoute, children }) => {
   const [route, setRoute] = useState(initialRoute);
-  const { language, game, creator, notFound } = route;
+  const { language, game, creator, simulator, notFound } = route;
 
   useEffect(() => {
     document.documentElement.lang = route.language;
@@ -44,6 +45,7 @@ export const LanguageProvider = ({ route: initialRoute, children }) => {
     const isHere = () => {
       if (notFound) return false;
       if (creator) return CREATOR_PAGE_SECTIONS.includes(id);
+      if (simulator) return SIMULATOR_PAGE_SECTIONS.includes(id);
       return !game || GAME_PAGE_SECTIONS.includes(id) || (id === 'casos' && channels.some((c) => c.game === game));
     };
     return isHere() ? `#${id}` : `${pathFor(language)}#${id}`;
@@ -51,7 +53,7 @@ export const LanguageProvider = ({ route: initialRoute, children }) => {
 
   return (
     <LanguageContext.Provider
-      value={{ language, route, game, creator, notFound, setLanguage, sectionHref, t: translations[language] }}
+      value={{ language, route, game, creator, simulator, notFound, setLanguage, sectionHref, t: translations[language] }}
     >
       {children}
     </LanguageContext.Provider>

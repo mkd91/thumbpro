@@ -1,6 +1,5 @@
 /* Czcionka jest w paczce strony (bez Google Fonts): szybciej i bez wysyłania danych gości do Google */
 @import '@fontsource-variable/archivo/wdth.css';
-@import 'lenis/dist/lenis.css';
 
 @tailwind base;
 @tailwind components;
@@ -21,11 +20,10 @@
   --signal-soft: 255 128 48;          /* jasne tło pigułek (używane z przezroczystością) */
 
   /* Tło: biel u góry, bardzo jasny pomarańcz u dołu */
-  --page: linear-gradient(180deg, #fff 0%, #fffdfc 38%, #fff7f1 78%, #fff1e7 100%);
-  --glow: 255 128 64;
-  --glow-a: 0.085;
-  --grid: 120 60 25 / 0.07;
-  --cell: 0.15;                       /* siła podświetlonej komórki */
+  --page: #f7f7f6;
+  --panel: 18 16 15;
+  --guide: 24 18 14 / 0.09;
+  --handle: 24 18 14 / 0.28;
 
   --ghost-a: 255 255 255;
   --ghost-b: 247 240 235;
@@ -51,11 +49,10 @@
   --signal-ink: 255 138 58;
   --signal-soft: 255 128 48;
 
-  --page: linear-gradient(180deg, #0d0c0b 0%, #0e0c0a 42%, #160f0a 82%, #1d110a 100%);
-  --glow: 255 100 36;
-  --glow-a: 0.09;
-  --grid: 255 225 205 / 0.06;
-  --cell: 0.16;
+  --page: #0d0c0b;
+  --panel: 18 16 15;
+  --guide: 255 240 230 / 0.09;
+  --handle: 255 240 230 / 0.3;
 
   --ghost-a: 48 42 38;
   --ghost-b: 35 31 28;
@@ -108,7 +105,7 @@ html {
 }
 
 body {
-  @apply text-paper font-sans antialiased overflow-x-hidden;
+  @apply relative text-paper font-sans antialiased overflow-x-hidden;
   font-variation-settings: "wdth" 100;
 }
 
@@ -210,25 +207,146 @@ html[lang="pl"] #top .poster {
 .page-bg {
   background: var(--page);
 }
-/* Dwie bardzo miękkie plamy światła, które powoli płyną przy dolnej krawędzi */
-.page-glow {
-  background: radial-gradient(closest-side, rgb(var(--glow) / var(--glow-a)), transparent);
+
+:root {
+  --edge: max(9px, calc(50% - 632px));  /* linie pomocnicze: tuż za brzegami treści */
 }
-/* Siatka z komórek 16:9 – proporcje miniatury */
-.page-grid {
-  background-image:
-    linear-gradient(to right, rgb(var(--grid)) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--grid)) 1px, transparent 1px);
-  background-size: var(--cell-w, 128px) var(--cell-h, 72px);
-  background-position: var(--grid-x, 50%) 0;
+.guides::before,
+.guides::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: rgb(var(--guide));
+}
+.guides::before { left: var(--edge); }
+.guides::after { right: var(--edge); }
+
+.handles {
+  position: absolute;
+  inset: 0 var(--edge);
+  border-top: 1px solid rgb(var(--guide));
+  pointer-events: none;
+}
+.frame.on > .handles {
+  z-index: 1;
+}
+.frame.on > .handles i {
+  box-shadow: 0 0 0 1.5px rgb(var(--signal));
+}
+/* Bez linii i uchwytów przy ciemnym bloku (feed, stopka) i między zdaniem z About a opiniami (jedna ramka) */
+.panel + .frame > .handles,
+.frame-joined > .handles {
+  border-top: 0;
+}
+.panel + .frame > .handles i:nth-child(-n + 2),
+.frame-joined > .handles i:nth-child(-n + 2),
+.frame:has(+ .panel, + .frame-joined) > .handles i:nth-child(n + 3),
+main > .frame:last-child > .handles i:nth-child(n + 3) {
+  display: none;
+}
+.handles i,
+.selection i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: rgb(var(--ink-900));
+  box-shadow: 0 0 0 1.5px rgb(var(--handle));
+  transition: box-shadow 0.5s var(--ease);
+}
+/* Słowo w nagłówku strony: uchwyty wyskakują, gdy kursor je kliknie (CLICK_AT w Hero.jsx) */
+.selection i {
+  width: 11px;
+  height: 11px;
+  margin: -5px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #1a0d05;
+  animation: handle-in 0.3s var(--ease) 1.86s both;
+}
+.selection i:nth-child(1) { left: 0; top: 0; }
+.selection i:nth-child(2) { right: 0; top: 0; }
+.selection i:nth-child(3) { left: 0; bottom: 0; }
+.selection i:nth-child(4) { right: 0; bottom: 0; }
+@keyframes handle-in {
+  from { transform: scale(0); }
+  60% { transform: scale(1.25); }
+}
+.handles i:nth-child(1) { left: -4px; top: -5px; }
+.handles i:nth-child(2) { right: -4px; top: -5px; }
+.handles i:nth-child(3) { left: -4px; bottom: -5px; }
+.handles i:nth-child(4) { right: -4px; bottom: -5px; }
+
+/* Ciemny blok z zaokrąglonymi rogami (feed, stopka): dzieci mają data-theme="dark" */
+.panel {
+  position: relative;
+  margin-inline: 8px;
+  border-radius: 28px;
+  background: rgb(var(--panel));
+  color: rgb(var(--paper));
+  overflow: clip;
+}
+@media (min-width: 768px) {
+  .panel {
+    margin-inline: 14px;
+    border-radius: 44px;
+  }
 }
 
-/* Znak w stopce rozpływa się w pomarańczu tła */
-.ghost-mark {
-  background: linear-gradient(180deg, rgb(var(--signal) / 0.34) 10%, rgb(var(--signal) / 0) 92%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Ostatnia miniatura galerii, gdy zostaje sama w rzędzie: na środku */
+@media (max-width: 1023px) {
+  .gallery > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery > li:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+/* Inne miniatury w feedzie: przygaszone na stałe, żeby od początku świeciła ta jedna */
+.feed-thumb {
+  filter: saturate(0.6) brightness(0.64);
+}
+
+/* Najczęściej wybierany plan: ciemna karta (w trybie ciemnym odróżnia ją ciepłe światło od dołu) */
+.plan-popular {
+  background: linear-gradient(180deg, #211d1a 0%, #14110f 100%);
+  box-shadow: 0 30px 60px -28px rgb(40 18 4 / 0.7);
+}
+html[data-theme="dark"] .plan-popular {
+  background: linear-gradient(180deg, #211d1a 0%, #4a230f 100%);
+  box-shadow: var(--ring), 0 30px 60px -28px rgb(0 0 0 / 0.8);
+}
+
+/* Kroki (Workflow): numer zapala się, potem linia dochodzi do następnego */
+.step-line {
+  position: absolute;
+  top: 58px;
+  bottom: 10px;
+  left: 23px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(var(--paper) / 0.1);
+}
+.step-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--signal));
+  transform-origin: 0 0;
+}
+@media (min-width: 768px) {
+  .step-line {
+    top: 23px;
+    bottom: auto;
+    left: calc(50% + 38px);
+    width: calc(100% - 76px);
+    height: 2px;
+  }
 }
 
 /* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
@@ -242,6 +360,37 @@ html[lang="pl"] #top .poster {
   transition:
     opacity 0.7s var(--ease) var(--d, 0ms),
     transform 0.8s var(--ease) var(--d, 0ms);
+}
+
+/* Kroki po kolei */
+.reveal-steps .step-number {
+  color: rgb(var(--signal-ink));
+  background: rgb(var(--ink-900));
+  box-shadow: var(--shadow-soft);
+  text-shadow: none;
+}
+.reveal-steps .step-line::after {
+  transform: scale(1, 0);
+}
+.reveal-steps.in .step-number {
+  animation: step-on 0.5s var(--ease) calc(0.25s + var(--i) * 0.85s) forwards;
+}
+.reveal-steps.in .step-line::after {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.3, 1) calc(0.5s + var(--i) * 0.85s);
+}
+@media (min-width: 768px) {
+  .reveal-steps:not(.in) .step-line::after {
+    transform: scale(0, 1);
+  }
+}
+@keyframes step-on {
+  40% { transform: scale(1.12); }
+  to {
+    color: #fff;
+    background: linear-gradient(180deg, #ff8442 0%, #fb5f1c 52%, #ec4204 100%);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), 0 1px 2px rgb(150 40 0 / 0.3), 0 6px 14px -7px rgb(243 74 8 / 0.5);
+  }
 }
 
 /* Nagłówki wchodzą słowo po słowie: z rozmycia do ostrości */

@@ -32,11 +32,12 @@ const Pricing = () => {
               <article
                 key={key}
                 data-reveal
+                {...(popular && { 'data-theme': 'dark' })}
                 style={{ '--d': `${i * 80}ms` }}
                 className={cn(
                   "card flex flex-col p-6",
-                  // Najczęściej wybierany plan ma ten sam gradient co tło strony, tylko mocniejszy
-                  popular && "bg-gradient-to-b from-ink-900 to-[#ffd9c2] shadow-[var(--ring),0_30px_60px_-28px_rgb(255_92_31/0.6)] dark:to-[#4a230f]"
+                  // Najczęściej wybierany plan jest ciemny
+                  popular && "plan-popular text-paper"
                 )}
               >
                 <div className="flex min-h-[28px] items-center justify-between gap-3">
@@ -73,6 +74,15 @@ const Pricing = () => {
             );
           })}
         </div>
+
+        <ul data-reveal className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2.5 text-[15px] text-paper-dim md:mt-10">
+          {t.services.facts.map((fact) => (
+            <li key={fact} className="flex items-center gap-2">
+              <Check size={15} strokeWidth={2.6} className="shrink-0 text-signal-ink" />
+              {fact}
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

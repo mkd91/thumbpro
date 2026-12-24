@@ -4,7 +4,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X } from 'lucide-rea
 import Backdrop from './Backdrop';
 import { cn } from './UI';
 import { gridImage, large, small } from '../lib/images';
-import { clamp, jumpTo, lockScroll, prefersReducedMotion, rippleFrom } from '../lib/motion';
+import { clamp, jumpTo, lockScroll, prefersReducedMotion } from '../lib/motion';
 
 // Podgląd portfolio: strona rozpływa się w tle, a kliknięta miniatura i jej sąsiadki wylatują
 // ze swoich miejsc w siatce i układają się w zakrzywiony rząd (jak ekran w Hero).
@@ -215,7 +215,6 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
     const r = row.current;
     const borrowed = [];
     const flights = [];
-    let origin;
     const land = () => {
       borrowed.forEach((thumb) => (thumb.style.visibility = ''));
       r.ready = true;
@@ -235,7 +234,6 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
         const from = rect ? { transform: inGrid(g, rect, centre), opacity: 1 } : { transform: onArc(g, d + Math.sign(d)), opacity: 0 };
         flights.push(el.animate([from, { transform: onArc(g, d), opacity: 1 }], timing));
         if (!rect) return;
-        if (d === 0) origin = rect;
         const frame = part(el, 'frame');
         flights.push(frame.animate([{ borderRadius: cornerAt(g, rect, thumb) }, { borderRadius: getComputedStyle(frame).borderRadius }], timing));
         flights.push(part(el, 'image').animate([{ opacity: 1 }, { opacity: fadeAt(d) }], { ...timing, easing: 'ease' }));
@@ -245,10 +243,7 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
       Promise.all(flights.map((a) => a.finished)).then(land, () => {});
     }
 
-    const id = requestAnimationFrame(() => {
-      setShown(true);
-      if (origin) rippleFrom(origin.left + origin.width / 2, origin.top + origin.height / 2);
-    });
+    const id = requestAnimationFrame(() => setShown(true));
     return () => {
       // Sprzątanie (w trybie deweloperskim React uruchamia ten efekt dwa razy)
       cancelAnimationFrame(id);

@@ -10,7 +10,7 @@ const Testimonials = () => {
   const live = useYouTubeStats();
 
   return (
-    <Section id="opiniones">
+    <Section id="opiniones" className="frame-joined pt-14 md:pt-20">
       <div className="container-site">
         {/* Dalszy ciąg zdania z About, dlatego mniejszy nagłówek niż w innych sekcjach */}
         <h2 data-reveal="words" className="title mx-auto mb-8 text-center text-[clamp(1.5rem,2.7vw,2.125rem)] md:mb-10">

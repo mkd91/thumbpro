@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ViewsPill, cn } from './UI';
-import { ViewsLabel } from './Video';
+import { cn } from './UI';
 import { creatorVideos } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { useMediaQuery } from '../lib/media';
 import { prefersReducedMotion } from '../lib/motion';
 import { videoImage } from '../lib/images';
-import { formatSubscribers, sum } from '../lib/number';
+import { formatSubscribers } from '../lib/number';
 import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
@@ -36,9 +35,8 @@ const Folder = ({ creator, index = 0, compact }) => {
   const [shown, setShown] = useState(false); // otwarta sama, bez najechania
   const isPhone = !useMediaQuery('(min-width: 768px)', true);
 
-  const { id, client, colors } = creator;
+  const { id, client, colors, made } = creator;
   const videos = creatorVideos(creator);
-  const views = sum(videos.map(live.views));
   const open = hovered || shown;
 
   // Na ekranie dotykowym nie ma najechania: teczka jest otwarta, gdy jest na środku ekranu.
@@ -81,7 +79,8 @@ const Folder = ({ creator, index = 0, compact }) => {
     >
       <span className="block h-[calc(232px*var(--k))] w-[calc(330px*var(--k))]">
         <span className="relative block h-[232px] w-[330px] origin-top-left scale-[var(--k)] [perspective:1100px]">
-          <svg viewBox="0 0 330 232" aria-hidden="true" className="absolute inset-0 h-full w-full [filter:drop-shadow(0_22px_26px_rgb(60_26_6/0.2))]">
+          <span className="absolute inset-x-2 -bottom-7 h-16 bg-[radial-gradient(closest-side,rgb(40_18_4/0.3),transparent)]" />
+          <svg data-fly="folder-back" viewBox="0 0 330 232" aria-hidden="true" className="absolute inset-0 h-full w-full">
             <defs>
               <linearGradient id={`folder-${id}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor={colors[1]} />
@@ -122,12 +121,10 @@ const Folder = ({ creator, index = 0, compact }) => {
         {client.short}
       </span>
       {!compact && (
-        <>
-          <span className="mt-0.5 block text-[15px] text-paper-dim">
-            {formatSubscribers(live.subscribers(client), language)} {t.results.subscribers}
-          </span>
-          {views > 0 && <ViewsPill live className="mt-4"><ViewsLabel views={views} /></ViewsPill>}
-        </>
+        <span className="mt-0.5 block text-[15px] text-paper-dim">
+          {formatSubscribers(live.subscribers(client), language)} {t.results.subscribers}
+          {made && <span className="mt-0.5 block font-semibold text-signal-ink">{t.creators.made(made)}</span>}
+        </span>
       )}
     </a>
   );

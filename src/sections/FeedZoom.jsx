@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ViewsPill, Words } from '../components/UI';
+import { ViewsPill, Words, cn } from '../components/UI';
 import { featuredCase, homeWall } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { range, easeInOut, easeOut } from '../lib/motion';
@@ -13,26 +13,28 @@ const feedPool = homeWall.map(small);
 
 const NAV = 92;       // miejsce na pływające menu
 const CAPTION = 118;  // miejsce na podpis pod powiększoną miniaturą
+const FOLLOW = 0.2;   // jak szybko scena dogania przewijanie (na 1/60 s), żeby kółko myszy nie dawało skoków
 
 const FeedCard = ({ src, slotRef }) => (
   <div className="min-w-0">
     {/* Miejsce wyróżnionej miniatury jest puste – leży nad nim osobny, duży obrazek */}
     {src ? (
-      <img src={src} alt="" loading="lazy" className="aspect-video w-full rounded-[6px] object-cover md:rounded-xl" />
+      <img src={src} alt="" loading="lazy" className="feed-thumb aspect-video w-full rounded-[6px] object-cover md:rounded-xl" />
     ) : (
       <div ref={slotRef} className="aspect-video w-full" />
     )}
     <div className="mt-2 flex gap-2 md:mt-3 md:gap-3">
-      <span className="h-4 w-4 shrink-0 rounded-full bg-paper/10 md:h-8 md:w-8" />
+      <span className={cn("h-4 w-4 shrink-0 rounded-full md:h-8 md:w-8", src ? "bg-paper/[0.07]" : "bg-paper/20")} />
       <span className="flex-1 space-y-1 pt-0.5 md:space-y-2 md:pt-1">
-        <span className="block h-1 w-11/12 rounded-full bg-paper/10 md:h-2.5" />
-        <span className="block h-1 w-7/12 rounded-full bg-paper/10 md:h-2.5" />
+        <span className={cn("block h-1 w-11/12 rounded-full md:h-2.5", src ? "bg-paper/[0.07]" : "bg-paper/20")} />
+        <span className={cn("block h-1 w-7/12 rounded-full md:h-2.5", src ? "bg-paper/[0.07]" : "bg-paper/20")} />
       </span>
     </div>
   </div>
 );
 
-// Scena przyklejona do ekranu: feed gaśnie, a jedna miniatura rośnie na cały ekran
+// Ciemna scena przyklejona do ekranu: w przygaszonym feedzie świeci jedna miniatura i rośnie na cały ekran.
+// W każdej klatce zmieniają się tylko transform i opacity warstw, które przeglądarka ma już narysowane.
 const FeedZoom = () => {
   const { language, t } = useLanguage();
   const cols = useMediaQuery('(min-width: 768px)', true) ? 5 : 3;
@@ -47,7 +49,7 @@ const FeedZoom = () => {
   const captionRef = useRef(null);
   const viewsRef = useRef(null);
 
-  // Wyświetlenia na żywo z YouTube (pętla animacji czyta je z refa)
+  // Wyświetlenia na żywo z YouTube (animacja czyta je z refa)
   const count = useYouTubeStats().views(featuredCase);
   const views = formatViews(count, language);
   const valueRef = useRef(views);
@@ -64,9 +66,11 @@ const FeedZoom = () => {
     const grid = gridRef.current;
     const thumb = thumbRef.current;
     const caption = captionRef.current;
-    let geo = null;
+    let geo;
     let visible = false;
     let frame;
+    let last;
+    let current;
 
     // Skąd i dokąd leci miniatura. Obrazek ma od razu docelowy rozmiar i na początku jest pomniejszony
     // do miejsca w feedzie – dzięki temu po powiększeniu jest ostry.
@@ -79,7 +83,13 @@ const FeedZoom = () => {
       const height = (width * 9) / 16;
       const from = { x: slot.left - s.left + slot.width / 2, y: slot.top - s.top + slot.height / 2 };
       const to = { x: s.width / 2, y: NAV + (s.height - NAV - CAPTION) / 2 };
-      geo = { from, to, scale: slot.width / width };
+      geo = {
+        from,
+        to,
+        scale: slot.width / width,
+        start: section.getBoundingClientRect().top + window.scrollY,
+        length: section.offsetHeight - window.innerHeight,
+      };
       thumb.style.width = `${width}px`;
       thumb.style.left = `${to.x - width / 2}px`;
       thumb.style.top = `${to.y - height / 2}px`;
@@ -89,64 +99,77 @@ const FeedZoom = () => {
       grid.style.transformOrigin = `${slot.left - g.left + slot.width / 2}px ${slot.top - g.top + slot.height / 2}px`;
     };
 
-    const render = () => {
-      const r = section.getBoundingClientRect();
-      const total = section.offsetHeight - window.innerHeight;
-      const p = reduced ? 1 : total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    const progress = () => (reduced || geo.length <= 0 ? 1 : range(window.scrollY, geo.start, geo.start + geo.length));
 
-      const dim = easeOut(range(p, 0.04, 0.24));    // reszta feedu gaśnie
-      const zoom = easeInOut(range(p, 0.2, 0.68));  // miniatura rośnie
-      const show = easeOut(range(p, 0.66, 0.8));    // podpis
+    const render = (p) => {
+      const zoom = easeInOut(range(p, 0.14, 0.66));  // miniatura rośnie
+      const show = easeOut(range(p, 0.64, 0.78));    // podpis
+      const away = range(p, 0.2, 0.5);               // reszta feedu znika
 
       const dx = (geo.to.x - geo.from.x) * zoom;
       const dy = (geo.to.y - geo.from.y) * zoom;
       const scale = Math.pow(geo.scale, 1 - zoom);
       thumb.style.transform = `translate3d(${geo.from.x + dx - geo.to.x}px, ${geo.from.y + dy - geo.to.y}px, 0) scale(${scale})`;
-      thumb.style.borderRadius = `${Math.min(24, 11 / scale)}px`;
+      thumb.style.borderRadius = `${Math.round(Math.min(24, 11 / scale))}px`;
+      thumb.style.pointerEvents = show > 0.5 ? 'auto' : 'none';
       grid.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale / geo.scale})`;
-      grid.style.opacity = `${Math.max(0, 1 - dim * 0.62 - range(p, 0.24, 0.52) * 0.38)}`;
-      grid.style.filter = dim > 0 ? `grayscale(${dim})` : '';
-      titleRef.current.style.opacity = `${1 - range(p, 0.16, 0.3)}`;
-      titleRef.current.style.transform = `translate3d(0, ${-40 * range(p, 0.16, 0.3)}px, 0)`;
+      grid.style.opacity = `${1 - away}`;
+      grid.style.visibility = away === 1 ? 'hidden' : '';
+      titleRef.current.style.opacity = `${1 - range(p, 0.1, 0.24)}`;
+      titleRef.current.style.transform = `translate3d(0, ${-40 * range(p, 0.1, 0.24)}px, 0)`;
       caption.style.opacity = `${show}`;
       caption.style.transform = `translate3d(0, ${(1 - show) * 18}px, 0)`;
-      thumb.style.pointerEvents = show > 0.5 ? 'auto' : 'none';
       // Liczba rośnie od zera razem z przewijaniem
       const parsed = parseCount(valueRef.current);
-      viewsRef.current.textContent = parsed ? formatCount(parsed, easeOut(range(p, 0.66, 0.86))) : valueRef.current;
+      const text = parsed ? formatCount(parsed, easeOut(range(p, 0.64, 0.84))) : valueRef.current;
+      if (viewsRef.current.textContent !== text) viewsRef.current.textContent = text;
     };
 
-    const tick = () => {
-      if (visible) render();
-      frame = requestAnimationFrame(tick);
+    // Pętla działa tylko w trakcie ruchu
+    const tick = (now) => {
+      const goal = progress();
+      const steps = Math.min(4, (now - (last ?? now - 16)) / 16.7); // ten sam rytm na ekranach 60 i 120 Hz
+      last = now;
+      current += (goal - current) * (1 - (1 - FOLLOW) ** steps);
+      if (Math.abs(goal - current) < 0.0005) current = goal;
+      render(current);
+      frame = visible && current !== goal ? requestAnimationFrame(tick) : undefined;
+      if (!frame) last = undefined;
+    };
+    const wake = () => {
+      if (visible && !frame) frame = requestAnimationFrame(tick);
     };
 
     const onResize = () => {
       measure();
-      render();
+      current = progress();
+      render(current);
     };
 
-    measure();
-    render();
-    const observer = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { rootMargin: '100px' });
+    onResize();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) onResize();
+      },
+      { rootMargin: '100px' }
+    );
     observer.observe(section);
+    window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('resize', onResize);
-    // Po wczytaniu obrazków geometria może się zmienić
-    window.addEventListener('load', onResize);
-    frame = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.removeEventListener('scroll', wake);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('load', onResize);
     };
   }, [cols, centerIndex, reduced]);
 
   const url = `https://www.youtube.com/watch?v=${featuredCase.videoId}`;
 
   return (
-    <section ref={sectionRef} className={reduced ? 'relative h-[100svh]' : 'relative h-[300vh]'}>
+    <section ref={sectionRef} data-theme="dark" className={cn("panel mt-10 md:mt-14", reduced ? "h-[100svh]" : "h-[300vh]")}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={titleRef} className="container-site relative pt-28 text-center md:pt-32">
           <h2 data-reveal="words" className="title mx-auto max-w-[18ch] text-[clamp(2rem,4.2vw,3.25rem)]">
@@ -156,7 +179,7 @@ const FeedZoom = () => {
 
         {/* Udawany feed */}
         <div className="absolute inset-x-0 bottom-0 top-[40%] flex justify-center md:top-[42%]">
-          <div ref={gridRef} aria-hidden="true" className="grid h-max w-[92vw] max-w-[1180px] grid-cols-3 gap-x-2 gap-y-3 md:grid-cols-5 md:gap-x-5 md:gap-y-7">
+          <div ref={gridRef} aria-hidden="true" className="grid h-max w-[88vw] max-w-[1180px] grid-cols-3 gap-x-2 gap-y-3 will-change-[transform,opacity] md:grid-cols-5 md:gap-x-5 md:gap-y-7">
             {cards.map((src, i) => (i === centerIndex ? <FeedCard key="slot" slotRef={slotRef} /> : <FeedCard key={i} src={src} />))}
           </div>
         </div>
@@ -168,7 +191,7 @@ const FeedZoom = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={featuredCase.title}
-          className="absolute block aspect-video overflow-hidden shadow-thumb focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+          className="absolute block aspect-video overflow-hidden will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
         >
           <img src={`${featuredCase.img}-1280.webp`} alt="" className="h-full w-full object-cover" />
         </a>
@@ -179,7 +202,7 @@ const FeedZoom = () => {
             <span className="line-clamp-2 text-[15px] font-semibold text-paper md:text-lg">{featuredCase.title}</span>
             <span className="mt-0.5 block text-[13px] text-paper-dim md:text-[15px]">{featuredCase.channel}</span>
           </p>
-          <ViewsPill live raised>
+          <ViewsPill live>
             <span ref={viewsRef}>{views}</span> {t.results.views(count)}
           </ViewsPill>
         </div>

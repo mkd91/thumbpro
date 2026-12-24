@@ -6,8 +6,17 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
+// Uchwyty zaznaczenia jak w Photoshopie: rogi sekcji na liniach pomocniczych (Backdrop).
+// Sekcja, którą właśnie widać, jest "zaznaczona" i jej uchwyty są pomarańczowe.
+export const Handles = () => (
+  <span aria-hidden="true" className="handles">
+    <i /><i /><i /><i />
+  </span>
+);
+
 export const Section = ({ children, id, className }) => (
-  <section id={id} className={cn("relative py-20 md:py-28", className)}>
+  <section id={id} className={cn("frame relative py-20 md:py-28", className)}>
+    <Handles />
     {children}
   </section>
 );

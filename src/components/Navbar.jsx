@@ -19,14 +19,15 @@ const SECTIONS = [
   ['opiniones', 'reviews'],
   ['proceso', 'process'],
   ['precios', 'pricing'],
-  ['faq', 'faq'],
 ];
+
+const TOOL = 'simulador';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // Pływające menu. Podświetlenie przesuwa się pod sekcję, którą właśnie widać, albo pod wskazany link.
 const Navbar = () => {
-  const { language, game, creator, notFound, sectionHref, t } = useLanguage();
+  const { language, game, creator, simulator, notFound, sectionHref, t } = useLanguage();
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -37,22 +38,23 @@ const Navbar = () => {
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const themeLabel = theme === 'dark' ? t.nav.themeLight : t.nav.themeDark;
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
-  const target = hovered ?? activeSection;
+  const target = hovered ?? (simulator ? TOOL : activeSection);
 
+  // Sekcje strony głównej i osobna strona z symulatorem
+  const links = [...SECTIONS.map(([id, key]) => ({ id, href: sectionHref(id), label: t.nav[key] })), { id: TOOL, href: pathFor(language, { simulator: true }), label: t.nav.simulator }];
+
+  // Aktywna sekcja = ta, która przecina linię na 40% wysokości ekranu
   useEffect(() => {
-    const onScroll = () => {
-      // Aktywna sekcja = ta, która przecina linię na 40% wysokości ekranu
-      const line = window.innerHeight * 0.4;
-      const current = SECTIONS.find(([id]) => {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        return r && r.top <= line && r.bottom > line;
-      });
-      setActiveSection(current?.[0] ?? '');
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ target: { id }, isIntersecting }) =>
+          setActiveSection((current) => (isIntersecting ? id : current === id ? '' : current))
+        ),
+      { rootMargin: '-40% 0px -60% 0px' }
+    );
+    SECTIONS.map(([id]) => document.getElementById(id)).filter(Boolean).forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [game, creator, simulator]);
 
   useIsomorphicLayoutEffect(() => {
     const mark = markRef.current;
@@ -74,29 +76,30 @@ const Navbar = () => {
     <header style={{ viewTransitionName: 'nav' }} className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
       <nav
         className={cn(
-          "pointer-events-auto mx-auto max-w-[1080px] overflow-hidden bg-ink-900/85 shadow-card backdrop-blur-xl transition-[border-radius] duration-300 dark:bg-ink-900/80 lg:overflow-visible",
+          "pointer-events-auto mx-auto max-w-[1080px] overflow-hidden bg-ink-900 shadow-card transition-[border-radius] duration-300 lg:overflow-visible",
           isOpen ? "rounded-[28px]" : "rounded-[32px]"
         )}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 md:h-16 md:pl-6 md:pr-2.5">
-          <a href={game || creator || notFound ? pathFor(language) : '#top'} aria-label="ThumbPro+" onClick={close} className="rounded-full py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
+          <a href={game || creator || simulator || notFound ? pathFor(language) : '#top'} aria-label="ThumbPro+" onClick={close} className="rounded-full py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
             <Wordmark />
           </a>
 
           <ul ref={listRef} onPointerLeave={() => setHovered(null)} className="relative hidden items-center lg:flex">
             <li ref={markRef} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-full bg-signal-soft/[0.16] opacity-0 transition-all duration-500 ease-out" />
-            {SECTIONS.map(([id, key]) => (
+            {links.map(({ id, href, label }) => (
               <li key={id}>
                 <a
-                  href={sectionHref(id)}
+                  href={href}
                   data-nav={id}
+                  aria-current={simulator && id === TOOL ? 'page' : undefined}
                   onPointerEnter={() => setHovered(id)}
                   className={cn(
                     "relative flex h-9 items-center rounded-full px-3.5 text-[14px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal xl:px-4",
                     target === id ? "text-paper" : "text-paper-dim"
                   )}
                 >
-                  {t.nav[key]}
+                  {label}
                 </a>
               </li>
             ))}
@@ -131,10 +134,10 @@ const Navbar = () => {
         <div className={cn("grid transition-[grid-template-rows] duration-500 ease-out lg:hidden", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
           <div className={cn("overflow-hidden", !isOpen && "invisible")}>
             <ul className="px-3 pt-2">
-              {SECTIONS.map(([id, key]) => (
+              {links.map(({ id, href, label }) => (
                 <li key={id}>
-                  <a href={sectionHref(id)} onClick={close} className="title block rounded-2xl px-3 py-2.5 text-[26px] active:bg-signal/10">
-                    {t.nav[key]}
+                  <a href={href} onClick={close} className="title block rounded-2xl px-3 py-2.5 text-[26px] active:bg-signal/10">
+                    {label}
                   </a>
                 </li>
               ))}

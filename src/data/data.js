@@ -6,6 +6,10 @@ export const stats = [
   { key: "delivery", value: { es: "24–48 h", en: "24–48h", pl: "24–48 h" } },
 ];
 
+// --- MEDIA SPOŁECZNOŚCIOWE ---
+// Linki w stopce, np. { name: 'X', url: 'https://x.com/...' }. Dopóki lista jest pusta, kolumny nie ma.
+export const social = [];
+
 // --- KALENDARZ ---
 // Link do rezerwacji (np. "https://cal.com/kubafx/15min"). Dopóki jest null, formularz
 // "Llamada de 15 min" wysyła prośbę mailem, a termin potwierdzasz sam.
@@ -53,6 +57,13 @@ export const homeWall = spread([
   galleries.vlogs.slice(0, 5),
   galleries.cs2.slice(0, 3),
 ]);
+
+// Miniatury, które wypełniają wielki napis w stopce (3 rzędy po 8). Najjaśniejsze, bo napis leży na czarnym.
+export const wordmarkWall = [
+  'valorant-19', 'overwatch-2-32', 'marvel-rivals-06', 'valorant-05', 'overwatch-2-15', 'valorant-41', 'overwatch-2-19', 'cs2-02',
+  'overwatch-2-28', 'valorant-01', 'vlogs-06', 'overwatch-2-18', 'valorant-30', 'marvel-rivals-13', 'valorant-36', 'overwatch-2-26',
+  'valorant-46', 'marvel-rivals-22', 'overwatch-2-08', 'valorant-42', 'cs2-08', 'overwatch-2-11', 'valorant-12', 'vlogs-04',
+].map((id) => byId[id]);
 
 // --- KANAŁY KLIENTÓW ---
 // Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
@@ -199,17 +210,25 @@ export const featuredCase = {
 
 // --- TWÓRCY ---
 // Teczki na stronie głównej i strona każdego twórcy (np. /creadores/black).
-// `groups`: filmy z podziałem na kanały (Toniki ma dwa), od najczęściej oglądanych. Pierwsze trzy miniatury wystają z teczki.
+// `groups`: miniatury z podziałem na kanały (Toniki ma dwa):
+//   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwsze trzy wystają z teczki),
+//   `more` – pozostałe z portfolio zrobione dla tego kanału.
 // `quote`: dosłowny fragment opinii z translations.js.
+// `made`: ile miniatur dla niego powstało, np. 300 (pokazuje się jako "+300 miniaturas"; null – nic).
 // `colors`: przód teczki u góry, przód u dołu i tył u góry, tył u dołu.
+// `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
 const [black, toniki, tonikiRivals] = channels;
+const pick = (game, numbers) => numbers.map((n) => byId[`${game}-${String(n).padStart(2, '0')}`]);
 
 export const creators = [
   {
     id: 'black',
     client: clients[0],
+    made: null,
     quote: black.quote,
     colors: ['#ff3f50', '#f8182e', '#c90c20'],
+    panel: ['#e8162c', '#bf0b1e'],
+    onPanel: '#ffffff',
     groups: [
       {
         channel: black,
@@ -223,16 +242,24 @@ export const creators = [
           },
           featuredCase,
         ],
+        more: pick('valorant', [2, 4, 9, 21, 27, 10, 11, 13, 20, 24, 29, 32, 33, 35, 42, 45]),
       },
     ],
   },
   {
     id: 'toniki',
     client: clients[1],
+    made: null,
     quote: tonikiRivals.quote,
     colors: ['#ffb975', '#f39345', '#cf6d22'],
+    panel: ['#f8a052', '#ec8a37'],
+    onPanel: '#1a0d05',
     groups: [
-      { channel: toniki, videos: toniki.videos },
+      {
+        channel: toniki,
+        videos: toniki.videos,
+        more: [...pick('overwatch-2', [2, 3, 4, 6, 10, 12, 13, 16, 23, 25, 26, 29, 30, 37]), ...pick('vlogs', [9])],
+      },
       {
         channel: tonikiRivals,
         videos: [
@@ -257,23 +284,54 @@ export const creators = [
             views: 90000,
           },
         ],
+        more: galleries['marvel-rivals'].filter(({ id }) => !['marvel-rivals-01', 'marvel-rivals-03', 'marvel-rivals-15'].includes(id)),
       },
     ],
   },
   {
     id: 'starwraith',
     client: clients[2],
+    made: null,
     quote: {
       es: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido.",
       en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
       pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
     },
     colors: ['#544a46', '#332c29', '#1a1614'],
-    // Tymczasowo miniatury z portfolio: linki do filmów dośle Kuba
+    panel: ['#332c29', '#1a1614'],
+    onPanel: '#ffffff',
     groups: [
       {
+        // Filmy z jego dwóch kanałów, bez rozróżnienia
         channel: clients[2],
-        videos: ['valorant-15', 'valorant-03', 'valorant-36', 'valorant-47'].map((id) => ({ img: byId[id].src, widths: [640, 960] })),
+        videos: [
+          {
+            videoId: "KPCMPwo8qhQ",
+            title: "GUÍA COMPLETA para PRINCIPIANTES de ARC RAIDERS | Aprende Tips, PVP y SECRETOS para DOMINAR",
+            views: 278437,
+          },
+          {
+            videoId: "3fy4dsJcmBk",
+            title: "El NUEVO MEJOR 5 STACK (5 POVS)",
+            views: 231021,
+          },
+          {
+            videoId: "Vj3oSC8Cgxc",
+            title: "ASÍ SUBÍ MIS BANCOS EN 24 HORAS en ARC RAIDERS - GUÍA PARA PRINCIPIANTES",
+            views: 157823,
+          },
+          {
+            videoId: "dmkerqFKtZo",
+            title: "GUÍA DEFINITIVA DE ARCS - Trucos y Consejos para DESTRUIR a TODOS con MENOS RECURSOS y RIESGOS",
+            views: 131121,
+          },
+          {
+            videoId: "XTLHdOcKbxI",
+            title: "No nos van a ganar 8 hierros ¿VERDAD? 2 vs 8 Hierros ft.Franluque | Parte 1",
+            views: 98215,
+          },
+        ],
+        more: [...pick('valorant', [3, 15, 6, 25, 28, 36, 37, 40, 43, 44, 47, 48, 49, 50, 52]), ...pick('cs2', [3, 5, 8])],
       },
     ],
   },

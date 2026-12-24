@@ -4,13 +4,13 @@ import { Section, SectionTitle, cn } from '../components/UI';
 import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
 
-// Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna
-const FAQ = ({ game }) => {
+// Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna. Symulator ma własne pytania (`questions`).
+const FAQ = ({ game, questions: own }) => {
   const { language, t } = useLanguage();
   const [open, setOpen] = useState(null);
 
   const page = game && games[game][language];
-  const questions = [
+  const questions = own ?? [
     page ? { q: page.price, a: t.faq.price.a } : t.faq.price,
     ...(page?.insight ? [page.insight] : []),
     ...t.faq.questions,

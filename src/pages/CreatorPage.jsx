@@ -1,96 +1,134 @@
 import React from 'react';
+import { ArrowLeft } from 'lucide-react';
 import Folder from '../components/Folder';
+import Gallery from '../components/Gallery';
 import Quote from '../components/Quote';
-import { Section, ViewsPill } from '../components/UI';
-import Video, { ViewsLabel } from '../components/Video';
+import { Section, cn } from '../components/UI';
+import Video from '../components/Video';
 import Contact from '../sections/Contact';
 import { creatorVideos, creators } from '../data/data';
 import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
-import { formatSubscribers, sum } from '../lib/number';
+import { formatSubscribers } from '../lib/number';
+import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' };
 
-// Strona jednego twórcy (np. /creadores/black): wszystkie jego miniatury z wyświetleniami, opinia i pozostałe teczki
+// Tył teczki twórcy na całą szerokość strony. W przejściu ze strony głównej (Folder) mała teczka rośnie właśnie do niego.
+const FolderBack = ({ panel: [top, bottom], className }) => (
+  <div aria-hidden="true" data-land="folder-back" style={{ viewTransitionName: 'folder-back' }} className={cn("absolute [--tab:38px] md:[--tab:46px]", className)}>
+    <span className="absolute left-0 top-0 h-[calc(var(--tab)+1px)] w-[132px] rounded-tl-[28px] md:w-[178px] md:rounded-tl-[44px]" style={{ background: top }} />
+    <svg viewBox="0 0 60 40" preserveAspectRatio="none" className="absolute left-[131px] top-0 h-[calc(var(--tab)+1px)] w-[62px] md:left-[177px] md:w-[76px]">
+      <path d="M0 0 C34 0 24 40 60 40 H0 Z" fill={top} />
+    </svg>
+    <span
+      className="absolute inset-x-0 bottom-0 top-[var(--tab)] rounded-[28px] rounded-tl-none md:rounded-[44px] md:rounded-tl-none"
+      style={{ background: `linear-gradient(180deg, ${top} 40px, ${bottom})` }}
+    />
+  </div>
+);
+
+// Strona jednego twórcy (np. /creadores/black): otwarta teczka w jego kolorze, filmy z wyświetleniami,
+// pozostałe miniatury, opinia i teczki innych twórców
 const CreatorPage = ({ creator: id }) => {
   const { language, t } = useLanguage();
   const live = useYouTubeStats();
   const creator = creators.find((c) => c.id === id);
-  const { client, groups, quote } = creator;
+  const { client, groups, quote, made, panel, onPanel } = creator;
   const all = creatorVideos(creator);
-  const views = sum(all.map(live.views));
   const subscribers = (channel) => `${formatSubscribers(live.subscribers(channel), language)} ${t.results.subscribers}`;
+
+  const heading = ({ channel }, light) =>
+    // Dwa kanały jednego twórcy: każdy ma swój nagłówek
+    groups.length > 1 && (
+      <div className="mb-5 flex items-baseline justify-between gap-4 md:mb-7">
+        <h2 className="title text-[clamp(1.5rem,3vw,2.25rem)]">{games[channel.game].name[language]}</h2>
+        <a href={channel.url} {...outside} className={cn("shrink-0 text-[14px] transition-opacity duration-300 hover:opacity-70 md:text-[16px]", !light && "text-paper-dim")}>
+          {subscribers(channel)}
+        </a>
+      </div>
+    );
+
+  // Przy nieparzystej liczbie pierwsza miniatura zajmuje cały rząd
+  const card = (video, i, videos) => {
+    const big = i === 0 && videos.length % 2 === 1;
+    const place = all.indexOf(video);
+    const lands = place < 3;
+    return (
+      <li key={video.videoId} {...(!lands && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-2" : undefined}>
+        <Video
+          raised
+          big={big}
+          video={video}
+          land={lands ? `sheet-${place}` : undefined}
+          sizes={big ? "(min-width: 1200px) 1136px, 92vw" : "(min-width: 1200px) 556px, (min-width: 768px) 45vw, 92vw"}
+        />
+      </li>
+    );
+  };
 
   return (
     <>
-      <section id="top" className="pb-20 pt-24 md:pb-28 md:pt-36">
-        <div className="container-site">
-          <header className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-5 md:mb-10 md:gap-x-7">
-            <a href={client.url} {...outside} tabIndex={-1} aria-hidden="true" className="shrink-0">
-              <img
-                data-land="creator-avatar"
-                style={{ viewTransitionName: 'creator-avatar' }}
-                src={client.image}
-                alt=""
-                className="h-[72px] w-[72px] rounded-full object-cover shadow-soft md:h-[100px] md:w-[100px] lg:h-[124px] lg:w-[124px]"
-              />
-            </a>
-            <div className="min-w-0">
-              <h1 className="poster text-[min(13vw,4rem)] md:text-[5.75rem] lg:text-[7.25rem]">
-                <span className="sr-only">{t.creators.heading} </span>
-                <span className="inline-block animate-word-in">{client.short}</span>
-              </h1>
-              {/* Przy dwóch kanałach subskrypcje są w ich nagłówkach */}
-              {groups.length === 1 && (
-                <p className="mt-1.5 animate-fade text-[15px] text-paper-dim [animation-delay:160ms] md:mt-2 md:text-[17px]">
-                  <a href={client.url} {...outside} className="transition-colors duration-300 hover:text-signal-ink">{subscribers(client)}</a>
-                </p>
-              )}
-            </div>
-            {views > 0 && (
-              <ViewsPill live className="animate-fade [animation-delay:260ms] md:mb-2 md:ml-auto md:self-end"><ViewsLabel views={views} /></ViewsPill>
-            )}
-          </header>
+      <section id="top" className="relative pb-20 pt-[84px] md:pb-28 md:pt-[104px]">
+        <div className="relative [--thumb:calc((min(100vw,1200px)-40px)*0.5625)] md:[--thumb:calc((min(100vw,1200px)-64px)*0.5625)]">
+          {/* Teczka kończy się w połowie pierwszej miniatury */}
+          <FolderBack panel={panel} className="inset-x-2 bottom-[calc(84px+var(--thumb)*0.42)] top-0 md:inset-x-3.5 md:bottom-[calc(56px+var(--thumb)*0.46)]" />
 
-          <div className="grid gap-16 md:gap-24">
-            {groups.map(({ channel, videos }) => (
-              <div key={channel.name}>
-                {/* Dwa kanały jednego twórcy: każdy ma swój nagłówek */}
-                {groups.length > 1 && (
-                  <div className="mb-5 flex items-baseline justify-between gap-4 md:mb-7">
-                    <h2 className="title text-[clamp(1.5rem,3vw,2.25rem)]">{games[channel.game].name[language]}</h2>
-                    <a href={channel.url} {...outside} className="shrink-0 text-[14px] text-paper-dim transition-colors duration-300 hover:text-signal-ink md:text-[16px]">
-                      {subscribers(channel)}
-                    </a>
-                  </div>
-                )}
-                <ul className="grid gap-x-6 gap-y-9 md:grid-cols-2 md:gap-y-12">
-                  {videos.map((video, i) => {
-                    // Przy nieparzystej liczbie pierwsza miniatura zajmuje cały rząd
-                    const big = i === 0 && videos.length % 2 === 1;
-                    const place = all.indexOf(video);
-                    const lands = place < 3;
-                    return (
-                      <li key={video.videoId ?? video.img} {...(!lands && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-2" : undefined}>
-                        <Video
-                          raised
-                          big={big}
-                          video={video}
-                          land={lands ? `sheet-${place}` : undefined}
-                          sizes={big ? "(min-width: 1200px) 1136px, 92vw" : "(min-width: 1200px) 556px, (min-width: 768px) 45vw, 92vw"}
-                        />
-                      </li>
-                    );
-                  })}
-                </ul>
+          <a
+            href={`${pathFor(language)}#casos`}
+            style={{ color: onPanel }}
+            className="group absolute left-[30px] top-px flex h-[38px] items-center gap-1.5 rounded-full text-[14px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-current md:left-[42px] md:h-[46px] md:text-[15px]"
+          >
+            <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+            {t.creators.all}
+          </a>
+
+          <div className="container-site relative pt-[38px] md:pt-[46px]">
+            <header style={{ color: onPanel }} className="mb-7 mt-7 flex items-center gap-x-4 md:mb-11 md:mt-12 md:gap-x-7">
+              <a href={client.url} {...outside} tabIndex={-1} aria-hidden="true" className="shrink-0">
+                <img
+                  data-land="creator-avatar"
+                  style={{ viewTransitionName: 'creator-avatar' }}
+                  src={client.image}
+                  alt=""
+                  className="h-[72px] w-[72px] rounded-full object-cover shadow-[0_10px_24px_-10px_rgb(20_8_2/0.6)] md:h-[100px] md:w-[100px] lg:h-[124px] lg:w-[124px]"
+                />
+              </a>
+              <div className="min-w-0">
+                <h1 className="poster text-[min(12.4vw,4rem)] md:text-[5.75rem] lg:text-[7.25rem]">
+                  <span className="sr-only">{t.creators.heading} </span>
+                  <span className="inline-block animate-word-in">{client.short}</span>
+                </h1>
+                <p className="mt-1.5 flex animate-fade flex-wrap gap-x-4 text-[15px] font-medium [animation-delay:160ms] md:mt-2 md:text-[17px]">
+                  {/* Przy dwóch kanałach subskrypcje są w ich nagłówkach */}
+                  {groups.length === 1 && <a href={client.url} {...outside} className="transition-opacity duration-300 hover:opacity-70">{subscribers(client)}</a>}
+                  {made && <span>{t.creators.made(made)}</span>}
+                </p>
               </div>
-            ))}
+            </header>
+
+            <div style={{ color: onPanel }}>{heading(groups[0], true)}</div>
+            <ul>{card(groups[0].videos[0], 0, groups[0].videos)}</ul>
           </div>
+        </div>
+
+        <div className="container-site grid gap-20 pt-9 md:gap-28 md:pt-12">
+          {groups.map((group, g) => (
+            <div key={group.channel.name}>
+              {g > 0 && heading(group)}
+              <ul className="grid gap-x-6 gap-y-9 md:grid-cols-2 md:gap-y-12">
+                {group.videos.map((video, i) => (g || i) ? card(video, i, group.videos) : null)}
+              </ul>
+              <div className="mt-14 md:mt-20">
+                <Gallery items={group.more} />
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      <div className="container-site">
+      <div className="container-site pb-20 md:pb-28">
         <Quote text={quote[language]} name={client.name} />
       </div>
 

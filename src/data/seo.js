@@ -1,6 +1,7 @@
 import { channels, creatorVideos, creators, galleries, homeSelection } from './data';
 import { games } from './games';
 import { pageMeta } from './meta';
+import { simulator } from './simulator';
 import { LANGUAGES, translations } from './translations';
 import { VIDEO_WIDTHS } from '../lib/images';
 import { ROUTES, pathFor } from '../lib/routes';
@@ -40,8 +41,9 @@ const offer = (plan, language, game) => {
 };
 
 const structuredData = (route) => {
-  const { language, game, creator } = route;
+  const { language, game, creator, simulator: isTool } = route;
   const t = translations[language];
+  const tool = isTool && simulator[language];
   const { description } = pageMeta(route);
   const organization = `${SITE_URL}/#organization`;
   const url = pageUrl(language, route);
@@ -79,23 +81,36 @@ const structuredData = (route) => {
             creator: { '@id': organization },
             about: { '@type': 'Organization', name: client.name, url: client.url },
           }
-        : {
-            '@type': 'Service',
-            name: service,
-            serviceType: t.meta.service,
-            description,
-            url,
-            provider: { '@id': organization },
-            areaServed: ['ES', 'US', 'GB', 'PL'].map((name) => ({ '@type': 'Country', name })),
-            offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], language, game)),
-          },
-      ...(game || client
+        : tool
+          ? {
+              '@type': 'WebApplication',
+              name: tool.title,
+              description,
+              url,
+              inLanguage: language,
+              applicationCategory: 'DesignApplication',
+              operatingSystem: 'Any',
+              isAccessibleForFree: true,
+              offers: { '@type': 'Offer', price: 0, priceCurrency: LOCALES[language].currency },
+              provider: { '@id': organization },
+            }
+          : {
+              '@type': 'Service',
+              name: service,
+              serviceType: t.meta.service,
+              description,
+              url,
+              provider: { '@id': organization },
+              areaServed: ['ES', 'US', 'GB', 'PL'].map((name) => ({ '@type': 'Country', name })),
+              offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], language, game)),
+            },
+      ...(game || client || tool
         ? [
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'ThumbPro+', item: pageUrl(language) },
-                { '@type': 'ListItem', position: 2, name: client?.name ?? service, item: url },
+                { '@type': 'ListItem', position: 2, name: client?.name ?? tool?.title ?? service, item: url },
               ],
             },
           ]
@@ -105,7 +120,7 @@ const structuredData = (route) => {
 };
 
 export const buildHead = (route) => {
-  const { language, game, creator, notFound } = route;
+  const { language, game, creator, simulator: isTool, notFound } = route;
   const { title, description } = pageMeta(route);
   if (notFound) return [`<title>${escape(title)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
 
@@ -127,7 +142,7 @@ export const buildHead = (route) => {
     `<meta property="og:locale" content="${locale}" />`,
     ...[...sameLanguage, ...others].map((l) => `<meta property="og:locale:alternate" content="${l}" />`),
     // Podgląd linku (WhatsApp, Discord, X): /public/og, 1200×630
-    `<meta property="og:image" content="${absolute(`/og/${game ?? creator ?? 'thumbpro'}.jpg`)}" />`,
+    `<meta property="og:image" content="${absolute(`/og/${game ?? creator ?? (isTool ? 'simulador' : 'thumbpro')}.jpg`)}" />`,
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
@@ -144,7 +159,8 @@ const videoFiles = (videos) =>
   videos.filter((video) => video.img).map(({ img, widths = VIDEO_WIDTHS }) => `${img}-${widths.at(-1)}.webp`);
 
 // Mapa strony: każda strona gry ze swoją całą galerią (w HTML jest tylko początek)
-const pageImages = ({ game, creator }) => {
+const pageImages = ({ game, creator, simulator: isTool }) => {
+  if (isTool) return [];
   if (creator) return videoFiles(creatorVideos(creators.find((c) => c.id === creator)));
   return [
     ...videoFiles(channels.filter((c) => !game || c.game === game).flatMap((c) => c.videos)),

@@ -17,7 +17,7 @@ export const games = {
       alt: "Miniatura de YouTube de Valorant",
       meta: {
         title: "Miniaturas de Valorant para YouTube | ThumbPro+",
-        description: "Miniaturas de Valorant para YouTube, como las de Black Valorant en Español: 2,3 M de visualizaciones en 3 vídeos. Entrega en 24–48 h. 5 por 150 €.",
+        description: "Miniaturas de Valorant para YouTube, como las de Black Valorant en Español, con vídeos de hasta 1,2 M de visitas. Entrega en 24–48 h. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura de Valorant?",
       insight: {
@@ -34,7 +34,7 @@ export const games = {
       alt: "Valorant YouTube thumbnail",
       meta: {
         title: "Valorant Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom Valorant thumbnails for YouTube, like the ones for Black Valorant en Español: 2.3M views across 3 videos. 24–48h delivery. 5 for $175.",
+        description: "Custom Valorant thumbnails for YouTube, like the ones for Black Valorant en Español, with videos up to 1.2M views. 24–48h delivery. 5 for $175.",
       },
       price: "How much does a Valorant thumbnail cost?",
       insight: {
@@ -51,7 +51,7 @@ export const games = {
       alt: "Miniatura na YouTube do Valoranta",
       meta: {
         title: "Miniatury do Valoranta na YouTube | ThumbPro+",
-        description: "Miniatury do Valoranta na YouTube, takie jak dla Black Valorant en Español: 2,3 mln wyświetleń w 3 filmach. Realizacja w 24–48 h. 5 za 650 zł.",
+        description: "Miniatury do Valoranta na YouTube, takie jak dla Black Valorant en Español (do 1,2 mln wyświetleń). Realizacja w 24–48 h. 5 za 650 zł.",
       },
       price: "Ile kosztuje miniatura do Valoranta?",
       insight: {
@@ -73,7 +73,7 @@ export const games = {
       alt: "Miniatura de YouTube de Overwatch 2",
       meta: {
         title: "Miniaturas de Overwatch 2 para YouTube | ThumbPro+",
-        description: "Miniaturas de Overwatch 2 para YouTube, como las de Toniki: 1 M de visualizaciones en 3 vídeos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+        description: "Miniaturas de Overwatch 2 para YouTube, como las de Toniki, con vídeos de hasta 554 K visitas. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura de Overwatch 2?",
       insight: {
@@ -90,7 +90,7 @@ export const games = {
       alt: "Overwatch 2 YouTube thumbnail",
       meta: {
         title: "Overwatch 2 Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom Overwatch 2 thumbnails for YouTube, like the ones for Toniki: 1M views across 3 videos. 24–48h delivery, revisions included. 5 for $175.",
+        description: "Custom Overwatch 2 thumbnails for YouTube, like the ones for Toniki, with videos up to 554K views. 24–48h delivery, revisions included. 5 for $175.",
       },
       price: "How much does an Overwatch 2 thumbnail cost?",
       insight: {
@@ -107,7 +107,7 @@ export const games = {
       alt: "Miniatura na YouTube do Overwatcha 2",
       meta: {
         title: "Miniatury do Overwatcha 2 na YouTube | ThumbPro+",
-        description: "Miniatury do Overwatcha 2 na YouTube, takie jak dla Tonikiego: 1 mln wyświetleń w 3 filmach. Realizacja w 24–48 h, poprawki w cenie. 5 za 650 zł.",
+        description: "Miniatury do Overwatcha 2 na YouTube, takie jak dla Tonikiego (do 554 tys. wyświetleń). Realizacja w 24–48 h, poprawki w cenie. 5 za 650 zł.",
       },
       price: "Ile kosztuje miniatura do Overwatcha 2?",
       insight: {
@@ -129,7 +129,7 @@ export const games = {
       alt: "Miniatura de YouTube de Marvel Rivals",
       meta: {
         title: "Miniaturas de Marvel Rivals para YouTube | ThumbPro+",
-        description: "Miniaturas de Marvel Rivals para YouTube, como las de Toniki: 610 K visualizaciones en 3 vídeos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+        description: "Miniaturas de Marvel Rivals para YouTube, como las de Toniki, con vídeos de hasta 349 K visitas. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura de Marvel Rivals?",
       insight: {
@@ -146,7 +146,7 @@ export const games = {
       alt: "Marvel Rivals YouTube thumbnail",
       meta: {
         title: "Marvel Rivals Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom Marvel Rivals thumbnails for YouTube, like the ones for Toniki: 610K views across 3 videos. 24–48h delivery, revisions included. 5 for $175.",
+        description: "Custom Marvel Rivals thumbnails for YouTube, like the ones for Toniki, with videos up to 349K views. 24–48h delivery, revisions included. 5 for $175.",
       },
       price: "How much does a Marvel Rivals thumbnail cost?",
       insight: {
@@ -163,7 +163,7 @@ export const games = {
       alt: "Miniatura na YouTube do Marvel Rivals",
       meta: {
         title: "Miniatury do Marvel Rivals na YouTube | ThumbPro+",
-        description: "Miniatury do Marvel Rivals na YouTube, takie jak dla Tonikiego: 610 tys. wyświetleń w 3 filmach. Realizacja w 24–48 h. 5 za 650 zł.",
+        description: "Miniatury do Marvel Rivals na YouTube, takie jak dla Tonikiego (do 349 tys. wyświetleń). Realizacja w 24–48 h. 5 za 650 zł.",
       },
       price: "Ile kosztuje miniatura do Marvel Rivals?",
       insight: {
