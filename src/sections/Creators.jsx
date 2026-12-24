@@ -6,18 +6,18 @@ import { useLanguage } from '../context/LanguageContext';
 
 const { value: thumbnails } = stats.find(({ key }) => key === 'thumbnails');
 
-// Strona główna: teczka każdego twórcy
+// Strona główna: teczka każdego twórcy, każda na swoim jasnym polu
 const Creators = () => {
   const { language, t } = useLanguage();
 
   return (
     <Section id="casos">
       <div className="container-site">
-        <SectionTitle className="mb-0 max-w-[22ch] md:mb-0">{t.creators.title(thumbnails[language].replace('+', ''))}</SectionTitle>
-        {/* Miejsce nad teczkami jest na miniatury, które z nich wyjeżdżają */}
-        <ul className="grid gap-28 pt-36 [--k:0.94] max-[359px]:[--k:0.82] sm:[--k:1] md:grid-cols-2 md:gap-x-4 md:gap-y-32 lg:grid-cols-4 lg:gap-3 lg:pt-36 lg:[--k:0.68] xl:pt-40 xl:[--k:0.8]">
+        <SectionTitle className="max-w-[22ch]">{t.creators.title(thumbnails[language].replace('+', ''))}</SectionTitle>
+        <ul className="grid gap-4 [--k:0.84] max-[359px]:[--k:0.72] sm:[--k:1.1] md:grid-cols-2 md:gap-5 md:[--k:0.84] lg:[--k:1.08] xl:[--k:1.2]">
           {creators.map((creator, i) => (
-            <li key={creator.id} className="flex justify-center">
+            // Miejsce nad teczką jest na wachlarz, który z niej wyjeżdża
+            <li key={creator.id} className="flex justify-center rounded-[26px] bg-[radial-gradient(70%_60%_at_50%_40%,var(--field-a),var(--field-b))] pb-12 pt-24 md:rounded-[32px] lg:pb-16 lg:pt-28">
               <Folder creator={creator} index={i} />
             </li>
           ))}

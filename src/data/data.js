@@ -249,11 +249,12 @@ export const featuredCase = {
 // --- TWÓRCY ---
 // Teczki na stronie głównej i strona każdego twórcy (np. /creadores/black).
 // `groups`: miniatury z podziałem na kanały (Toniki ma dwa):
-//   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwsze trzy wystają z teczki),
+//   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwszych pięć jest też w teczce),
 //   `more` – pozostałe z portfolio zrobione dla tego kanału.
 // `quote`: dosłowny fragment opinii z translations.js (opcjonalnie).
 // `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "+1.200 miniaturas"; null – nic).
-// `colors`: przód teczki u góry, przód u dołu i tył u góry, tył u dołu.
+// `colors`: tył teczki od góry do dołu (ostatni to też kolor cienia).
+// `glass`: szkło z przodu teczki u góry i u dołu, półprzezroczyste; `onGlass` – kolor napisów na nim.
 // `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
 const [black, toniki, tonikiRivals, zok3r] = channels;
 const pick = (game, numbers) => numbers.map((n) => byId[`${game}-${String(n).padStart(2, '0')}`]);
@@ -264,7 +265,9 @@ export const creators = [
     client: clients[0],
     made: 1000,
     quote: black.quote,
-    colors: ['#ff3f50', '#f8182e', '#c90c20'],
+    colors: ['#ff4a5a', '#f5203a', '#b90a1d'],
+    glass: ['rgb(255 122 132 / 0.6)', 'rgb(214 12 36 / 0.86)'],
+    onGlass: '#ffffff',
     panel: ['#e8162c', '#bf0b1e'],
     onPanel: '#ffffff',
     groups: [
@@ -289,7 +292,9 @@ export const creators = [
     client: clients[1],
     made: 1200,
     quote: tonikiRivals.quote,
-    colors: ['#ffb975', '#f39345', '#cf6d22'],
+    colors: ['#ffb670', '#f4923f', '#c9661c'],
+    glass: ['rgb(255 214 170 / 0.62)', 'rgb(240 142 62 / 0.86)'],
+    onGlass: '#1a0d05',
     panel: ['#f8a052', '#ec8a37'],
     onPanel: '#1a0d05',
     groups: [
@@ -335,7 +340,9 @@ export const creators = [
       en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
       pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
     },
-    colors: ['#544a46', '#332c29', '#1a1614'],
+    colors: ['#5d524d', '#3a322e', '#1a1614'],
+    glass: ['rgb(140 126 119 / 0.55)', 'rgb(34 28 25 / 0.88)'],
+    onGlass: '#ffffff',
     panel: ['#332c29', '#1a1614'],
     onPanel: '#ffffff',
     groups: [
@@ -377,7 +384,9 @@ export const creators = [
     id: 'zok3r',
     client: { ...zok3r, short: "ZoK3R", image: zok3r.avatar },
     made: 500,
-    colors: ['#ffffff', '#ece9e5', '#cbc5be'],
+    colors: ['#ffffff', '#e9e5e0', '#bdb6ae'],
+    glass: ['rgb(255 255 255 / 0.58)', 'rgb(240 236 231 / 0.88)'],
+    onGlass: '#18120e',
     panel: ['#e7e3de', '#d3cdc6'],
     onPanel: '#18120e',
     groups: [
@@ -392,3 +401,7 @@ export const creators = [
 ];
 
 export const creatorVideos = (creator) => creator.groups.flatMap((group) => group.videos);
+
+// Pięć miniatur w teczce: filmy, a gdy jest ich za mało – pozostałe miniatury twórcy
+export const folderSheets = (creator) =>
+  [...creatorVideos(creator), ...creator.groups[0].more.map(({ src }) => ({ img: src, widths: [640, 960] }))].slice(0, 5);

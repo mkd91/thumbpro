@@ -5,7 +5,6 @@ import FeedZoom from '../sections/FeedZoom';
 import Creators from '../sections/Creators';
 import BeforeAfter from '../sections/BeforeAfter';
 import Portfolio from '../sections/Portfolio';
-import SimulatorTeaser from '../sections/SimulatorTeaser';
 import About from '../sections/About';
 import Workflow from '../sections/Workflow';
 import Pricing from '../sections/Pricing';
@@ -32,7 +31,6 @@ const HomePage = () => {
       <Creators />
       <BeforeAfter />
       <Portfolio />
-      <SimulatorTeaser />
       <About />
       <Testimonials />
       <Workflow />

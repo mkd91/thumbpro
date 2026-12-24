@@ -23,6 +23,8 @@
   --page: #fff9f5;
   --dawn-a: #fff4ec;
   --dawn-b: #ffd3b2;
+  --field-a: #fff5ed;             /* pole pod teczką twórcy: od środka do brzegów */
+  --field-b: #ffe6d5;
   --panel: 18 16 15;
   --guide: 90 44 16 / 0.12;
   --cross: 60 28 10 / 0.5;
@@ -54,6 +56,8 @@
   --page: #0d0c0b;
   --dawn-a: #17110e;
   --dawn-b: #58290f;
+  --field-a: #2c1c13;
+  --field-b: #191310;
   --panel: 23 20 18;
   --guide: 255 236 224 / 0.1;
   --cross: 255 236 224 / 0.5;
@@ -96,9 +100,15 @@
   height: 100%;
   object-fit: fill;
 }
-/* Przód teczki opada i znika */
+/* Przód teczki opada i znika, a razem z nim rozmycie szkła (inaczej zostałoby na miniaturach do końca przejścia) */
+::view-transition-group(folder-front) {
+  animation: folder-clear 0.38s ease-in both;
+}
 ::view-transition-old(folder-front) {
   animation: folder-drop 0.38s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes folder-clear {
+  to { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
 }
 @keyframes folder-drop {
   to { opacity: 0; transform: translateY(38%); }
@@ -113,11 +123,14 @@
   from { opacity: 0; transform: translateY(10px); }
 }
 /* Kolejność taka jak w teczce, także przy powrocie. Menu zostaje na wierzchu i się nie rusza. */
-::view-transition-group(folder-back) { z-index: 1; }
+::view-transition-group(folder-back),
+::view-transition-group(sheet-3),
+::view-transition-group(sheet-4) { z-index: 1; }
 ::view-transition-group(sheet-2) { z-index: 2; }
 ::view-transition-group(sheet-1) { z-index: 3; }
 ::view-transition-group(sheet-0) { z-index: 4; }
-::view-transition-group(folder-front) { z-index: 5; }
+::view-transition-group(folder-front),
+::view-transition-group(folder-pill) { z-index: 5; }
 ::view-transition-group(creator-back),
 ::view-transition-group(creator-title),
 ::view-transition-group(creator-heading),
@@ -345,14 +358,15 @@ html[lang="pl"] #top .poster {
   mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
 }
 
-/* Najczęściej wybierany plan: ciemna karta (w trybie ciemnym odróżnia ją ciepłe światło od dołu) */
+/* Najczęściej wybierany plan: ciemna karta, a od dołu pomarańczowe światło, które wychodzi też pod nią */
 .plan-popular {
-  background: linear-gradient(180deg, #211d1a 0%, #14110f 100%);
-  box-shadow: 0 30px 60px -28px rgb(40 18 4 / 0.7);
+  background:
+    radial-gradient(135% 70% at 50% 107%, rgb(255 104 36 / 0.7), rgb(255 104 36 / 0.34) 40%, rgb(255 104 36 / 0.1) 72%, transparent),
+    linear-gradient(180deg, #211d1a, #15110f);
+  box-shadow: 0 34px 64px -26px rgb(255 92 31 / 0.6);
 }
 html[data-theme="dark"] .plan-popular {
-  background: linear-gradient(180deg, #211d1a 0%, #4a230f 100%);
-  box-shadow: var(--ring), 0 30px 60px -28px rgb(0 0 0 / 0.8);
+  box-shadow: var(--ring), 0 34px 70px -30px rgb(255 92 31 / 0.5);
 }
 
 /* Kroki (Workflow): numer zapala się, potem linia dochodzi do następnego */
