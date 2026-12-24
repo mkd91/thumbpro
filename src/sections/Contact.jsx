@@ -1,23 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays } from 'lucide-react';
-import { Section, cn } from '../components/UI';
+import { Dawn, Roll, Rule, Section, SectionTitle, cn } from '../components/UI';
 import CallFields from '../components/CallFields';
-import { Note, Scribble } from '../components/Hand';
 import { callUrl } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { sendContact } from '../lib/contact';
 
 const Field = ({ label, optional, children }) => (
   <label className="block">
-    <span className="mb-2 block text-sm text-paper-dim">
-      {label} {optional && <span className="text-paper-mute">({optional})</span>}
+    <span className="mb-2 block text-sm font-medium text-paper">
+      {label} {optional && <span className="font-normal text-paper-mute">({optional})</span>}
     </span>
     {children}
   </label>
 );
 
 const inputClass =
-  "w-full rounded-lg border border-ink-700 bg-ink px-4 py-3.5 text-paper placeholder:text-paper-mute outline-none transition-colors focus:border-paper";
+  "w-full rounded-[14px] border border-transparent bg-ink-800 px-4 py-3.5 text-paper outline-none transition duration-300 placeholder:text-paper-mute focus:border-signal/60 focus:bg-ink-900 focus:shadow-[0_0_0_4px_rgb(var(--signal)/0.12)]";
 
 const EMPTY = { name: '', email: '', message: '', trap: '', call: { days: [], slots: [], topic: '' } };
 const MODES = ['message', 'call'];
@@ -80,21 +79,20 @@ const Contact = () => {
   const booksOnline = isCall && callUrl;
 
   return (
-    <Section id="contacto" className="relative border-t border-ink-700">
+    <Section id="contacto" rule={false}>
+      <Dawn className="top-0" />
+      <Rule className="rule-dawn top-10 md:top-12" />
+      <Rule className="rule-dawn bottom-[calc(2.5rem+var(--m))] top-auto md:bottom-[calc(3rem+var(--m))]" />
       <span id="llamada" aria-hidden="true" className="absolute top-0" />
-      <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <div data-reveal className="lg:col-span-5">
-          <h2 className="display text-[clamp(2.25rem,5vw,4.25rem)]">{c.title}</h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-paper-dim">{c.desc}</p>
+      <div className="container-site">
+        <SectionTitle>{c.title}</SectionTitle>
 
-          <div data-reveal="draw" style={{ '--d': '300ms' }} className="mt-12 hidden lg:flex items-center gap-2 -rotate-3">
-            <Note>{c.note}</Note>
-            <Scribble shape="arrow" className="h-16 w-20 -scale-x-100 -rotate-45" />
-          </div>
-        </div>
-
-        <div data-reveal style={{ '--d': '80ms' }} className="self-start rounded-[20px] border border-ink-700 bg-ink-900 p-5 md:p-8 lg:col-span-6 lg:col-start-7">
-          <div role="tablist" className="mb-7 grid grid-cols-2 rounded-full border border-ink-700 bg-ink p-1">
+        <div data-reveal style={{ '--d': '80ms' }} className="card mx-auto max-w-[640px] p-4 sm:p-6 md:p-8">
+          <div role="tablist" className="relative mb-6 grid grid-cols-2 rounded-full bg-ink-800 p-1 md:mb-7">
+            <span
+              aria-hidden="true"
+              className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink-900 shadow-soft transition-transform duration-500 ease-out dark:bg-ink-700", isCall && "translate-x-full")}
+            />
             {MODES.map((key) => (
               <button
                 key={key}
@@ -105,8 +103,8 @@ const Contact = () => {
                 aria-controls="contact-panel"
                 onClick={() => onTab(key)}
                 className={cn(
-                  "h-11 whitespace-nowrap rounded-full px-2 text-sm font-semibold sm:text-[15px] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal",
-                  mode === key ? "bg-paper text-ink" : "text-paper-dim hover:text-paper"
+                  "relative h-11 whitespace-nowrap rounded-full px-2 text-sm font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal sm:text-[15px]",
+                  mode === key ? "text-paper" : "text-paper-dim hover:text-paper"
                 )}
               >
                 {c.tabs[key]}
@@ -118,7 +116,7 @@ const Contact = () => {
             {booksOnline ? (
               <a href={callUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-14 w-full text-base">
                 <CalendarDays size={18} />
-                {c.call.book}
+                <Roll>{c.call.book}</Roll>
               </a>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
@@ -171,7 +169,7 @@ const Contact = () => {
                       value={form.message}
                       onChange={update('message')}
                       placeholder={c.form.messagePlaceholder}
-                      className={cn(inputClass, "resize-none")}
+                      className={cn(inputClass, "block resize-none")}
                     />
                   </Field>
                 )}
@@ -180,7 +178,7 @@ const Contact = () => {
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.trap} onChange={update('trap')} className="hidden" />
 
                 <button type="submit" disabled={status === 'sending'} className="btn-primary group h-14 w-full text-base">
-                  {status === 'sending' ? c.form.sending : isCall ? c.call.btn : c.form.btn}
+                  {status === 'sending' ? c.form.sending : <Roll>{isCall ? c.call.btn : c.form.btn}</Roll>}
                   {status !== 'sending' && <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />}
                 </button>
 
@@ -188,15 +186,15 @@ const Contact = () => {
                   <p
                     role="status"
                     className={cn(
-                      "rounded-lg px-4 py-3 text-sm",
-                      status === 'success' ? "bg-paper text-ink" : "border border-signal/50 text-signal"
+                      "rounded-[14px] px-4 py-3 text-center text-sm font-medium",
+                      status === 'success' ? "bg-signal-soft/[0.16] text-paper" : "border border-signal/60 text-paper"
                     )}
                   >
                     {feedback}
                   </p>
                 )}
 
-                <p className="text-xs text-paper-mute">{c.disclaimer}</p>
+                <p className="text-balance text-center text-xs leading-relaxed text-paper-mute">{c.disclaimer}</p>
               </form>
             )}
           </div>

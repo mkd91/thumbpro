@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
-// Motyw strony: "dark" (domyślny) albo "light". Początkowy ustawia skrypt w index.html,
+// Motyw strony: "light" (domyślny) albo "dark". Początkowy ustawia skrypt w index.html,
 // zanim React się wczyta – dzięki temu nie ma mignięcia złych kolorów.
-const THEME_COLOR = { dark: '#0c0c0b', light: '#f4f1ea' };
+const THEME_COLOR = { dark: '#0d0c0b', light: '#fff9f5' };
 
-export const getTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+export const getTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
 export const setTheme = (theme) => {
   const html = document.documentElement;
@@ -27,5 +27,5 @@ const subscribe = (notify) => {
   return () => listeners.delete(notify);
 };
 
-// HTML z budowania zawsze ma motyw domyślny (ciemny); zapisany wybór wchodzi po wczytaniu strony
-export const useTheme = () => useSyncExternalStore(subscribe, getTheme, () => 'dark');
+// HTML z budowania zawsze ma motyw domyślny (jasny); zapisany wybór wchodzi po wczytaniu strony
+export const useTheme = () => useSyncExternalStore(subscribe, getTheme, () => 'light');

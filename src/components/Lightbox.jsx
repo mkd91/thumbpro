@@ -1,390 +1,508 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X } from 'lucide-react';
+import Backdrop from './Backdrop';
 import { cn } from './UI';
 import { gridImage, large, small } from '../lib/images';
-import { isFinePointer, lockScroll, prefersReducedMotion } from '../lib/motion';
+import { clamp, jumpTo, lockScroll, prefersReducedMotion } from '../lib/motion';
 
-const EASE = 'cubic-bezier(0.2, 0.9, 0.1, 1)';
+// Podgląd portfolio: strona rozpływa się w tle, a kliknięta miniatura i jej sąsiadki wylatują
+// ze swoich miejsc w siatce i układają się w zakrzywiony rząd (jak ekran w Hero).
+// Na telefonie trzymanym pionowo rząd biegnie z góry na dół, bo tam jest miejsce.
+// Zamknięcie odkłada miniatury z powrotem do siatki.
 
-// Easing "sprężyny" (lekko tłumiona) zapisany jako CSS linear() – do powrotu obrazka po
-// niedokończonym przeciągnięciu palcem. Starsze przeglądarki dostają zwykłe wyhamowanie.
-const OPEN_MS = 700;
-const CLOSE_MS = 620;
-const ARC_EASE = 'cubic-bezier(0.45, 0, 0.2, 1)'; // krzywa łuku karty (otwieranie i odkładanie)
+// --- ŁUK ---
+const STEP = 20;     // stopnie między miniaturami
+const DEPTH = 2.6;   // perspektywa w szerokościach miniatury
+const LIFT = 34;     // px: rząd leży trochę powyżej środka ekranu, bo na dole są przyciski
+
+// --- RUCH ---
+const OPEN_MS = 850;
+const CLOSE_MS = 560;
+const CLOSE_EASE = 'cubic-bezier(0.35, 0, 0.1, 1)';
+const STIFFNESS = 190; // sprężyna, która dociąga rząd do najbliższej miniatury
+const DAMPING = 24;
+
+// Sprężyna zapisana jako CSS linear() – do lotu z siatki. Starsze przeglądarki dostają zwykłe wyhamowanie.
 const SPRING = (() => {
-  const zeta = 0.68;
-  const omega = 7;
+  const zeta = 0.78;
+  const omega = 9;
   const wd = omega * Math.sqrt(1 - zeta * zeta);
-  const points = Array.from({ length: 49 }, (_, i) => {
-    const t = (i / 48) * 1.2;
+  const points = Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40;
     const x = 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
-    return i === 48 ? '1' : x.toFixed(4);
+    return i === 40 ? '1' : x.toFixed(4);
   });
   const value = `linear(${points.join(', ')})`;
-  return typeof CSS !== 'undefined' && CSS.supports('animation-timing-function', value) ? value : EASE;
+  return typeof CSS !== 'undefined' && CSS.supports('animation-timing-function', value) ? value : 'cubic-bezier(0.2, 0.9, 0.1, 1)';
 })();
 
-// Rozmiar dużego podglądu 16:9 dopasowany do okna (z miejscem na pasek miniatur)
-const frameSize = () => {
+const mod = (a, n) => ((a % n) + n) % n;
+
+// Środkowa miniatura 16:9 dopasowana do okna; obok niej zostaje miejsce na sąsiednie
+const measure = () => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const strip = vw >= 768 ? 112 : 88;
-  const width = Math.min(vw - (vw >= 768 ? 176 : 32), 1152, ((vh - 64 - strip - 24) * 16) / 9);
-  return { width: Math.round(width), height: Math.round((width * 9) / 16) };
+  const vertical = vh > vw * 1.15;
+  const width = Math.round(vertical ? Math.min(vw * 0.88, 720) : Math.min(vw * 0.7, 1240, ((vh - (vh < 500 ? 124 : 190)) * 16) / 9));
+  const height = Math.round((width * 9) / 16);
+  // step – odległość między środkami sąsiednich miniatur, sides – ile ich jest z każdej strony
+  return { width, height, vertical, step: vertical ? height * 1.1 : width * 1.05, sides: vertical ? 3 : 2 };
 };
 
-// Przesunięcie i skala, które nakładają duży podgląd (`to`) na miniaturę (`from`), liczone od środka
-const flip = (from, to) => ({
-  dx: from.left + from.width / 2 - (to.left + to.width / 2),
-  dy: from.top + from.height / 2 - (to.top + to.height / 2),
-  s: from.width / to.width,
-});
+// Zawsze ta sama lista funkcji – dzięki temu przeglądarka płynnie przechodzi z siatki na łuk
+const tf = (geo, { x = 0, y = 0, z = 0, rx = 0, ry = 0, s = 1 }) =>
+  `perspective(${(DEPTH * geo.width).toFixed(1)}px) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${s.toFixed(4)})`;
 
-// Jedna postać transformacji we wszystkich klatkach – dzięki temu przechył 3D płynnie się interpoluje
-const tf = ({ dx = 0, dy = 0, rx = 0, rz = 0, s = 1 } = {}) =>
-  `perspective(1400px) translate(${dx}px, ${dy}px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${s})`;
+// Miejsce na łuku `d` miniatur od środka (`pull` – o tyle palec ściągnął rząd w dół)
+const onArc = (geo, d, pull = 0) => {
+  const a = d * STEP;
+  const rad = (a * Math.PI) / 180;
+  const radius = geo.step / (2 * Math.tan((STEP * Math.PI) / 360));
+  const along = radius * Math.sin(rad);
+  const z = radius * (1 - Math.cos(rad));
+  return geo.vertical ? tf(geo, { y: along, z, rx: a }) : tf(geo, { x: along, y: pull, z, ry: -a, s: 1 - clamp(pull / 1600, 0, 0.25) });
+};
+// Sąsiednie są przygaszone (blednie obrazek w nieprzezroczystej ramce, więc siatka tła nie prześwituje)
+const fadeAt = (d) => 1 - 0.45 * clamp(Math.abs(d)) - 0.2 * clamp(Math.abs(d) - 1);
 
-const pad = (n) => String(n).padStart(2, '0');
+// Miejsce miniatury w siatce, jeśli jest na ekranie (albo tuż za jego krawędzią)
+const rectOf = (thumb) => {
+  const r = thumb?.getBoundingClientRect();
+  return r && r.bottom > -80 && r.top < window.innerHeight + 80 ? r : null;
+};
 
-// Duży obrazek w AVIF (starsze przeglądarki dostają WebP 960 px). Zanim się wczyta,
-// w tle widać tę samą miniaturę z siatki.
-const Picture = ({ item, alt, className }) => (
-  <picture className="contents">
-    <source type="image/avif" srcSet={large(item)} />
-    <img
-      src={`${item.src}-960.webp`}
-      alt={alt}
-      className={className}
-      style={{ background: `url("${gridImage(item).src}") center / cover` }}
-    />
-  </picture>
-);
+const stageCentre = (stage) => {
+  const r = stage.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 - LIFT };
+};
 
-const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onIndexChange, onClose, t }) => {
-  const [index, setIndex] = useState(startIndex);
-  const [previous, setPrevious] = useState(null); // { item, dir } – obrazek, który właśnie odjeżdża
-  const [shown, setShown] = useState(false);       // tło i przyciski
-  const [landed, setLanded] = useState(false);     // obrazek "wylądował" – włącza poświatę i przechył
-  const [size, setSize] = useState(frameSize);
-  const frameRef = useRef(null);
-  const tiltRef = useRef(null);
-  const glareRef = useRef(null);
-  const backdropRef = useRef(null);
-  const stripRef = useRef(null);
-  const closingRef = useRef(false);
-  const touchRef = useRef(null);
-  const firstScrollRef = useRef(true);
+// Miniatura dokładnie nałożona na swoje miejsce w siatce
+const inGrid = (geo, rect, centre) =>
+  tf(geo, { x: rect.left + rect.width / 2 - centre.x, y: rect.top + rect.height / 2 - centre.y, s: rect.width / geo.width });
+// Rogi z siatki przeliczone na skalę, w której miniatura startuje
+const cornerAt = (geo, rect, thumb) => `${(parseFloat(getComputedStyle(thumb).borderTopLeftRadius) * geo.width) / rect.width}px`;
+
+const part = (el, name) => el.querySelector(`[data-${name}]`);
+
+const Slide = ({ v, item, alt, size, current, near, hd, shown, slides }) => {
+  const [ready, setReady] = useState(false);
+
+  return (
+    <div
+      ref={(el) => {
+        slides.current.set(v, el);
+        return () => slides.current.delete(v);
+      }}
+      data-slide={v}
+      aria-hidden={!current}
+      className={cn('absolute left-1/2 top-1/2', !current && 'cursor-pointer')}
+      style={{ width: size.width, height: size.height, marginLeft: -size.width / 2, marginTop: -size.height / 2 - LIFT }}
+    >
+      {/* Cień w kolorach miniatury */}
+      {near && (
+        <img
+          src={small(item)}
+          alt=""
+          className={cn(
+            'pointer-events-none absolute inset-x-[5%] -bottom-[5%] top-[18%] h-[87%] w-[90%] object-cover blur-[38px] saturate-150 transition-opacity duration-700',
+            current && shown ? 'opacity-50 dark:opacity-40' : 'opacity-0'
+          )}
+        />
+      )}
+      <div data-frame className="relative h-full w-full overflow-hidden rounded-[16px] bg-ink md:rounded-[24px]">
+        <div data-image className="h-full w-full">
+          {/* Najpierw obrazek z siatki (już wczytany), na nim duży AVIF; starsze przeglądarki dostają WebP 960 px */}
+          <img {...gridImage(item)} sizes="(min-width: 1024px) 365px, 47vw" alt={current ? alt : ''} draggable={false} className="h-full w-full object-cover" />
+          {hd && (
+            <picture className="contents">
+              <source type="image/avif" srcSet={large(item)} />
+              <img
+                src={`${item.src}-960.webp`}
+                alt=""
+                draggable={false}
+                decoding="async"
+                onLoad={() => setReady(true)}
+                className={cn('absolute inset-0 h-full w-full object-cover transition-opacity duration-300', ready ? 'opacity-100' : 'opacity-0')}
+              />
+            </picture>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onClose, t }) => {
+  const [index, setIndex] = useState(startIndex); // rząd się zapętla, więc numer może wyjść poza listę
+  const [shown, setShown] = useState(false);      // tło i przyciski
+  const [landed, setLanded] = useState(false);    // miniatury są już na łuku
+  const [size, setSize] = useState(measure);
+  const dialogRef = useRef(null);
+  const veilRef = useRef(null);
+  const stageRef = useRef(null);
+  const slides = useRef(new Map());               // numer -> element
+  const geo = useRef(size);
+  const row = useRef({ pos: startIndex, target: startIndex, speed: 0, pull: 0, pullSpeed: 0, frame: 0, drag: null, ready: false, closing: false });
   const reduced = prefersReducedMotion();
-  const item = items[index];
-  const dir = previous?.dir ?? 0;
+  const itemAt = useCallback((v) => items[mod(v, items.length)], [items]);
+  const item = itemAt(index);
 
-  // Wejście = lustrzane odbicie odkładania: karta podnosi się z miejsca miniatury
-  // i spokojnym łukiem z lekkim przechyłem 3D osiada na środku
+  // Ustawia wszystkie miniatury według bieżącego położenia rzędu
+  const place = useCallback(() => {
+    const { pos, pull } = row.current;
+    slides.current.forEach((el, v) => {
+      const d = v - pos;
+      el.style.transform = onArc(geo.current, d, pull);
+      el.style.zIndex = 10 - Math.round(Math.abs(d));
+      part(el, 'image').style.opacity = fadeAt(d);
+    });
+    veilRef.current.style.opacity = pull > 0 ? 1 - Math.min(0.75, pull / 380) : '';
+  }, []);
+
   useLayoutEffect(() => {
-    const el = frameRef.current;
-    // Blokada przewijania PRZED pomiarem – zniknięcie paska przewijania nie przesunie już obrazka w trakcie lotu
-    lockScroll(true);
-    let anim;
-    const thumb = getThumb(items[startIndex].id);
-    if (thumb && !reduced) {
-      const { dx, dy, s } = flip(thumb.getBoundingClientRect(), el.getBoundingClientRect());
-      anim = el.animate(
-        [
-          { transform: tf({ dx, dy, s }) },
-          { offset: 0.55, transform: tf({ dx: dx * 0.45, dy: dy * 0.45 - 40, s: (1 + s) / 2, rx: 12, rz: -1.5 }) },
-          { transform: tf() },
-        ],
-        { duration: OPEN_MS, easing: ARC_EASE }
-      );
-      anim.finished.then(() => setLanded(true)).catch(() => {});
-    } else {
-      setLanded(true);
+    geo.current = size;
+    place();
+  }, [index, size, place]);
+
+  // Pętla sprężyny: dociąga rząd do `target`, a ściągnięty palcem z powrotem na środek
+  const run = useCallback(() => {
+    const r = row.current;
+    cancelAnimationFrame(r.frame);
+    if (!r.ready) return; // jeszcze lecą z siatki – ruszymy po wylądowaniu
+    if (reduced) {
+      r.pos = r.target;
+      place();
+      return setIndex(r.target);
     }
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = clamp((now - last) / 1000, 0, 0.032) / 4;
+      last = now;
+      for (let i = 0; i < 4; i++) {
+        r.speed += (-STIFFNESS * (r.pos - r.target) - DAMPING * r.speed) * dt;
+        r.pos += r.speed * dt;
+        r.pullSpeed += (-STIFFNESS * r.pull - DAMPING * r.pullSpeed) * dt;
+        r.pull += r.pullSpeed * dt;
+      }
+      const still = Math.abs(r.pos - r.target) < 0.0004 && Math.abs(r.speed) < 0.004 && Math.abs(r.pull) < 0.2 && Math.abs(r.pullSpeed) < 2;
+      if (still) Object.assign(r, { pos: r.target, speed: 0, pull: 0, pullSpeed: 0 });
+      place();
+      setIndex(Math.round(r.pos));
+      if (!still) r.frame = requestAnimationFrame(tick);
+    };
+    r.frame = requestAnimationFrame(tick);
+  }, [place, reduced]);
+
+  const goTo = useCallback(
+    (v) => {
+      if (row.current.closing) return;
+      row.current.target = v;
+      run();
+    },
+    [run]
+  );
+  const move = useCallback((d) => goTo(Math.round(row.current.target) + d), [goTo]);
+
+  // --- OTWARCIE --- miniatury wylatują ze swoich miejsc w siatce
+  useLayoutEffect(() => {
+    // Blokada przewijania PRZED pomiarem, żeby zniknięcie paska przewijania niczego nie przesunęło
+    lockScroll(true);
+    const page = document.getElementById('root');
+    page.inert = true;
+    dialogRef.current.focus({ preventScroll: true });
+
+    const r = row.current;
+    const borrowed = [];
+    const flights = [];
+    const land = () => {
+      borrowed.forEach((thumb) => (thumb.style.visibility = ''));
+      r.ready = true;
+      setLanded(true);
+      if (r.target !== r.pos) run();
+    };
+
+    if (reduced) land();
+    else {
+      const g = geo.current;
+      const centre = stageCentre(stageRef.current);
+      slides.current.forEach((el, v) => {
+        const d = v - startIndex;
+        const thumb = getThumb(itemAt(v).id);
+        const rect = rectOf(thumb);
+        const timing = { duration: OPEN_MS, delay: Math.abs(d) * 45, easing: SPRING, fill: 'backwards' };
+        const from = rect ? { transform: inGrid(g, rect, centre), opacity: 1 } : { transform: onArc(g, d + Math.sign(d)), opacity: 0 };
+        flights.push(el.animate([from, { transform: onArc(g, d), opacity: 1 }], timing));
+        if (!rect) return;
+        const frame = part(el, 'frame');
+        flights.push(frame.animate([{ borderRadius: cornerAt(g, rect, thumb) }, { borderRadius: getComputedStyle(frame).borderRadius }], timing));
+        flights.push(part(el, 'image').animate([{ opacity: 1 }, { opacity: fadeAt(d) }], { ...timing, easing: 'ease' }));
+        thumb.style.visibility = 'hidden';
+        borrowed.push(thumb);
+      });
+      Promise.all(flights.map((a) => a.finished)).then(land, () => {});
+    }
+
     const id = requestAnimationFrame(() => setShown(true));
     return () => {
-      // Sprzątanie (w trybie deweloperskim React uruchamia ten efekt dwa razy – bez tego
-      // drugi pomiar trafiał w obrazek już w trakcie animacji i lot "znikał")
+      // Sprzątanie (w trybie deweloperskim React uruchamia ten efekt dwa razy)
       cancelAnimationFrame(id);
-      anim?.cancel();
+      cancelAnimationFrame(r.frame);
+      flights.forEach((a) => a.cancel());
+      borrowed.forEach((thumb) => (thumb.style.visibility = ''));
+      page.inert = false;
       lockScroll(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Wyjście: podgląd wraca na miejsce miniatury (albo znika, jeśli jej nie widać)
+  // --- ZAMKNIĘCIE --- miniatury wracają do siatki
   const close = useCallback(() => {
-    if (closingRef.current) return;
-    closingRef.current = true;
+    const r = row.current;
+    if (r.closing) return;
+    r.closing = true;
+    r.drag = null;
+    cancelAnimationFrame(r.frame);
+    const middle = Math.round(r.pos);
+    const id = itemAt(middle).id;
+    const finish = () => {
+      document.getElementById('root').inert = false; // zanim fokus wróci na miniaturę w siatce
+      onClose(id);
+    };
+    if (reduced) return finish();
+
+    // Za zasłoną przewijamy stronę tak, żeby miniatura miała dokąd wrócić
+    const home = getThumb(id);
+    const box = home?.getBoundingClientRect();
+    if (box && (box.top < 90 || box.bottom > window.innerHeight - 20)) jumpTo(home);
+
+    const g = geo.current;
+    const centre = stageCentre(stageRef.current);
+    const timing = { duration: CLOSE_MS, easing: CLOSE_EASE, fill: 'forwards' };
+    const borrowed = [];
+    const flights = [];
+    slides.current.forEach((el, v) => {
+      const d = v - middle;
+      const thumb = getThumb(itemAt(v).id);
+      const rect = rectOf(thumb);
+      const frame = part(el, 'frame');
+      const image = part(el, 'image');
+      // Zamknięcie w trakcie otwierania zaczyna się od miejsca, w którym miniatura właśnie jest
+      const flying = el.getAnimations().length > 0;
+      const from = { transform: flying ? getComputedStyle(el).transform : el.style.transform, opacity: getComputedStyle(el).opacity };
+      const corner = getComputedStyle(frame).borderRadius;
+      const fade = getComputedStyle(image).opacity;
+      [el, frame, image].forEach((node) => node.getAnimations().forEach((a) => a.cancel()));
+
+      let to = { transform: onArc(g, d + Math.sign(d)), opacity: 0 };
+      if (rect) to = { transform: inGrid(g, rect, centre), opacity: 1 };
+      else if (d === 0) to = { transform: tf(g, { y: 36, s: 0.92 }), opacity: 0 };
+      flights.push(el.animate([from, to], timing));
+      if (!rect) return;
+      frame.animate([{ borderRadius: corner }, { borderRadius: cornerAt(g, rect, thumb) }], timing);
+      image.animate([{ opacity: fade }, { opacity: 1 }], timing);
+      thumb.closest('.reveal')?.classList.remove('reveal'); // mogła jeszcze nie wjechać przy przewijaniu
+      thumb.style.visibility = 'hidden';
+      borrowed.push(thumb);
+    });
     setShown(false);
-    setLanded(false);
 
-    const el = frameRef.current;
-    const current = el.style.transform || 'none'; // np. w trakcie przeciągania palcem
-    el.getAnimations().forEach((a) => a.cancel());
-    el.style.transform = 'none';
-    tiltRef.current.style.transform = '';
-    if (backdropRef.current) backdropRef.current.style.opacity = '';
+    const done = () => {
+      borrowed.forEach((thumb) => (thumb.style.visibility = ''));
+      finish();
+    };
+    Promise.all(flights.map((a) => a.finished)).then(done, done);
+  }, [getThumb, itemAt, onClose, reduced]);
 
-    if (reduced) return onClose();
-
-    const to = el.getBoundingClientRect();
-    const rect = getThumb(items[index].id)?.getBoundingClientRect();
-    const onScreen = rect && rect.bottom > 0 && rect.top < window.innerHeight;
-    const start = current === 'none' ? tf() : current;
-    let anim;
-    if (onScreen) {
-      // Powrót tym samym łukiem na miejsce miniatury
-      const { dx, dy, s } = flip(rect, to);
-      anim = el.animate(
-        [
-          { transform: start },
-          { offset: 0.45, transform: tf({ dx: dx * 0.45, dy: dy * 0.45 - 40, s: (1 + s) / 2, rx: 12, rz: 1.5 }) },
-          { transform: tf({ dx, dy, s }) },
-        ],
-        { duration: CLOSE_MS, easing: ARC_EASE, fill: 'forwards' }
-      );
-    } else {
-      anim = el.animate(
-        [
-          { transform: start, opacity: 1 },
-          { transform: tf({ dy: 40, s: 0.92, rx: 10 }), opacity: 0 },
-        ],
-        { duration: 360, easing: 'ease', fill: 'forwards' }
-      );
-    }
-    anim.finished.then(onClose, onClose);
-  }, [index, items, getThumb, onClose, reduced]);
-
-  const goTo = useCallback(
-    (next) => {
-      if (closingRef.current || next === index) return;
-      setPrevious({ item: items[index], dir: next > index ? 1 : -1 });
-      setIndex(next);
-    },
-    [index, items]
-  );
-  const move = useCallback((d) => goTo((index + d + items.length) % items.length), [goTo, index, items.length]);
+  // Przycisk i gest "wstecz" zamykają podgląd zamiast opuszczać stronę
+  const closeRef = useRef(close);
+  useEffect(() => {
+    closeRef.current = close;
+  }, [close]);
+  useEffect(() => {
+    const { history } = window;
+    const onBack = () => closeRef.current();
+    history.scrollRestoration = 'manual'; // stronę ustawiamy sami (patrz close)
+    if (!history.state?.viewer) history.pushState({ viewer: true }, '');
+    window.addEventListener('popstate', onBack);
+    return () => {
+      window.removeEventListener('popstate', onBack);
+      history.scrollRestoration = 'auto';
+    };
+  }, []);
+  const dismiss = useCallback(() => {
+    const r = row.current;
+    if (r.leaving) return; // history.back() działa z opóźnieniem – drugie wywołanie opuściłoby stronę
+    r.leaving = true;
+    if (!window.history.state?.viewer) return close();
+    window.history.back();
+    setTimeout(() => closeRef.current(), 250); // gdyby zdarzenie popstate nie przyszło
+  }, [close]);
 
   useEffect(() => {
-    onIndexChange(items[index].id);
-  }, [index, items, onIndexChange]);
-
-  // Sąsiednie obrazki wczytujemy z wyprzedzeniem, żeby przełączały się od razu
-  useEffect(() => {
-    [1, -1].forEach((d) => {
-      new Image().src = large(items[(index + d + items.length) % items.length]);
-    });
-  }, [index, items]);
-
-  // Pasek miniatur: aktywna zawsze na środku
-  useEffect(() => {
-    const strip = stripRef.current;
-    const thumb = strip?.querySelector(`[data-strip="${index}"]`);
-    if (!thumb) return;
-    strip.scrollTo({
-      left: thumb.offsetLeft - strip.clientWidth / 2 + thumb.offsetWidth / 2,
-      behavior: firstScrollRef.current || reduced ? 'auto' : 'smooth',
-    });
-    firstScrollRef.current = false;
-  }, [index, reduced]);
+    onReach(mod(index, items.length));
+  }, [index, items.length, onReach]);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') move(1);
-      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'Escape') dismiss();
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') move(1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') move(-1);
     };
+    const onResize = () => setSize(measure());
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [close, move]);
-
-  useEffect(() => {
-    const onResize = () => setSize(frameSize());
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [dismiss, move]);
 
-  // Przechył 3D z odbiciem światła za kursorem (tylko mysz)
+  // Kółko myszy i gładzik: rząd jedzie za ruchem, a po chwili staje na najbliższej miniaturze
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    let sum = 0;
+    let start = 0;
+    let timer;
+    const onWheel = (e) => {
+      if (e.ctrlKey) return; // powiększanie strony
+      e.preventDefault();
+      const r = row.current;
+      if (r.closing || r.drag || !r.ready) return;
+      const unit = geo.current.step;
+      if (!sum) start = Math.round(r.target);
+      sum += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
+      if (!reduced) goTo(start + clamp(sum / unit, -3, 3));
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const steps = Math.abs(sum) < 30 ? 0 : Math.max(1, Math.round(Math.abs(sum) / unit));
+        goTo(start + Math.sign(sum) * Math.min(3, steps));
+        sum = 0;
+      }, 90);
+    };
+    dialog.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      clearTimeout(timer);
+      dialog.removeEventListener('wheel', onWheel);
+    };
+  }, [goTo, reduced]);
+
+  // --- MYSZ I PALEC --- wzdłuż rzędu: następne miniatury, dotknięcie tła: zamknięcie.
+  // Gdy rząd biegnie w poziomie, palcem można go też ściągnąć w dół, żeby zamknąć.
+  const onPointerDown = (e) => {
+    const r = row.current;
+    if (r.closing || e.button || !e.isPrimary) return;
+    cancelAnimationFrame(r.frame);
+    r.speed = 0;
+    r.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pos: r.pos, lastX: e.clientX, lastY: e.clientY, at: e.timeStamp, slide: e.target.closest('[data-slide]')?.dataset.slide };
+  };
   const onPointerMove = (e) => {
-    if (!landed || reduced || !isFinePointer()) return;
-    const r = tiltRef.current.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    tiltRef.current.style.transform = `perspective(1400px) rotateX(${-py * 7}deg) rotateY(${px * 9}deg) scale(1.015)`;
-    glareRef.current.style.opacity = '1';
-    glareRef.current.style.background = `radial-gradient(600px circle at ${(px + 0.5) * 100}% ${(py + 0.5) * 100}%, rgba(255,255,255,0.22), transparent 55%)`;
-  };
-  const onPointerLeave = () => {
-    tiltRef.current.style.transform = '';
-    glareRef.current.style.opacity = '0';
-  };
-
-  // Telefon: przesunięcie w bok = następny/poprzedni, przeciągnięcie w dół = zamknięcie
-  const onTouchStart = (e) => {
-    const { clientX, clientY } = e.touches[0];
-    touchRef.current = { x: clientX, y: clientY, dy: 0, vertical: null };
-  };
-  const onTouchMove = (e) => {
-    const touch = touchRef.current;
-    if (!touch || closingRef.current) return;
-    const dx = e.touches[0].clientX - touch.x;
-    const dy = e.touches[0].clientY - touch.y;
-    if (touch.vertical === null && Math.abs(dx) + Math.abs(dy) > 10) touch.vertical = Math.abs(dy) > Math.abs(dx);
-    if (!touch.vertical) return;
-    touch.dy = Math.max(0, dy);
-    frameRef.current.style.transform = `translate(0, ${touch.dy}px) scale(${1 - Math.min(touch.dy, 400) / 1600})`;
-    backdropRef.current.style.opacity = `${1 - Math.min(touch.dy / 400, 0.6)}`;
-  };
-  const onTouchEnd = (e) => {
-    const touch = touchRef.current;
-    touchRef.current = null;
-    if (!touch) return;
-    if (touch.vertical) {
-      if (touch.dy > 110) return close();
-      // za mało – obrazek wraca na miejsce
-      const el = frameRef.current;
-      const from = el.style.transform;
-      el.style.transform = '';
-      backdropRef.current.style.opacity = '';
-      if (from) el.animate([{ transform: from }, { transform: 'none' }], { duration: 500, easing: SPRING });
+    const r = row.current;
+    const g = r.drag;
+    if (!g || e.pointerId !== g.id || !r.ready) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (!g.axis) {
+      if (Math.hypot(dx, dy) < 6) return;
+      const down = Math.abs(dy) > Math.abs(dx);
+      if (geo.current.vertical) g.axis = down ? 'row' : 'none';
+      else g.axis = down && e.pointerType !== 'mouse' ? 'pull' : 'row';
+      stageRef.current.setPointerCapture(e.pointerId);
+      Object.assign(g, { x: e.clientX, y: e.clientY });
       return;
     }
-    const dx = e.changedTouches[0].clientX - touch.x;
-    if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+    const dt = Math.max(1, e.timeStamp - g.at) / 1000;
+    if (g.axis === 'row') {
+      const { step, vertical } = geo.current;
+      r.pos = g.pos - (vertical ? dy : dx) / step;
+      if (!reduced) r.speed = r.speed * 0.5 - ((vertical ? e.clientY - g.lastY : e.clientX - g.lastX) / step / dt) * 0.5;
+      setIndex(Math.round(r.pos));
+    } else if (g.axis === 'pull') {
+      r.pull = dy > 0 ? dy : dy * 0.2;
+      r.pullSpeed = r.pullSpeed * 0.5 + ((e.clientY - g.lastY) / dt) * 0.5;
+    }
+    Object.assign(g, { lastX: e.clientX, lastY: e.clientY, at: e.timeStamp });
+    place();
+  };
+  const onPointerUp = (e) => {
+    const r = row.current;
+    const g = r.drag;
+    if (!g || e.pointerId !== g.id) return;
+    r.drag = null;
+    const cancelled = e.type === 'pointercancel';
+    if (e.timeStamp - g.at > 90) Object.assign(r, { speed: 0, pullSpeed: 0 }); // palec zatrzymał się przed puszczeniem
+    if (g.axis === 'pull') {
+      if (!cancelled && (r.pull > 110 || (r.pull > 30 && r.pullSpeed > 700))) return dismiss();
+      return run();
+    }
+    if (g.axis === 'row') {
+      // Wystarczy przesunąć o 15% szerokości (albo szybko machnąć), żeby przejść dalej
+      const moved = r.pos - g.pos + r.speed * 0.18;
+      const steps = Math.abs(moved) < 0.15 ? 0 : clamp(Math.round(Math.abs(moved)), 1, 3);
+      return goTo(Math.round(g.pos) + Math.sign(moved) * steps);
+    }
+    if (cancelled || g.axis) return run();
+    if (g.slide === undefined) return r.ready ? dismiss() : undefined; // drugie kliknięcie dwukliku nie zamyka
+    goTo(Number(g.slide));
   };
 
-  const stop = (e) => e.stopPropagation();
-  const fade = cn('transition-opacity duration-500', shown ? 'opacity-100 delay-150' : 'opacity-0');
+  const appear = shown ? 'translate-y-0 opacity-100 delay-200 duration-500' : 'opacity-0 duration-200';
+  const Previous = size.vertical ? ChevronUp : ChevronLeft;
+  const Next = size.vertical ? ChevronDown : ChevronRight;
+  const round = 'grid place-items-center rounded-full text-paper transition-colors duration-300 hover:text-signal-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal';
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={labelFor(item)} className="fixed inset-0 z-[60]" onClick={close}>
-      <div
-        ref={backdropRef}
-        className={cn('absolute inset-0 bg-ink/90 backdrop-blur-xl transition-opacity duration-500', shown ? 'opacity-100' : 'opacity-0')}
-      />
-
-      <div className="relative flex h-full flex-col">
-        <div className={cn('container-site flex h-16 shrink-0 items-center justify-between text-sm text-paper-dim', fade)}>
-          <span className="flex gap-4">
-            <span className="text-paper">{labelFor(item)}</span>
-            <span className="tabular-nums">{pad(index + 1)} / {items.length}</span>
-          </span>
-          <button onClick={close} aria-label={t.portfolio.close} className="-mr-2 p-2 text-paper hover:text-signal transition-colors">
-            <X size={24} />
-          </button>
-        </div>
-
-        <div className="relative flex flex-1 items-center justify-center">
-          {/* Tryb ambientowy: kolory obrazka rozlewają się w tle, jak na YouTube */}
-          <div
-            aria-hidden="true"
-            style={size}
-            className={cn(
-              'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-1000',
-              landed && shown ? 'opacity-50 dark:opacity-70' : 'opacity-0'
-            )}
-          >
-            {previous && (
-              <img
-                key={`amb-prev-${previous.item.id}-${index}`}
-                src={small(previous.item)}
-                alt=""
-                className="absolute inset-0 h-full w-full scale-110 object-cover blur-[70px] saturate-150 animate-ambient-out"
-              />
-            )}
-            <img
-              key={`amb-${item.id}`}
-              src={small(item)}
-              alt=""
-              className={cn('absolute inset-0 h-full w-full scale-110 object-cover blur-[70px] saturate-150', previous && 'animate-ambient-in')}
-            />
-          </div>
-
-          <div
-            ref={frameRef}
-            onClick={stop}
-            onPointerMove={onPointerMove}
-            onPointerLeave={onPointerLeave}
-            onTouchStart={onTouchStart}
-            onTouchMove={onTouchMove}
-            onTouchEnd={onTouchEnd}
-            style={{ ...size, transformOrigin: 'center' }}
-            className="relative touch-pan-x"
-          >
-            <div
-              ref={tiltRef}
-              className="relative h-full w-full overflow-hidden rounded-lg bg-ink-900 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out will-change-transform"
-            >
-              {previous && (
-                <Picture
-                  key={`prev-${previous.item.id}-${index}`}
-                  item={previous.item}
-                  alt=""
-                  className={cn('absolute inset-0 h-full w-full object-cover', dir > 0 ? 'animate-swap-out-next' : 'animate-swap-out-prev')}
-                />
-              )}
-              <Picture
-                key={item.id}
-                item={item}
-                alt={altFor(item)}
-                className={cn(
-                  'absolute inset-0 h-full w-full object-cover',
-                  dir > 0 && 'animate-swap-in-next',
-                  dir < 0 && 'animate-swap-in-prev'
-                )}
-              />
-              {/* odbicie światła przy przechyle */}
-              <div ref={glareRef} className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-300" />
-            </div>
-          </div>
-        </div>
-
-        {/* PASEK MINIATUR */}
-        <div
-          ref={stripRef}
-          onClick={stop}
-          className={cn('relative h-[88px] md:h-28 shrink-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', fade)}
-        >
-          <div className="flex h-full w-max items-center gap-2 px-[50vw]">
-            {items.map((it, i) => (
-              <button
-                key={it.id}
-                data-strip={i}
-                onClick={() => goTo(i)}
-                aria-label={`${labelFor(it)} ${i + 1}`}
-                className={cn(
-                  'h-11 md:h-14 aspect-video shrink-0 overflow-hidden rounded-[5px] transition duration-300',
-                  i === index
-                    ? 'opacity-100 ring-2 ring-signal ring-offset-2 ring-offset-ink scale-110'
-                    : 'opacity-35 hover:opacity-80'
-                )}
-              >
-                <img src={small(it)} alt="" loading="lazy" className="h-full w-full object-cover" />
-              </button>
-            ))}
-          </div>
-        </div>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t.portfolio.title} tabIndex={-1} className="fixed inset-0 z-[60] overflow-hidden outline-none">
+      {/* To samo tło, co na stronie: treść znika, a zostaje tylko siatka i miniatury */}
+      <div ref={veilRef} className={cn('absolute inset-0 isolate bg-[var(--page)] transition-opacity', shown ? 'opacity-100 duration-500' : 'opacity-0 duration-[420ms]')}>
+        <Backdrop />
       </div>
 
-      {[-1, 1].map((d) => (
-        <button
-          key={d}
-          onClick={(e) => {
-            stop(e);
-            move(d);
-          }}
-          aria-label={d < 0 ? t.portfolio.prev : t.portfolio.next}
-          className={cn(
-            'absolute top-1/2 -translate-y-1/2 grid h-12 w-12 place-items-center rounded-full border border-ink-700 bg-ink/80 text-paper backdrop-blur hover:border-paper hover:bg-paper hover:text-ink',
-            d < 0 ? 'left-2 md:left-6' : 'right-2 md:right-6',
-            'transition-[opacity,background-color,color,border-color] duration-500',
-            shown ? 'opacity-100' : 'opacity-0'
-          )}
-        >
-          {d < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
-        </button>
-      ))}
+      <div
+        ref={stageRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        className="absolute inset-0 isolate cursor-grab touch-pinch-zoom select-none active:cursor-grabbing"
+      >
+        {Array.from({ length: size.sides * 2 + 1 }, (_, i) => index - size.sides + i).map((v) => (
+          <Slide
+            key={v}
+            v={v}
+            item={itemAt(v)}
+            alt={altFor(itemAt(v))}
+            size={size}
+            current={v === index}
+            near={Math.abs(v - index) <= 1}
+            hd={v === index || (landed && Math.abs(v - index) === 1)}
+            shown={shown}
+            slides={slides}
+          />
+        ))}
+      </div>
+
+      <button
+        onClick={dismiss}
+        aria-label={t.portfolio.close}
+        className={cn(round, 'absolute right-4 top-4 h-12 w-12 bg-ink-900 shadow-soft transition-[opacity,color] md:right-6 md:top-6', appear)}
+      >
+        <X size={22} />
+      </button>
+
+      <div className={cn('pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center transition-[opacity,transform] ease-out md:bottom-8', appear, !shown && 'translate-y-3')}>
+        <div className="pointer-events-auto flex items-center rounded-full bg-ink-900 p-1.5 shadow-card">
+          <button onClick={() => move(-1)} aria-label={t.portfolio.prev} className={cn(round, 'h-11 w-11 hover:bg-ink-800')}>
+            <Previous size={21} />
+          </button>
+          <p aria-live="polite" className="min-w-[132px] whitespace-nowrap px-1 text-center text-[15px] font-semibold tracking-[-0.01em]">
+            {labelFor(item)}
+          </p>
+          <button onClick={() => move(1)} aria-label={t.portfolio.next} className={cn(round, 'h-11 w-11 hover:bg-ink-800')}>
+            <Next size={21} />
+          </button>
+        </div>
+      </div>
     </div>,
     document.body
   );

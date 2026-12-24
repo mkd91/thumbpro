@@ -1,6 +1,6 @@
 # thumbpro.es
 
-Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego. Hecha con React, Vite y Tailwind.
+Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego, otra por creador y un simulador de miniaturas. Hecha con React, Vite y Tailwind.
 
 ## Publicar
 
@@ -12,8 +12,17 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | --- | --- |
 | Textos de la web en los tres idiomas | `src/data/translations.js` |
 | Páginas de cada juego: textos, dirección y preguntas | `src/data/games.js` |
-| Casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
+| Carpetas y páginas de creadores, casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
+| Simulador: textos y preguntas | `src/data/simulator.js` |
+| Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
+| Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
+| Degradado de la cabecera y del contacto | `--dawn-a` (arriba) y `--dawn-b` (abajo), al principio de `src/index.css` |
+| Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
+| Antes y después | `src/sections/BeforeAfter.jsx` |
+| Redes sociales del pie | `social`, en `src/data/data.js` |
+| Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
+| Carpeta de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |
@@ -27,7 +36,35 @@ Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la origina
 - `valorant-53-960.webp`, calidad 76
 - `valorant-53-1600.avif`, calidad 58 (la que se ve al ampliar)
 
-Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante.
+Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante. La web no enseña cuántas hay de cada juego.
+
+## Añadir un antes y después
+
+Las dos imágenes tienen que tener el mismo encuadre. Se guardan en `public/antes-despues`, en 1920×1080, 1200×675 y 640×360 (calidad 78):
+
+- `4-antes-1920.webp`, `4-antes-1200.webp` y `4-antes-640.webp`
+- `4-despues-1920.webp`, `4-despues-1200.webp`, `4-despues-640.webp` y además `4-despues-320.webp` para elegirla debajo
+
+Después se añade `'4'` a `beforeAfter`, dentro de `src/data/data.js`. El orden de esa lista es el de la web.
+
+## Añadir vídeos a un creador
+
+En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del enlace de YouTube (`videoId`), el título y las visitas. Las visitas se actualizan solas; las que se escriben ahí son por si YouTube no responde.
+
+- Si la miniatura está en el portfolio, `img` es su nombre (`/miniaturas/valorant-07`) y hace falta también el tamaño `-1600.webp`.
+- Sin `img`, la web enseña la miniatura que tiene YouTube.
+- Las tres primeras son las que asoman por la carpeta, y la primera sale a todo el ancho en la página del creador.
+- `more` son las demás miniaturas del portfolio hechas para ese canal, que salen debajo sin visitas.
+- `made` es cuántas miniaturas se han hecho para él (por ejemplo, `1200` se ve como «+1.200 miniaturas»). Con `null` no sale nada.
+- `quote` es una frase de su opinión. Si no hay, no sale ninguna.
+
+Los casos de las páginas de juego salen de `channels` y pueden tener tres o cuatro vídeos.
+
+Un creador nuevo necesita además su canal en `channels` o en `clients`, un logo en `public/canales` y su imagen para compartir en `public/og`.
+
+## Simulador de miniaturas
+
+Está en `/simulador-miniaturas`, `/en/thumbnail-simulator` y `/pl/symulator-miniatur`. La imagen no se sube a ningún sitio: se abre en el navegador de quien la prueba. Los tamaños están medidos en YouTube el 24/12/2026; si YouTube los cambia, se corrigen en `src/simulator/data.js` y `src/simulator/views.jsx`.
 
 ## Llamadas de 15 minutos
 

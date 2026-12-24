@@ -31,6 +31,11 @@ const compact = (n, language, thousandDecimals) => {
   return String(n);
 };
 
+// Pełna liczba, zapisana jak w danym języku: 1200 -> "1.200", "1,200" i "1200" (po polsku odstęp dopiero od pięciu cyfr)
+const GROUP = { es: '.', en: ',', pl: '\u00a0' };
+export const formatWhole = (n, language) =>
+  language === 'pl' && n < 1e4 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, GROUP[language]);
+
 // Wyświetlenia: 636 300 -> "636 K"
 export const formatViews = (n, language) => compact(n, language, n < 1e4 ? 1 : 0);
 // Subskrypcje: 89 900 -> "89,9 K"

@@ -1,5 +1,3 @@
-import { miniatur } from '../lib/plural';
-
 // Strony gier: adresy, nagłówki, opisy dla Google i pytania w trzech językach.
 // Klucze muszą zgadzać się z `galleries` i `channels` w data.js. Kolejność = kolejność w menu na stronie.
 // `title` to dwie części nagłówka, `highlight` trafia na pomarańczowe tło (jak "click" na stronie głównej).
@@ -11,13 +9,12 @@ export const games = {
     es: {
       title: ["Miniaturas", "de"],
       highlight: "Valorant",
-      desc: "Radiantes contra bronces, guías, cheaters y retos con streamers. Las hago para Black Valorant en Español y StarWraith, entre otros.",
-      gallery: (n) => `${n} miniaturas de Valorant`,
+      desc: "Radiantes contra bronces, guías, cheaters y retos con streamers.",
       link: "Miniaturas de Valorant",
       alt: "Miniatura de YouTube de Valorant",
       meta: {
         title: "Miniaturas de Valorant para YouTube | ThumbPro+",
-        description: "Miniaturas de Valorant para YouTube, como las de Black Valorant en Español: 2,3 M de visualizaciones en 3 vídeos. Entrega en 24–48 h. 5 por 150 €.",
+        description: "Miniaturas de Valorant para YouTube, como las de Black Valorant en Español, con vídeos de hasta 1,2 M de visitas. Entrega en 24–48 h. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura de Valorant?",
       insight: {
@@ -28,13 +25,12 @@ export const games = {
     en: {
       title: ["Thumbnails", "for"],
       highlight: "Valorant",
-      desc: "Radiants vs Bronzes, guides, cheater hunts and streamer challenges. I make them for Black Valorant en Español and StarWraith, among others.",
-      gallery: (n) => `${n} Valorant thumbnails`,
+      desc: "Radiants vs Bronzes, guides, cheater hunts and streamer challenges.",
       link: "Valorant thumbnails",
       alt: "Valorant YouTube thumbnail",
       meta: {
         title: "Valorant Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom Valorant thumbnails for YouTube, like the ones for Black Valorant en Español: 2.3M views across 3 videos. 24–48h delivery. 5 for $175.",
+        description: "Custom Valorant thumbnails for YouTube, like the ones for Black Valorant en Español, with videos up to 1.2M views. 24–48h delivery. 5 for $175.",
       },
       price: "How much does a Valorant thumbnail cost?",
       insight: {
@@ -45,13 +41,12 @@ export const games = {
     pl: {
       title: ["Miniatury", "do"],
       highlight: "Valoranta",
-      desc: "Radianci kontra brązy, poradniki, cheaterzy i wyzwania ze streamerami. Robię je m.in. dla Black Valorant en Español i StarWraith.",
-      gallery: (n) => `${n} ${miniatur(n)} do Valoranta`,
+      desc: "Radianci kontra brązy, poradniki, cheaterzy i wyzwania ze streamerami.",
       link: "Miniatury do Valoranta",
       alt: "Miniatura na YouTube do Valoranta",
       meta: {
         title: "Miniatury do Valoranta na YouTube | ThumbPro+",
-        description: "Miniatury do Valoranta na YouTube, takie jak dla Black Valorant en Español: 2,3 mln wyświetleń w 3 filmach. Realizacja w 24–48 h. 5 za 650 zł.",
+        description: "Miniatury do Valoranta na YouTube, takie jak dla Black Valorant en Español (do 1,2 mln wyświetleń). Realizacja w 24–48 h. 5 za 650 zł.",
       },
       price: "Ile kosztuje miniatura do Valoranta?",
       insight: {
@@ -67,13 +62,12 @@ export const games = {
     es: {
       title: ["Miniaturas", "de"],
       highlight: "Overwatch 2",
-      desc: "Tier lists, guías de héroes, parches y cheaters. Las hago para Toniki, entre otros.",
-      gallery: (n) => `${n} miniaturas de Overwatch 2`,
+      desc: "Tier lists, guías de héroes, parches y cheaters.",
       link: "Miniaturas de Overwatch 2",
       alt: "Miniatura de YouTube de Overwatch 2",
       meta: {
         title: "Miniaturas de Overwatch 2 para YouTube | ThumbPro+",
-        description: "Miniaturas de Overwatch 2 para YouTube, como las de Toniki: 1 M de visualizaciones en 3 vídeos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+        description: "Miniaturas de Overwatch 2 para YouTube, como las de Toniki, con vídeos de hasta 554 K visitas. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura de Overwatch 2?",
       insight: {
@@ -84,13 +78,12 @@ export const games = {
     en: {
       title: ["Thumbnails", "for"],
       highlight: "Overwatch 2",
-      desc: "Tier lists, hero guides, patches and cheaters. I make them for Toniki, among others.",
-      gallery: (n) => `${n} Overwatch 2 thumbnails`,
+      desc: "Tier lists, hero guides, patches and cheaters.",
       link: "Overwatch 2 thumbnails",
       alt: "Overwatch 2 YouTube thumbnail",
       meta: {
         title: "Overwatch 2 Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom Overwatch 2 thumbnails for YouTube, like the ones for Toniki: 1M views across 3 videos. 24–48h delivery, revisions included. 5 for $175.",
+        description: "Custom Overwatch 2 thumbnails for YouTube, like the ones for Toniki, with videos up to 554K views. 24–48h delivery, revisions included. 5 for $175.",
       },
       price: "How much does an Overwatch 2 thumbnail cost?",
       insight: {
@@ -101,13 +94,12 @@ export const games = {
     pl: {
       title: ["Miniatury", "do"],
       highlight: "Overwatcha 2",
-      desc: "Tier listy, poradniki do bohaterów, patche i cheaterzy. Robię je m.in. dla Tonikiego.",
-      gallery: (n) => `${n} ${miniatur(n)} do Overwatcha 2`,
+      desc: "Tier listy, poradniki do bohaterów, patche i cheaterzy.",
       link: "Miniatury do Overwatcha 2",
       alt: "Miniatura na YouTube do Overwatcha 2",
       meta: {
         title: "Miniatury do Overwatcha 2 na YouTube | ThumbPro+",
-        description: "Miniatury do Overwatcha 2 na YouTube, takie jak dla Tonikiego: 1 mln wyświetleń w 3 filmach. Realizacja w 24–48 h, poprawki w cenie. 5 za 650 zł.",
+        description: "Miniatury do Overwatcha 2 na YouTube, takie jak dla Tonikiego (do 554 tys. wyświetleń). Realizacja w 24–48 h, poprawki w cenie. 5 za 650 zł.",
       },
       price: "Ile kosztuje miniatura do Overwatcha 2?",
       insight: {
@@ -123,13 +115,12 @@ export const games = {
     es: {
       title: ["Miniaturas", "de"],
       highlight: "Marvel Rivals",
-      desc: "Héroes nuevos, tier lists, pases de batalla y subidas a Celestial. Las hago para Toniki Marvel Rivals.",
-      gallery: (n) => `${n} miniaturas de Marvel Rivals`,
+      desc: "Héroes nuevos, tier lists, pases de batalla y subidas a Celestial.",
       link: "Miniaturas de Marvel Rivals",
       alt: "Miniatura de YouTube de Marvel Rivals",
       meta: {
         title: "Miniaturas de Marvel Rivals para YouTube | ThumbPro+",
-        description: "Miniaturas de Marvel Rivals para YouTube, como las de Toniki: 610 K visualizaciones en 3 vídeos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+        description: "Miniaturas de Marvel Rivals para YouTube, como las de Toniki, con vídeos de hasta 349 K visitas. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura de Marvel Rivals?",
       insight: {
@@ -140,13 +131,12 @@ export const games = {
     en: {
       title: ["Thumbnails", "for"],
       highlight: "Marvel Rivals",
-      desc: "New heroes, tier lists, battle passes and climbs to Celestial. I make them for Toniki Marvel Rivals.",
-      gallery: (n) => `${n} Marvel Rivals thumbnails`,
+      desc: "New heroes, tier lists, battle passes and climbs to Celestial.",
       link: "Marvel Rivals thumbnails",
       alt: "Marvel Rivals YouTube thumbnail",
       meta: {
         title: "Marvel Rivals Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom Marvel Rivals thumbnails for YouTube, like the ones for Toniki: 610K views across 3 videos. 24–48h delivery, revisions included. 5 for $175.",
+        description: "Custom Marvel Rivals thumbnails for YouTube, like the ones for Toniki, with videos up to 349K views. 24–48h delivery, revisions included. 5 for $175.",
       },
       price: "How much does a Marvel Rivals thumbnail cost?",
       insight: {
@@ -157,19 +147,59 @@ export const games = {
     pl: {
       title: ["Miniatury", "do"],
       highlight: "Marvel Rivals",
-      desc: "Nowi bohaterowie, tier listy, karnety bojowe i droga do Celestiala. Robię je dla Toniki Marvel Rivals.",
-      gallery: (n) => `${n} ${miniatur(n)} do Marvel Rivals`,
+      desc: "Nowi bohaterowie, tier listy, karnety bojowe i droga do Celestiala.",
       link: "Miniatury do Marvel Rivals",
       alt: "Miniatura na YouTube do Marvel Rivals",
       meta: {
         title: "Miniatury do Marvel Rivals na YouTube | ThumbPro+",
-        description: "Miniatury do Marvel Rivals na YouTube, takie jak dla Tonikiego: 610 tys. wyświetleń w 3 filmach. Realizacja w 24–48 h. 5 za 650 zł.",
+        description: "Miniatury do Marvel Rivals na YouTube, takie jak dla Tonikiego (do 349 tys. wyświetleń). Realizacja w 24–48 h. 5 za 650 zł.",
       },
       price: "Ile kosztuje miniatura do Marvel Rivals?",
       insight: {
         q: "Co łączy te, które poszły najlepiej?",
         a: "Na wszystkich trzech jest twarz Tonikiego, za każdym razem inaczej: przedstawia 33 bohaterów, zmienia się w Nightcrawlera i pokazuje notes.",
       },
+    },
+  },
+
+  deadlock: {
+    name: { es: "Deadlock", en: "Deadlock", pl: "Deadlock" },
+    slug: { es: "miniaturas-deadlock", en: "deadlock-thumbnails", pl: "miniatury-deadlock" },
+    es: {
+      title: ["Miniaturas", "de"],
+      highlight: "Deadlock",
+      desc: "Tier lists, guías para empezar, parches y coaching.",
+      link: "Miniaturas de Deadlock",
+      alt: "Miniatura de YouTube de Deadlock",
+      meta: {
+        title: "Miniaturas de Deadlock para YouTube | ThumbPro+",
+        description: "Miniaturas de Deadlock para YouTube: tier lists, guías para empezar, parches y coaching. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+      },
+      price: "¿Cuánto cuesta una miniatura de Deadlock?",
+    },
+    en: {
+      title: ["Thumbnails", "for"],
+      highlight: "Deadlock",
+      desc: "Tier lists, beginner guides, patches and coaching.",
+      link: "Deadlock thumbnails",
+      alt: "Deadlock YouTube thumbnail",
+      meta: {
+        title: "Deadlock Thumbnail Designer for YouTube | ThumbPro+",
+        description: "Custom Deadlock thumbnails for YouTube: tier lists, beginner guides, patches and coaching. 24–48h delivery, revisions included. 5 thumbnails for $175.",
+      },
+      price: "How much does a Deadlock thumbnail cost?",
+    },
+    pl: {
+      title: ["Miniatury", "do"],
+      highlight: "Deadlocka",
+      desc: "Tier listy, poradniki dla początkujących, patche i coaching.",
+      link: "Miniatury do Deadlocka",
+      alt: "Miniatura na YouTube do Deadlocka",
+      meta: {
+        title: "Miniatury do Deadlocka na YouTube | ThumbPro+",
+        description: "Miniatury do Deadlocka na YouTube: tier listy, poradniki dla początkujących, patche i coaching. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
+      },
+      price: "Ile kosztuje miniatura do Deadlocka?",
     },
   },
 
@@ -180,7 +210,6 @@ export const games = {
       title: ["Miniaturas", "de"],
       highlight: "CS2",
       desc: "Aperturas de cajas, skins y jugadas de pros.",
-      gallery: (n) => `${n} miniaturas de CS2`,
       link: "Miniaturas de CS2",
       alt: "Miniatura de YouTube de CS2",
       meta: {
@@ -193,7 +222,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "CS2",
       desc: "Case openings, skins and pro plays.",
-      gallery: (n) => `${n} CS2 thumbnails`,
       link: "CS2 thumbnails",
       alt: "CS2 YouTube thumbnail",
       meta: {
@@ -206,7 +234,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "CS2",
       desc: "Otwieranie skrzynek, skiny i akcje zawodowców.",
-      gallery: (n) => `${n} ${miniatur(n)} do CS2`,
       link: "Miniatury do CS2",
       alt: "Miniatura na YouTube do CS2",
       meta: {
@@ -224,7 +251,6 @@ export const games = {
       title: ["Miniaturas", "para"],
       highlight: "vlogs",
       desc: "Viajes, comida, eventos y retos, a partir de tus fotos.",
-      gallery: (n) => `${n} miniaturas de vlogs`,
       link: "Miniaturas para vlogs",
       alt: "Miniatura de YouTube para un vlog",
       meta: {
@@ -237,7 +263,6 @@ export const games = {
       title: ["Thumbnails", "for"],
       highlight: "vlogs",
       desc: "Travel, food, events and challenges, built from your photos.",
-      gallery: (n) => `${n} vlog thumbnails`,
       link: "Vlog thumbnails",
       alt: "Vlog YouTube thumbnail",
       meta: {
@@ -250,7 +275,6 @@ export const games = {
       title: ["Miniatury", "do"],
       highlight: "vlogów",
       desc: "Podróże, jedzenie, wydarzenia i wyzwania, na podstawie Twoich zdjęć.",
-      gallery: (n) => `${n} ${miniatur(n)} do vlogów`,
       link: "Miniatury do vlogów",
       alt: "Miniatura na YouTube do vloga",
       meta: {

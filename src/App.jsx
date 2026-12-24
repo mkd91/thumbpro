@@ -1,23 +1,34 @@
 import React, { useEffect } from 'react';
+import Backdrop from './components/Backdrop';
 import Navbar from './components/Navbar';
 import Footer from './sections/Footer';
+import CreatorPage from './pages/CreatorPage';
 import GamePage from './pages/GamePage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
+import SimulatorPage from './pages/SimulatorPage';
 import { useLanguage } from './context/LanguageContext';
-import { initReveal, initSmoothScroll } from './lib/motion';
+import { initReveal, initSmoothAnchors } from './lib/motion';
 
 function App() {
-  const { game, notFound } = useLanguage();
+  const { game, creator, simulator, notFound } = useLanguage();
 
-  useEffect(() => initSmoothScroll(), []);
+  useEffect(() => initSmoothAnchors(), []);
   useEffect(() => initReveal(), []);
+
+  const page = () => {
+    if (notFound) return <NotFoundPage />;
+    if (creator) return <CreatorPage creator={creator} />;
+    if (simulator) return <SimulatorPage />;
+    return game ? <GamePage game={game} /> : <HomePage />;
+  };
 
   return (
     <>
+      <Backdrop />
       <Navbar />
       <main>
-        {notFound ? <NotFoundPage /> : game ? <GamePage game={game} /> : <HomePage />}
+        {page()}
       </main>
       <Footer />
     </>

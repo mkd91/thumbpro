@@ -18,8 +18,8 @@ const Choice = ({ checked, onChange, label, className, children }) => (
     <input type="checkbox" checked={checked} onChange={onChange} aria-label={label} className="peer sr-only" />
     <span
       className={cn(
-        "flex h-full items-center justify-center rounded-lg border border-ink-700 bg-ink text-center text-paper-dim transition-colors",
-        "hover:border-paper-mute peer-checked:border-signal peer-checked:bg-signal peer-checked:text-night",
+        "flex h-full items-center justify-center rounded-[14px] bg-ink-800 text-center text-paper-dim transition duration-300 ease-out",
+        "hover:text-paper peer-checked:gloss",
         "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal",
         className
       )}
@@ -43,7 +43,7 @@ const CallFields = ({ value, onChange }) => {
   return (
     <>
       <fieldset>
-        <legend className="mb-2 text-sm text-paper-dim">{c.days}</legend>
+        <legend className="mb-2 text-sm font-medium text-paper">{c.days}</legend>
         <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
           {days.map((day) => {
             const key = day.toDateString();
@@ -64,8 +64,8 @@ const CallFields = ({ value, onChange }) => {
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-sm text-paper-dim">
-          {c.time} <span className="text-paper-mute">({c.localTime})</span>
+        <legend className="mb-2 text-sm font-medium text-paper">
+          {c.time} <span className="font-normal text-paper-mute">({c.localTime})</span>
         </legend>
         <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {c.slots.map((slot, i) => (

@@ -7,12 +7,12 @@ export default {
   ],
   theme: {
     extend: {
-      // Kolory z motywu (zmienne CSS w index.css) – same przełączają się między trybem ciemnym i jasnym
+      // Kolory z motywu (zmienne CSS w index.css) – same przełączają się między trybem jasnym i ciemnym
       colors: {
         ink: {
           DEFAULT: "rgb(var(--ink) / <alpha-value>)",         // tło
           900: "rgb(var(--ink-900) / <alpha-value>)",         // karty / panele
-          800: "rgb(var(--ink-800) / <alpha-value>)",
+          800: "rgb(var(--ink-800) / <alpha-value>)",         // pola, wypełnienia
           700: "rgb(var(--ink-700) / <alpha-value>)",         // linie
         },
         paper: {
@@ -20,45 +20,52 @@ export default {
           dim: "rgb(var(--paper-dim) / <alpha-value>)",       // tekst pomocniczy
           mute: "rgb(var(--paper-mute) / <alpha-value>)",
         },
-        signal: "rgb(var(--signal) / <alpha-value>)",        // jedyny kolor akcentu
-        night: "#0c0c0b",                                     // stały ciemny (tekst na pomarańczowym)
+        signal: {
+          DEFAULT: "rgb(var(--signal) / <alpha-value>)",      // jedyny kolor akcentu
+          ink: "rgb(var(--signal-ink) / <alpha-value>)",      // ten sam akcent jako mały tekst
+          soft: "rgb(var(--signal-soft) / <alpha-value>)",    // jasne tło pigułek
+        },
+        night: "#1a0d05",                                     // stały ciemny (tekst na pomarańczowym)
       },
       fontFamily: {
         sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
-        hand: ['"Gochi Hand"', 'cursive'],
       },
       maxWidth: {
-        site: "1320px",
+        site: "1200px",
+      },
+      boxShadow: {
+        soft: "var(--shadow-soft)",
+        card: "var(--shadow-card)",
+        thumb: "var(--shadow-thumb)",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.2, 0.8, 0.2, 1)",
       },
       keyframes: {
-        // Kolumny ściany miniatur (lista zdublowana -> przesunięcie o połowę)
-        column: {
-          from: { transform: 'translateY(0)' },
-          to: { transform: 'translateY(-50%)' },
-        },
-        // Wjazd słów nagłówka spod maski
-        rise: {
-          from: { transform: 'translateY(105%)' },
-          to: { transform: 'translateY(0)' },
+        // Słowa w nagłówku strony (reszta nagłówków: .reveal-words w index.css)
+        'word-in': {
+          from: { opacity: '0', filter: 'blur(12px)', transform: 'translate3d(0, 0.35em, 0)' },
+          to: { opacity: '1', filter: 'blur(0)', transform: 'none' },
         },
         fade: {
-          from: { opacity: '0', transform: 'translateY(12px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
+          from: { opacity: '0', transform: 'translate3d(0, 14px, 0)' },
+          to: { opacity: '1', transform: 'none' },
         },
-        // Kursor "klikający" w wyróżnione słowo
-        click: {
-          '0%, 55%, 100%': { transform: 'translate(0, 0) scale(1)' },
-          '62%': { transform: 'translate(-2px, -2px) scale(0.86)' },
-          '70%': { transform: 'translate(0, 0) scale(1)' },
+        // Wyróżnione słowo: wskakuje, a po chwili "klika" je kursor
+        pop: {
+          from: { opacity: '0', transform: 'rotate(-9deg) scale(0.7)' },
+          '60%': { opacity: '1', transform: 'rotate(-0.5deg) scale(1.05)' },
+          to: { opacity: '1', transform: 'rotate(-2deg) scale(1)' },
         },
-        ripple: {
-          '0%, 58%': { transform: 'scale(0.2)', opacity: '0' },
-          '62%': { opacity: '0.9' },
-          '100%': { transform: 'scale(2.6)', opacity: '0' },
+        press: {
+          '0%, 100%': { transform: 'scale(1)' },
+          '45%': { transform: 'scale(0.95)' },
         },
-        bob: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(6px)' },
+        'cursor-in': {
+          from: { opacity: '0', transform: 'translate3d(1.1em, 0.9em, 0)' },
+          '72%': { opacity: '1', transform: 'none' },
+          '84%': { transform: 'scale(0.84)' },
+          to: { opacity: '1', transform: 'none' },
         },
         // Przełączanie obrazków w podglądzie
         'swap-in-next': {
@@ -80,12 +87,11 @@ export default {
         'ambient-out': { from: { opacity: '1' }, to: { opacity: '0' } },
       },
       animation: {
-        column: 'column 60s linear infinite',
-        rise: 'rise 1s cubic-bezier(0.2, 0.9, 0.1, 1) both',
-        fade: 'fade 0.9s cubic-bezier(0.2, 0.9, 0.1, 1) both',
-        click: 'click 2.8s ease-in-out infinite',
-        ripple: 'ripple 2.8s ease-out infinite',
-        bob: 'bob 2s ease-in-out infinite',
+        'word-in': 'word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both',
+        fade: 'fade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both',
+        pop: 'pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both',
+        press: 'press 0.32s ease-in-out both',
+        'cursor-in': 'cursor-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both',
         'swap-in-next': 'swap-in-next 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
         'swap-in-prev': 'swap-in-prev 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
         'swap-out-next': 'swap-out-next 0.45s ease both',

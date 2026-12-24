@@ -1,7 +1,9 @@
-import { channels, galleries, homeSelection } from './data';
+import { beforeAfter, channels, creatorVideos, creators, galleries, homeSelection } from './data';
 import { games } from './games';
 import { pageMeta } from './meta';
+import { simulator } from './simulator';
 import { LANGUAGES, translations } from './translations';
+import { VIDEO_WIDTHS } from '../lib/images';
 import { ROUTES, pathFor } from '../lib/routes';
 
 // --- USTAWIENIA SEO ---
@@ -20,7 +22,7 @@ const LOCALES = {
 const DEFAULT_LANGUAGE = 'en';
 
 const absolute = (path) => SITE_URL + encodeURI(path);
-const pageUrl = (language, game) => absolute(pathFor(language, game));
+const pageUrl = (language, page) => absolute(pathFor(language, page));
 const escape = (text) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -30,20 +32,23 @@ const offer = (plan, language, game) => {
   return {
     '@type': 'Offer',
     name: plan.title,
-    description: `${plan.desc} ${plan.features.join(', ')}.`,
-    url: `${pageUrl(language, game)}#precios`,
+    description: `${plan.features.join(', ').replace(/\u2060/g, '')}.`,
+    url: `${pageUrl(language, { game })}#precios`,
     ...(plan.monthly
       ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency, unitCode: 'MON' } }
       : { price, priceCurrency }),
   };
 };
 
-const structuredData = ({ language, game }) => {
+const structuredData = (route) => {
+  const { language, game, creator, simulator: isTool } = route;
   const t = translations[language];
-  const { description } = pageMeta({ language, game });
+  const tool = isTool && simulator[language];
+  const { description } = pageMeta(route);
   const organization = `${SITE_URL}/#organization`;
-  const url = pageUrl(language, game);
+  const url = pageUrl(language, route);
   const service = game ? games[game][language].link : t.meta.service;
+  const client = creators.find((c) => c.id === creator)?.client;
 
   return {
     '@context': 'https://schema.org',
@@ -65,23 +70,47 @@ const structuredData = ({ language, game }) => {
         inLanguage: LANGUAGES.map((l) => l.code),
         publisher: { '@id': organization },
       },
-      {
-        '@type': 'Service',
-        name: service,
-        serviceType: t.meta.service,
-        description,
-        url,
-        provider: { '@id': organization },
-        areaServed: ['ES', 'US', 'GB', 'PL'].map((name) => ({ '@type': 'Country', name })),
-        offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], language, game)),
-      },
-      ...(game
+      client
+        ? {
+            '@type': 'CollectionPage',
+            name: `${t.creators.heading} ${client.name}`,
+            description,
+            url,
+            inLanguage: language,
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            creator: { '@id': organization },
+            about: { '@type': 'Organization', name: client.name, url: client.url },
+          }
+        : tool
+          ? {
+              '@type': 'WebApplication',
+              name: tool.title,
+              description,
+              url,
+              inLanguage: language,
+              applicationCategory: 'DesignApplication',
+              operatingSystem: 'Any',
+              isAccessibleForFree: true,
+              offers: { '@type': 'Offer', price: 0, priceCurrency: LOCALES[language].currency },
+              provider: { '@id': organization },
+            }
+          : {
+              '@type': 'Service',
+              name: service,
+              serviceType: t.meta.service,
+              description,
+              url,
+              provider: { '@id': organization },
+              areaServed: ['ES', 'US', 'GB', 'PL'].map((name) => ({ '@type': 'Country', name })),
+              offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], language, game)),
+            },
+      ...(game || client || tool
         ? [
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'ThumbPro+', item: pageUrl(language) },
-                { '@type': 'ListItem', position: 2, name: service, item: url },
+                { '@type': 'ListItem', position: 2, name: client?.name ?? tool?.title ?? service, item: url },
               ],
             },
           ]
@@ -91,11 +120,11 @@ const structuredData = ({ language, game }) => {
 };
 
 export const buildHead = (route) => {
-  const { language, game, notFound } = route;
+  const { language, game, creator, simulator: isTool, notFound } = route;
   const { title, description } = pageMeta(route);
   if (notFound) return [`<title>${escape(title)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
 
-  const url = pageUrl(language, game);
+  const url = pageUrl(language, route);
   const others = LANGUAGES.filter((l) => l.code !== language).flatMap((l) => LOCALES[l.code].og);
   const [locale, ...sameLanguage] = LOCALES[language].og;
 
@@ -103,8 +132,8 @@ export const buildHead = (route) => {
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
-    ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.code, game)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LANGUAGE, game)}" />`,
+    ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.code, route)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LANGUAGE, route)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="ThumbPro+" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -113,7 +142,7 @@ export const buildHead = (route) => {
     `<meta property="og:locale" content="${locale}" />`,
     ...[...sameLanguage, ...others].map((l) => `<meta property="og:locale:alternate" content="${l}" />`),
     // Podgląd linku (WhatsApp, Discord, X): /public/og, 1200×630
-    `<meta property="og:image" content="${absolute(`/og/${game ?? 'thumbpro'}.jpg`)}" />`,
+    `<meta property="og:image" content="${absolute(`/og/${game ?? creator ?? (isTool ? 'simulador' : 'thumbpro')}.jpg`)}" />`,
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
@@ -125,22 +154,30 @@ export const buildHead = (route) => {
     .join('\n    ');
 };
 
+// Nasze pliki miniatur z filmów (reszta obrazków jest na YouTube)
+const videoFiles = (videos) =>
+  videos.filter((video) => video.img).map(({ img, widths = VIDEO_WIDTHS }) => `${img}-${widths.at(-1)}.webp`);
+
 // Mapa strony: każda strona gry ze swoją całą galerią (w HTML jest tylko początek)
-const pageImages = (game) => [
-  ...channels
-    .filter((c) => !game || c.game === game)
-    .flatMap((c) => c.videos)
-    .filter((video) => video.img)
-    .map((video) => `${video.img}-1600.webp`),
-  ...(game ? galleries[game] : homeSelection).map((item) => `${item.src}-960.webp`),
-];
+const pageImages = ({ game, creator, simulator: isTool }) => {
+  if (isTool) return [];
+  if (creator) {
+    const page = creators.find((c) => c.id === creator);
+    return [...videoFiles(creatorVideos(page)), ...page.groups.flatMap((group) => group.more).map((item) => `${item.src}-960.webp`)];
+  }
+  return [
+    ...videoFiles(channels.filter((c) => !game || c.game === game).flatMap((c) => c.videos)),
+    ...(game ? galleries[game] : homeSelection).map((item) => `${item.src}-960.webp`),
+    ...(game ? [] : beforeAfter.map((name) => `/antes-despues/${name}-despues-1920.webp`)),
+  ];
+};
 
 export const buildSitemap = (date) => {
-  const urls = ROUTES.map(({ language, game }) => {
-    const images = pageImages(game)
+  const urls = ROUTES.map((route) => {
+    const images = pageImages(route)
       .map((src) => `    <image:image><image:loc>${escape(absolute(src))}</image:loc></image:image>`)
       .join('\n');
-    return `  <url>\n    <loc>${pageUrl(language, game)}</loc>\n    <lastmod>${date}</lastmod>\n${images}\n  </url>`;
+    return `  <url>\n    <loc>${pageUrl(route.language, route)}</loc>\n    <lastmod>${date}</lastmod>\n${images}\n  </url>`;
   }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

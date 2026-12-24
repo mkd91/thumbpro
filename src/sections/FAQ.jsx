@@ -1,57 +1,48 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { Section, cn } from '../components/UI';
+import { Section, SectionTitle, cn } from '../components/UI';
 import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
 
-// Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna
-const FAQ = ({ game }) => {
+// Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna. Symulator ma własne pytania (`questions`).
+const FAQ = ({ game, questions: own }) => {
   const { language, t } = useLanguage();
   const [open, setOpen] = useState(null);
 
   const page = game && games[game][language];
-  const questions = [
+  const questions = own ?? [
     page ? { q: page.price, a: t.faq.price.a } : t.faq.price,
     ...(page?.insight ? [page.insight] : []),
     ...t.faq.questions,
   ];
 
   return (
-    <Section id="faq" className="border-t border-ink-700">
-      <div className="container-site grid gap-12 lg:grid-cols-12">
-        <div data-reveal className="lg:col-span-4">
-          <h2 className="display text-[clamp(2.25rem,4.4vw,3.75rem)]">{t.faq.title}</h2>
-          <p className="mt-6 text-paper-dim">
-            {t.faq.desc}{' '}
-            <a href="#contacto" className="text-paper underline underline-offset-4 decoration-ink-700 hover:decoration-signal">
-              {t.faq.descLink}
-            </a>
-          </p>
-        </div>
+    <Section id="faq">
+      <div className="container-site">
+        <SectionTitle>{t.faq.title}</SectionTitle>
 
-        <ul data-reveal style={{ '--d': '80ms' }} className="border-t border-ink-700 lg:col-span-7 lg:col-start-6">
+        <ul data-reveal className="card mx-auto max-w-[780px] divide-y divide-ink-700/80 px-5 py-1.5 md:px-8 md:py-2">
           {questions.map((item, i) => {
             const isOpen = open === i;
             return (
-              <li key={item.q} className="border-b border-ink-700">
+              <li key={item.q}>
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                  className="group flex w-full items-center justify-between gap-6 rounded-xl py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
                 >
-                  <span className="text-lg md:text-xl font-medium text-paper">{item.q}</span>
-                  <Plus
-                    size={20}
-                    className={cn("shrink-0 text-paper-dim transition-transform duration-300", isOpen && "rotate-45 text-signal")}
-                  />
+                  <span className="text-[16px] font-semibold tracking-[-0.015em] md:text-[17px]">{item.q}</span>
+                  <span
+                    className={cn(
+                      "grid h-8 w-8 shrink-0 place-items-center rounded-full transition duration-300 ease-out",
+                      isOpen ? "gloss" : "bg-signal-soft/[0.16] text-signal-ink group-hover:bg-signal-soft/30"
+                    )}
+                  >
+                    <Plus size={16} strokeWidth={2.5} className={cn("transition-transform duration-300 ease-out", isOpen && "rotate-45")} />
+                  </span>
                 </button>
-                <div
-                  className={cn(
-                    "grid transition-[grid-template-rows] duration-300 ease-out",
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  )}
-                >
-                  <p className="overflow-hidden pr-10 text-paper-dim leading-relaxed">
+                <div className={cn("grid transition-[grid-template-rows] duration-300 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                  <p className="overflow-hidden pr-12 leading-relaxed text-paper-dim">
                     <span className="block pb-6">{item.a}</span>
                   </p>
                 </div>

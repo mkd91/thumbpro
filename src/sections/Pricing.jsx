@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
-import { Section, SectionHeader, SpotlightCard, cn } from '../components/UI';
-import { Note, Scribble } from '../components/Hand';
+import { Check } from 'lucide-react';
+import { Roll, Section, SectionTitle, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 import { scrollToId } from '../lib/motion';
 
@@ -20,71 +19,46 @@ const Pricing = () => {
   };
 
   return (
-    <Section id="precios" className="border-t border-ink-700">
+    <Section id="precios">
       <div className="container-site">
-        <SectionHeader title={t.services.title} desc={t.services.desc} className="xl:mb-28" />
+        <SectionTitle>{t.services.title}</SectionTitle>
 
-        {/* Dopisek nad najczęściej wybieranym planem */}
-        <div className="relative hidden xl:block">
-          <div
-            data-reveal="draw"
-            style={{ '--d': '400ms' }}
-            className="pointer-events-none absolute -top-[5.5rem] left-[calc(25%+3.5rem)] flex items-start gap-1"
-          >
-            <Scribble shape="arrow" className="mt-3 h-16 w-14" />
-            <Note className="-rotate-3">{t.services.note}</Note>
-          </div>
-        </div>
-
-        <div className="grid gap-3 md:gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
           {PLANS.map((key, i) => {
             const plan = t.services[key];
             const popular = key === POPULAR;
 
             return (
-              <div key={key} data-reveal style={{ '--d': `${i * 90}ms` }} className="flex">
-              <SpotlightCard
-                as="article"
-                glow={popular ? 'rgba(255,91,31,0.22)' : undefined}
+              <article
+                key={key}
+                data-reveal
+                {...(popular && { 'data-theme': 'dark' })}
+                style={{ '--d': `${i * 80}ms` }}
                 className={cn(
-                  "flex w-full flex-col rounded-xl p-6 md:p-7 transition-transform duration-500 ease-[cubic-bezier(0.2,0.9,0.1,1)] hover:-translate-y-2",
-                  popular ? "bg-paper text-ink" : "bg-ink-900"
+                  "card flex flex-col p-6",
+                  // Najczęściej wybierany plan jest ciemny
+                  popular && "plan-popular text-paper"
                 )}
               >
-                <div className="flex items-center justify-between gap-3 min-h-[28px]">
-                  <h3 className="text-lg font-semibold">{plan.title}</h3>
+                <div className="flex min-h-[28px] items-center justify-between gap-3">
+                  <h3 className="text-[17px] font-semibold tracking-[-0.015em]">{plan.title}</h3>
                   {popular && (
-                    <span className="-rotate-3 whitespace-nowrap rounded-full bg-signal px-3 py-1 text-xs font-semibold text-night xl:hidden">
-                      {t.services.popular}
-                    </span>
+                    <span className="whitespace-nowrap rounded-full bg-signal-soft/[0.17] px-3 py-1 text-xs font-bold text-signal-ink">{t.services.popular}</span>
                   )}
                 </div>
 
-                <p className={cn("mt-2 text-sm leading-relaxed min-h-[44px]", popular ? "text-ink/65" : "text-paper-dim")}>
-                  {plan.desc}
+                <p className="mt-5 flex items-baseline gap-2">
+                  <span className={cn("title", plan.price.length > 9 ? "text-[30px] !leading-[46px]" : "whitespace-nowrap text-[44px] !leading-[46px]")}>{plan.price}</span>
+                  {plan.monthly && <span className="whitespace-nowrap text-sm text-paper-dim">{t.services.perMonth}</span>}
                 </p>
 
-                <p className="mt-8 flex items-baseline gap-2">
-                  <span className={cn("display", plan.price.length > 9 ? "text-[30px] leading-[47px]" : "whitespace-nowrap text-5xl")}>{plan.price}</span>
-                  {plan.monthly && (
-                    <span className={cn("whitespace-nowrap text-sm", popular ? "text-ink/60" : "text-paper-mute")}>
-                      {t.services.perMonth}
-                    </span>
-                  )}
-                </p>
-
-                <ul className={cn("mt-8 flex-1 space-y-3 border-t pt-6 text-[15px]", popular ? "border-ink/15" : "border-ink-700")}>
-                  {plan.features.map((feature, f) => (
+                <ul className="mt-6 flex-1 space-y-3 text-[15px] leading-snug">
+                  {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-3">
-                      <Check
-                        size={16}
-                        style={{ transitionDelay: `${f * 40}ms` }}
-                        className={cn(
-                          "mt-1 shrink-0 transition-transform duration-300 group-hover/spot:scale-125",
-                          popular ? "text-ink" : "text-signal"
-                        )}
-                      />
-                      <span className={popular ? "text-ink/85" : "text-paper/85"}>{feature}</span>
+                      <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-signal-soft/[0.17] text-signal-ink">
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      {feature}
                     </li>
                   ))}
                 </ul>
@@ -92,31 +66,23 @@ const Pricing = () => {
                 <OrderButton
                   // Plan "a medida" uzgadniamy w rozmowie, pozostałe idą prosto do formularza
                   {...(key === 'sub' ? { href: '#llamada' } : { onClick: () => handleOrder(plan.title) })}
-                  className={cn(
-                    "btn group/btn mt-8 w-full transition-colors duration-300",
-                    popular
-                      ? "bg-ink text-paper group-hover/spot:bg-signal group-hover/spot:text-night"
-                      : "border border-ink-700 text-paper group-hover/spot:border-signal group-hover/spot:bg-signal group-hover/spot:text-night"
-                  )}
+                  className={cn("mt-8 w-full", popular ? "btn-primary" : "btn-ghost")}
                 >
-                  {plan.btn}
-                  <ArrowRight
-                    size={17}
-                    className="-ml-2 w-0 opacity-0 transition-all duration-300 group-hover/spot:ml-0 group-hover/spot:w-[17px] group-hover/spot:opacity-100 group-hover/btn:translate-x-0.5"
-                  />
+                  <Roll>{plan.btn}</Roll>
                 </OrderButton>
-              </SpotlightCard>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        <p data-reveal className="mt-10 text-center text-paper-dim">
-          {t.services.help}{' '}
-          <a href="#llamada" className="text-paper underline decoration-ink-700 underline-offset-4 transition-colors hover:decoration-signal">
-            {t.services.helpLink}
-          </a>
-        </p>
+        <ul data-reveal className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2.5 text-[15px] text-paper-dim md:mt-10">
+          {t.services.facts.map((fact) => (
+            <li key={fact} className="flex items-center gap-2">
+              <Check size={15} strokeWidth={2.6} className="shrink-0 text-signal-ink" />
+              {fact}
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

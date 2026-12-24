@@ -1,8 +1,5 @@
-/* Czcionki są w paczce strony (bez Google Fonts): szybciej i bez wysyłania danych gości do Google */
+/* Czcionka jest w paczce strony (bez Google Fonts): szybciej i bez wysyłania danych gości do Google */
 @import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource/gochi-hand/400.css';
-@import '@fontsource/patrick-hand/400.css';
-@import 'lenis/dist/lenis.css';
 
 @tailwind base;
 @tailwind components;
@@ -10,30 +7,71 @@
 
 /* --- MOTYWY --- (kanały RGB, żeby działały modyfikatory przezroczystości typu bg-ink/50) */
 :root,
+[data-theme="light"] {
+  --ink: 255 255 255;
+  --ink-900: 255 255 255;
+  --ink-800: 249 243 239;
+  --ink-700: 235 226 219;
+  --paper: 24 18 14;
+  --paper-dim: 96 87 80;
+  --paper-mute: 116 106 98;
+  --signal: 255 92 31;
+  --signal-ink: 244 84 0;             /* pomarańcz liczb i małych napisów */
+  --signal-soft: 255 128 48;          /* jasne tło pigułek (używane z przezroczystością) */
+
+  /* Tło: bardzo jasny pomarańcz z siatką linii, a na górze strony gradient (Dawn w UI.jsx) od `a` do `b` */
+  --page: #fff9f5;
+  --dawn-a: #fff4ec;
+  --dawn-b: #ffd3b2;
+  --panel: 18 16 15;
+  --guide: 90 44 16 / 0.12;
+  --cross: 60 28 10 / 0.5;
+
+  --ghost-a: 255 255 255;
+  --ghost-b: 247 240 235;
+  --ghost-shine: 0.9;
+  --ghost-line: 96 48 20 / 0.1;
+
+  --ring: 0 0 0 1px rgb(96 48 20 / 0.06);
+  --shadow-soft: var(--ring), 0 1px 2px rgb(96 48 20 / 0.05), 0 6px 18px -8px rgb(96 48 20 / 0.12);
+  --shadow-card: var(--ring), 0 1px 2px rgb(96 48 20 / 0.04), 0 24px 48px -28px rgb(120 56 18 / 0.28);
+  --shadow-thumb: 0 2px 6px rgb(60 26 6 / 0.08), 0 28px 56px -22px rgb(60 26 6 / 0.36);
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
-  --ink: 12 12 11;
-  --ink-900: 19 19 18;
-  --ink-800: 28 28 26;
-  --ink-700: 42 42 39;
-  --paper: 236 233 226;
-  --paper-dim: 161 158 150;
-  --paper-mute: 107 105 99;
-  --signal: 255 91 31;
-  --hero-shadow: 0 0.04em 0.3em rgba(0, 0, 0, 0.35);
+  --ink: 13 12 11;
+  --ink-900: 23 20 18;
+  --ink-800: 34 30 27;
+  --ink-700: 50 44 40;
+  --paper: 245 240 235;
+  --paper-dim: 175 165 157;
+  --paper-mute: 138 128 120;
+  --signal: 255 106 43;
+  --signal-ink: 255 138 58;
+  --signal-soft: 255 128 48;
+
+  --page: #0d0c0b;
+  --dawn-a: #17110e;
+  --dawn-b: #58290f;
+  --panel: 23 20 18;
+  --guide: 255 236 224 / 0.1;
+  --cross: 255 236 224 / 0.5;
+
+  --ghost-a: 48 42 38;
+  --ghost-b: 35 31 28;
+  --ghost-shine: 0.1;
+  --ghost-line: 255 230 214 / 0.1;
+
+  --ring: 0 0 0 1px rgb(255 230 214 / 0.07);
+  --shadow-soft: var(--ring), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-card: var(--ring), 0 24px 48px -28px rgb(0 0 0 / 0.8);
+  --shadow-thumb: 0 2px 6px rgb(0 0 0 / 0.3), 0 28px 56px -22px rgb(0 0 0 / 0.85);
   color-scheme: dark;
 }
 
-[data-theme="light"] {
-  --ink: 244 241 234;
-  --ink-900: 255 255 255;
-  --ink-800: 232 228 219;
-  --ink-700: 218 213 202;
-  --paper: 20 20 18;
-  --paper-dim: 94 91 84;
-  --paper-mute: 140 136 127;
-  --signal: 236 74 12;
-  --hero-shadow: none;
-  color-scheme: light;
+:root {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Płynne przejście kolorów tylko w momencie przełączania motywu */
@@ -42,34 +80,64 @@
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
 }
 
-html {
-  scroll-padding-top: 80px;
+/* Przejście między stronami (włącza je @view-transition w index.html): tył teczki rośnie do nagłówka strony twórcy,
+   a miniatury i logo lecą z niej na swoje miejsca (Folder i CreatorPage) */
+::view-transition-group(folder-back),
+::view-transition-group(sheet-0),
+::view-transition-group(sheet-1),
+::view-transition-group(sheet-2),
+::view-transition-group(creator-avatar) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Mała teczka i duży nagłówek mają różne proporcje: oba obrazki wypełniają wspólną, rosnącą ramkę */
+::view-transition-old(folder-back),
+::view-transition-new(folder-back) {
+  height: 100%;
+  object-fit: fill;
+}
+/* Przód teczki opada i znika */
+::view-transition-old(folder-front) {
+  animation: folder-drop 0.38s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes folder-drop {
+  to { opacity: 0; transform: translateY(38%); }
+}
+/* Napisy na teczce pojawiają się, gdy jest już prawie na miejscu */
+::view-transition-new(creator-back),
+::view-transition-new(creator-title),
+::view-transition-new(creator-heading) {
+  animation: land-text 0.42s var(--ease) 0.26s both;
+}
+@keyframes land-text {
+  from { opacity: 0; transform: translateY(10px); }
+}
+/* Kolejność taka jak w teczce, także przy powrocie. Menu zostaje na wierzchu i się nie rusza. */
+::view-transition-group(folder-back) { z-index: 1; }
+::view-transition-group(sheet-2) { z-index: 2; }
+::view-transition-group(sheet-1) { z-index: 3; }
+::view-transition-group(sheet-0) { z-index: 4; }
+::view-transition-group(folder-front) { z-index: 5; }
+::view-transition-group(creator-back),
+::view-transition-group(creator-title),
+::view-transition-group(creator-heading),
+::view-transition-group(creator-avatar) { z-index: 6; }
+::view-transition-group(nav) { z-index: 7; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
-/* Płynne przejście między stroną główną a stronami gier (tam, gdzie przeglądarka to potrafi) */
-@view-transition {
-  navigation: auto;
+html {
+  background: var(--page);
 }
 
 body {
-  @apply bg-ink text-paper font-sans antialiased overflow-x-hidden;
+  @apply relative text-paper font-sans antialiased overflow-x-hidden;
   font-variation-settings: "wdth" 100;
-}
-
-/* Delikatne ziarno na całej stronie – mniej "cyfrowego" płaskiego czarnego */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Gochi Hand nie ma polskich znaków (ą, ę, ł…) – w wersji PL dopiski piszemy Patrick Hand */
-html[lang="pl"] .font-hand {
-  font-family: "Patrick Hand", cursive;
 }
 
 ::selection {
@@ -77,88 +145,332 @@ html[lang="pl"] .font-hand {
 }
 
 @layer components {
-  /* Szeroki, ciężki krój do nagłówków sekcji */
-  .display {
-    font-variation-settings: "wdth" 112;
-    @apply font-extrabold tracking-[-0.03em] leading-[0.98];
+  /* Nagłówki sekcji: spokojne, normalna szerokość */
+  .title {
+    @apply font-bold tracking-[-0.036em] leading-[1.06];
+    word-spacing: 0.06em;
     text-wrap: balance;
   }
 
-  /* Wąski, najgrubszy krój – jak napisy na miniaturach */
+  /* Wąski, najgrubszy krój – jak napisy na miniaturach. Tylko nagłówek strony i stopka. */
   .poster {
     font-variation-settings: "wdth" 62;
-    @apply font-black uppercase tracking-[-0.01em] leading-[0.84];
+    @apply font-black uppercase tracking-[-0.012em] leading-[0.86];
   }
 
   .container-site {
     @apply mx-auto w-full max-w-site px-5 md:px-8;
   }
 
+  .card {
+    @apply rounded-[26px] bg-ink-900 shadow-card;
+  }
+
+  /* Przyciski: miękki prostokąt, gradient, światło od góry i kolorowy cień */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 h-12 text-[15px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
+    @apply inline-flex h-[50px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[16px] px-7 text-[16px] font-semibold tracking-[-0.01em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), filter 0.35s var(--ease);
+  }
+  /* Pomarańczowy lakier: gradient i światło od góry. Też na małych elementach (wybrana gra, dzień rozmowy). */
+  .gloss {
+    @apply text-white;
+    background: linear-gradient(180deg, #ff8442 0%, #fb5f1c 52%, #ec4204 100%);
+    text-shadow: 0 1px 1px rgb(130 34 0 / 0.28);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), inset 0 2px 5px rgb(255 214 184 / 0.45), 0 1px 2px rgb(150 40 0 / 0.3), 0 6px 14px -7px rgb(243 74 8 / 0.5);
   }
   .btn-primary {
-    @apply btn bg-signal text-night hover:bg-paper hover:text-ink;
+    @apply btn gloss hover:-translate-y-0.5 active:translate-y-0 active:brightness-95;
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.45),
+      inset 0 3px 7px rgb(255 214 184 / 0.5),
+      0 1px 2px rgb(150 40 0 / 0.3),
+      0 10px 22px -8px rgb(243 74 8 / 0.5);
+  }
+  .btn-primary:hover {
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.5),
+      inset 0 4px 10px rgb(255 214 184 / 0.6),
+      0 1px 2px rgb(150 40 0 / 0.3),
+      0 18px 32px -10px rgb(243 74 8 / 0.62);
   }
   .btn-ghost {
-    @apply btn border border-ink-700 text-paper hover:border-paper;
+    @apply btn text-paper hover:-translate-y-0.5 active:translate-y-0;
+    background: linear-gradient(180deg, rgb(var(--ghost-a)), rgb(var(--ghost-b)));
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / var(--ghost-shine)), 0 0 0 1px rgb(var(--ghost-line)), 0 1px 2px rgb(96 48 20 / 0.08), 0 8px 18px -10px rgb(96 48 20 / 0.22);
+  }
+  .btn-ghost:hover {
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / var(--ghost-shine)), 0 0 0 1px rgb(var(--ghost-line)), 0 1px 2px rgb(96 48 20 / 0.08), 0 16px 26px -14px rgb(96 48 20 / 0.34);
+  }
+
+  /* Po najechaniu napis wyjeżdża w górę, a z dołu wjeżdża ten sam (komponent Roll) */
+  .roll {
+    @apply relative inline-block overflow-hidden leading-[22px];
+  }
+  .roll > span,
+  .roll::after {
+    display: block;
+    transition: transform 0.5s var(--ease);
+  }
+  .roll::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 100% 0 auto;
+  }
+  @media (hover: hover) {
+    .btn:hover .roll > span,
+    .btn:hover .roll::after,
+    .btn-primary:hover .roll > span,
+    .btn-primary:hover .roll::after,
+    .btn-ghost:hover .roll > span,
+    .btn-ghost:hover .roll::after {
+      transform: translateY(-100%);
+    }
   }
 }
 
+/* Polski nagłówek ma ogonki, kreski i przecinek – potrzebuje większej interlinii */
+html[lang="pl"] #top .poster {
+  line-height: 1;
+}
+
+/* --- TŁO STRONY --- */
+:root {
+  --edge: max(9px, calc(50% - 632px));   /* pionowe linie strony: tuż za brzegami treści */
+  --m: 8px;                              /* bloki (gradient, feed, stopka): odstęp od brzegu ekranu, róg i ich własne linie */
+  --round: 28px;
+  --cell: max(16px, calc(50% - 632px));
+}
+@media (min-width: 768px) {
+  :root {
+    --m: 14px;
+    --round: 44px;
+    --cell: max(30px, calc(50% - 632px));
+  }
+}
+@layer components {
+  .guides::before,
+  .guides::after,
+  .dawn::before,
+  .dawn::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    background: rgb(var(--guide));
+  }
+  .guides::before { left: var(--edge); }
+  .guides::after { right: var(--edge); }
+
+  /* Linia nad sekcją: za pionowymi gaśnie aż do brzegu ekranu. Na przecięciach są krzyżyki. */
+  .rule {
+    --x: var(--edge);
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -5;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--guide)) var(--x), rgb(var(--guide)) calc(100% - var(--x)), transparent);
+    pointer-events: none;
+  }
+  .rule i {
+    position: absolute;
+    top: -5px;
+    width: 11px;
+    height: 11px;
+    background:
+      linear-gradient(rgb(var(--cross)) 0 0) center / 100% 1px no-repeat,
+      linear-gradient(rgb(var(--cross)) 0 0) center / 1px 100% no-repeat;
+  }
+  .rule i:first-child { left: calc(var(--x) - 5px); }
+  .rule i:last-child { right: calc(var(--x) - 5px); }
+  /* Bez linii zaraz pod ciemnym blokiem (feed) i między zdaniem z About a opiniami */
+  .panel + .frame > .rule,
+  .frame-joined > .rule {
+    display: none;
+  }
+
+  /* Blok z gradientem (Dawn) i linie w nim */
+  .dawn {
+    position: absolute;
+    inset: var(--m);
+    z-index: -6;
+    border-radius: var(--round);
+    background: linear-gradient(180deg, var(--dawn-a), var(--dawn-b));
+    pointer-events: none;
+  }
+  .dawn::before { left: var(--cell); }
+  .dawn::after { right: var(--cell); }
+  .dawn-hero {
+    bottom: calc(clamp(270px, 27vw, 560px) * 0.42); /* szerokość miniatury w ArcStrip */
+  }
+  .rule-dawn {
+    --x: var(--cell);
+    inset-inline: var(--m);
+    background: rgb(var(--guide));
+  }
+
+  /* Ciemny blok z zaokrąglonymi rogami (feed, stopka): dzieci mają data-theme="dark" */
+  .panel {
+    position: relative;
+    margin-inline: var(--m);
+    border-radius: var(--round);
+    background: rgb(var(--panel));
+    color: rgb(var(--paper));
+    overflow: clip;
+  }
+}
+
+/* Ostatnia miniatura galerii, gdy zostaje sama w rzędzie: na środku */
+@media (max-width: 1023px) {
+  .gallery > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery > li:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+/* Inne miniatury w feedzie: przygaszone na stałe, żeby od początku świeciła ta jedna */
+.feed-thumb {
+  filter: saturate(0.6) brightness(0.64);
+}
+
+/* Wielki napis w stopce: maska z liter "THUMBPRO" (krój "poster" zamieniony na krzywe) */
+.wordmark {
+  -webkit-mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
+  mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
+}
+
+/* Najczęściej wybierany plan: ciemna karta (w trybie ciemnym odróżnia ją ciepłe światło od dołu) */
+.plan-popular {
+  background: linear-gradient(180deg, #211d1a 0%, #14110f 100%);
+  box-shadow: 0 30px 60px -28px rgb(40 18 4 / 0.7);
+}
+html[data-theme="dark"] .plan-popular {
+  background: linear-gradient(180deg, #211d1a 0%, #4a230f 100%);
+  box-shadow: var(--ring), 0 30px 60px -28px rgb(0 0 0 / 0.8);
+}
+
+/* Kroki (Workflow): numer zapala się, potem linia dochodzi do następnego */
+.step-line {
+  position: absolute;
+  top: 58px;
+  bottom: 10px;
+  left: 23px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(var(--paper) / 0.1);
+}
+.step-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--signal));
+  transform-origin: 0 0;
+}
+@media (min-width: 768px) {
+  .step-line {
+    top: 23px;
+    bottom: auto;
+    left: calc(50% + 38px);
+    width: calc(100% - 76px);
+    height: 2px;
+  }
+}
+
+/* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition:
-    opacity 0.6s cubic-bezier(0.2, 0.9, 0.1, 1) var(--d, 0ms),
-    transform 0.7s cubic-bezier(0.2, 0.9, 0.1, 1) var(--d, 0ms);
+  transform: translate3d(0, 18px, 0);
 }
 .reveal.in {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 0.7s var(--ease) var(--d, 0ms),
+    transform 0.8s var(--ease) var(--d, 0ms);
 }
 
-/* --- ODRĘCZNE ADNOTACJE --- */
-/* Kreski rysują się same (pathLength=1), napisy "piszą się" od lewej */
-.draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
+/* Kroki po kolei */
+.reveal-steps .step-number {
+  color: rgb(var(--signal-ink));
+  background: rgb(var(--ink-900));
+  box-shadow: var(--shadow-soft);
+  text-shadow: none;
 }
-.reveal-draw .draw,
-.reveal .draw {
-  stroke-dashoffset: 1;
+.reveal-steps .step-line::after {
+  transform: scale(1, 0);
 }
-.reveal-draw.in .draw,
-.reveal.in .draw {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0ms) + 200ms);
+.reveal-steps.in .step-number {
+  animation: step-on 0.5s var(--ease) calc(0.25s + var(--i) * 0.85s) forwards;
 }
-.reveal-draw.in .draw-2,
-.reveal.in .draw-2 {
-  transition-delay: calc(var(--d, 0ms) + 1150ms);
-  transition-duration: 0.4s;
-  transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+.reveal-steps.in .step-line::after {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.3, 1) calc(0.5s + var(--i) * 0.85s);
 }
-.reveal-draw .write,
-.reveal .write {
-  clip-path: inset(-20% 100% -20% 0);
-}
-.reveal-draw.in .write,
-.reveal.in .write {
-  clip-path: inset(-20% -5% -20% 0);
-  transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--d, 0ms) + 500ms);
-}
-
-/* HTML jest gotowy, zanim wczyta się JS – odręczne kreski czekają na niego ukryte, żeby nie mignęły */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal="draw"]:not(.reveal-draw) {
-    visibility: hidden;
+@media (min-width: 768px) {
+  .reveal-steps:not(.in) .step-line::after {
+    transform: scale(0, 1);
   }
+}
+@keyframes step-on {
+  40% { transform: scale(1.12); }
+  to {
+    color: #fff;
+    background: linear-gradient(180deg, #ff8442 0%, #fb5f1c 52%, #ec4204 100%);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), 0 1px 2px rgb(150 40 0 / 0.3), 0 6px 14px -7px rgb(243 74 8 / 0.5);
+  }
+}
+
+/* Nagłówki wchodzą słowo po słowie: z rozmycia do ostrości */
+.word {
+  display: inline-block;
+}
+.reveal-words .word {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 0.4em, 0);
+}
+.reveal-words.in .word {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ease) calc(var(--d, 0ms) + var(--i) * 65ms),
+    filter 0.7s var(--ease) calc(var(--d, 0ms) + var(--i) * 65ms),
+    transform 0.8s var(--ease) calc(var(--d, 0ms) + var(--i) * 65ms);
+}
+
+/* Miniatury na zakrzywionym ekranie (komponent ArcStrip): jadą po wewnętrznej stronie walca */
+@keyframes arc {
+  from { transform: perspective(var(--p)) translateZ(var(--dz)) rotateY(calc(var(--span) / -2)) translateZ(calc(var(--r) * -1)); }
+  to { transform: perspective(var(--p)) translateZ(var(--dz)) rotateY(calc(var(--span) / 2)) translateZ(calc(var(--r) * -1)); }
+}
+.arc-slot {
+  animation: arc var(--arc-time) linear infinite;
+  /* zapas 20 obrotów, żeby dało się też przeciągać wstecz */
+  animation-delay: calc((var(--i) / var(--n) + 20) * var(--arc-time) * -1);
+}
+
+.arc-paused .arc-slot {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .arc-slot {
+    animation: none !important;
+    transform: perspective(var(--p)) translateZ(var(--dz)) rotateY(calc((var(--i) - (var(--n) - 1) / 2) * var(--step))) translateZ(calc(var(--r) * -1));
   }
 }

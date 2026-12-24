@@ -17,11 +17,11 @@ const GamePage = ({ game }) => {
   return (
     <>
       <Hero
-        compact
+        fit
         title={page.title}
         highlight={page.highlight}
         desc={page.desc}
-        wall={galleries[game].slice(0, 28)}
+        strip={galleries[game].slice(0, 28)}
         secondary={{ href: '#llamada', label: t.nav.call }}
       />
       {channels.some((c) => c.game === game) && <Cases game={game} />}

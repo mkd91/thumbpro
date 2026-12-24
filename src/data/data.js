@@ -1,10 +1,14 @@
 // --- STATYSTYKI ---
 export const stats = [
-  { key: "thumbnails", value: "5000+" },
+  { key: "thumbnails", value: { es: "5.000+", en: "5,000+", pl: "5000+" } },
   { key: "clients", value: "80+" },
   { key: "years", value: "7" },
-  { key: "delivery", value: "24–48h" },
+  { key: "delivery", value: { es: "24–48 h", en: "24–48h", pl: "24–48 h" } },
 ];
+
+// --- MEDIA SPOŁECZNOŚCIOWE ---
+// Profile w stopce, pod przyciskiem powrotu na górę. W kółku jest pierwsza litera nazwy.
+export const social = [{ name: 'X', handle: '@KubaFX', url: 'https://x.com/KubaFX' }];
 
 // --- KALENDARZ ---
 // Link do rezerwacji (np. "https://cal.com/kubafx/15min"). Dopóki jest null, formularz
@@ -24,6 +28,7 @@ export const galleries = {
   valorant: gallery('valorant', 52),
   'overwatch-2': gallery('overwatch-2', 41),
   'marvel-rivals': gallery('marvel-rivals', 31),
+  deadlock: gallery('deadlock', 16),
   cs2: gallery('cs2', 8),
   vlogs: gallery('vlogs', 14),
 };
@@ -35,11 +40,8 @@ export const homeSelection = [
   'valorant-02', 'overwatch-2-01', 'marvel-rivals-01',
   'vlogs-02', 'valorant-01', 'overwatch-2-07',
   'marvel-rivals-11', 'cs2-01', 'valorant-03',
-  'valorant-05', 'vlogs-01', 'overwatch-2-08',
+  'deadlock-04', 'vlogs-01', 'overwatch-2-08',
 ].map((id) => byId[id]);
-
-// Trzy polaroidy w sekcji o autorze
-export const polaroids = ['valorant-23', 'overwatch-2-02', 'vlogs-11'].map((id) => byId[id]);
 
 // Rozkłada kilka list równomiernie, żeby obok siebie nie było samych miniatur z jednej gry
 const spread = (lists) =>
@@ -48,18 +50,30 @@ const spread = (lists) =>
     .sort((a, b) => a[0] - b[0])
     .map(([, item]) => item);
 
-// Ściana miniatur w Hero
+// Suwak "antes / después" na stronie głównej. Każda para to dwa obrazki tego samego kadru:
+// /antes-despues/<n>-antes-{640,1200,1920}.webp i <n>-despues-{320,640,1200,1920}.webp
+export const beforeAfter = ['1', '2', '3'];
+
+// Miniatury na zakrzywionym ekranie w Hero i w udawanym feedzie
 export const homeWall = spread([
   galleries.valorant.slice(0, 14),
   galleries['overwatch-2'].slice(0, 11),
   galleries['marvel-rivals'].slice(0, 9),
+  galleries.deadlock.slice(0, 5),
   galleries.vlogs.slice(0, 5),
   galleries.cs2.slice(0, 3),
 ]);
 
+// Miniatury, które wypełniają wielki napis w stopce (3 rzędy po 8). Najjaśniejsze, bo napis leży na czarnym.
+export const wordmarkWall = [
+  'valorant-19', 'overwatch-2-32', 'marvel-rivals-06', 'valorant-05', 'overwatch-2-15', 'valorant-41', 'overwatch-2-19', 'cs2-02',
+  'overwatch-2-28', 'valorant-01', 'vlogs-06', 'overwatch-2-18', 'valorant-30', 'marvel-rivals-13', 'valorant-36', 'overwatch-2-26',
+  'valorant-46', 'marvel-rivals-22', 'overwatch-2-08', 'valorant-42', 'cs2-08', 'overwatch-2-11', 'valorant-12', 'vlogs-04',
+].map((id) => byId[id]);
+
 // --- KANAŁY KLIENTÓW ---
 // Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
-// Film bez `img` bierze miniaturę z YouTube. `quote` to dosłowny fragment opinii z translations.js.
+// Film bez `img` bierze miniaturę z YouTube. `quote` to dosłowny fragment opinii z translations.js (bez niej nie ma cytatu).
 export const channels = [
   {
     id: 'black',
@@ -158,51 +172,223 @@ export const channels = [
       },
     ],
   },
+  {
+    id: 'zok3r',
+    game: 'deadlock',
+    name: "ZoK3R Deadlock",
+    url: "https://www.youtube.com/@ZoK3RDeadlock",
+    channelId: "UCKT121ijYlp4Y6yZtlmZ8PA",
+    avatar: "/canales/zok3r.webp",
+    subscribers: 11800,
+    videos: [
+      {
+        videoId: "NHyMwpI0dXQ",
+        title: "*NUEVA* GUÍA COMPLETA de DEADLOCK para PRINCIPIANTES",
+        views: 168387,
+      },
+      {
+        videoId: "6kK04MlIxKE",
+        title: "ASÍ JUEGAN SU ROL los MEJORES del MUNDO en Deadlock | Guía Completa",
+        views: 113710,
+      },
+      {
+        videoId: "b0g2pdlGUJQ",
+        title: "50 cosas que aprendí tras 2000h en Deadlock",
+        views: 113651,
+      },
+      {
+        videoId: "eumpqi2VirI",
+        title: "GUÍA COMPLETA de DEADLOCK para PRINCIPIANTES",
+        img: "/miniaturas/deadlock-10",
+        views: 109866,
+      },
+    ],
+  },
 ];
 
-// --- KLIENCI (pasek "Confían en mí" + opinie, w tej samej kolejności co reviews w translations.js) ---
+// --- KLIENCI (pod zdaniem o autorze i w opiniach, w tej samej kolejności co reviews w translations.js) ---
 export const clients = [
   {
-    name: "StarWraith",
-    image: "/canales/starwraith.webp",
-    channelId: "UCdA-7YYxcgd0hLg6QwgNHYQ",
-    subscribers: 172000,
-    socials: {
-      youtube: "https://www.youtube.com/@iamStarWraith",
-      twitch: "https://www.twitch.tv/starwraith",
-      x: "https://x.com/StarWraith",
-    },
-  },
-  {
-    name: "Toniki",
-    image: "/canales/toniki.webp",
-    channelId: "UCsAIvqySBC0JBPYSVd-QmOw",
-    subscribers: 298000,
-    socials: {
-      youtube: "https://www.youtube.com/@Toniki",
-      twitch: "https://www.twitch.tv/toniki",
-      x: "https://x.com/Toniki20",
-    },
-  },
-  {
     name: "Black Valorant en Español",
+    short: "Black",
     image: "/canales/black.webp",
     channelId: "UCD9BOMWDn1bHnHSZvoMuWOA",
     subscribers: 613000,
-    socials: {
-      youtube: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
-      twitch: "https://www.twitch.tv/blackelespanolito",
-      x: "https://x.com/BlackEspanolito",
-    },
+    url: "https://www.youtube.com/@BlackValorantenEspa%C3%B1ol",
+  },
+  {
+    name: "Toniki",
+    short: "Toniki",
+    image: "/canales/toniki.webp",
+    channelId: "UCsAIvqySBC0JBPYSVd-QmOw",
+    subscribers: 298000,
+    url: "https://www.youtube.com/@Toniki",
+  },
+  {
+    name: "StarWraith",
+    short: "StarWraith",
+    image: "/canales/starwraith.webp",
+    channelId: "UCdA-7YYxcgd0hLg6QwgNHYQ",
+    subscribers: 172000,
+    url: "https://www.youtube.com/@iamStarWraith",
   },
 ];
 
 // --- WYRÓŻNIONY FILM (scena "feed") ---
+// `widths`: rozmiary pliku, jeśli inne niż 640, 960 i 1600.
 export const featuredCase = {
   title: "SI CRUZAS LA LÍNEA GANAS 100€",
-  img: "/miniaturas/casos/si-cruzas-la-linea-1280.webp",
+  img: "/miniaturas/casos/si-cruzas-la-linea",
+  widths: [640, 960, 1280],
   avatar: "/canales/black.webp",
   videoId: "VWx8QlHNFNI",
   channel: "Black Valorant en Español",
   views: 407385,
 };
+
+// --- TWÓRCY ---
+// Teczki na stronie głównej i strona każdego twórcy (np. /creadores/black).
+// `groups`: miniatury z podziałem na kanały (Toniki ma dwa):
+//   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwsze trzy wystają z teczki),
+//   `more` – pozostałe z portfolio zrobione dla tego kanału.
+// `quote`: dosłowny fragment opinii z translations.js (opcjonalnie).
+// `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "+1.200 miniaturas"; null – nic).
+// `colors`: przód teczki u góry, przód u dołu i tył u góry, tył u dołu.
+// `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
+const [black, toniki, tonikiRivals, zok3r] = channels;
+const pick = (game, numbers) => numbers.map((n) => byId[`${game}-${String(n).padStart(2, '0')}`]);
+
+export const creators = [
+  {
+    id: 'black',
+    client: clients[0],
+    made: 1000,
+    quote: black.quote,
+    colors: ['#ff3f50', '#f8182e', '#c90c20'],
+    panel: ['#e8162c', '#bf0b1e'],
+    onPanel: '#ffffff',
+    groups: [
+      {
+        channel: black,
+        videos: [
+          ...black.videos,
+          {
+            videoId: "RPTw-7sJFf0",
+            title: "20 PRO TIPS que DEBERÍAS SABER en VALORANT (2026)",
+            img: "/miniaturas/valorant-07",
+            views: 451000,
+          },
+          featuredCase,
+        ],
+        more: pick('valorant', [2, 4, 9, 21, 27, 10, 11, 13, 20, 24, 29, 32, 33, 35, 42, 45]),
+      },
+    ],
+  },
+  {
+    id: 'toniki',
+    client: clients[1],
+    made: 1200,
+    quote: tonikiRivals.quote,
+    colors: ['#ffb975', '#f39345', '#cf6d22'],
+    panel: ['#f8a052', '#ec8a37'],
+    onPanel: '#1a0d05',
+    groups: [
+      {
+        channel: toniki,
+        videos: toniki.videos,
+        more: [...pick('overwatch-2', [2, 3, 4, 6, 10, 12, 13, 16, 23, 25, 26, 29, 30, 37]), ...pick('vlogs', [9])],
+      },
+      {
+        channel: tonikiRivals,
+        videos: [
+          ...tonikiRivals.videos.slice(0, 2),
+          {
+            videoId: "MQe3p4dIB38",
+            title: "MI PRIMERA VEZ CON DEADPOOL: QUE ROL ES MEJOR?",
+            img: "/miniaturas/marvel-rivals-01",
+            views: 99000,
+          },
+          ...tonikiRivals.videos.slice(2),
+          {
+            videoId: "Hb6ZRzCeag8",
+            title: "EL FIN DE LA TRILOGÍA de KINGSMAN: LOS CECE FILES",
+            img: "/miniaturas/marvel-rivals-03",
+            views: 94000,
+          },
+          {
+            videoId: "VlZD0CvUeLo",
+            title: "ASÍ CONSIGO LLEGAR A CELESTIAL en MARVEL RIVALS!!",
+            img: "/miniaturas/marvel-rivals-15",
+            views: 90000,
+          },
+        ],
+        more: galleries['marvel-rivals'].filter(({ id }) => !['marvel-rivals-01', 'marvel-rivals-03', 'marvel-rivals-15'].includes(id)),
+      },
+    ],
+  },
+  {
+    id: 'starwraith',
+    client: clients[2],
+    made: 1000,
+    quote: {
+      es: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido.",
+      en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
+      pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
+    },
+    colors: ['#544a46', '#332c29', '#1a1614'],
+    panel: ['#332c29', '#1a1614'],
+    onPanel: '#ffffff',
+    groups: [
+      {
+        // Filmy z jego dwóch kanałów, bez rozróżnienia
+        channel: clients[2],
+        videos: [
+          {
+            videoId: "KPCMPwo8qhQ",
+            title: "GUÍA COMPLETA para PRINCIPIANTES de ARC RAIDERS | Aprende Tips, PVP y SECRETOS para DOMINAR",
+            views: 278437,
+          },
+          {
+            videoId: "3fy4dsJcmBk",
+            title: "El NUEVO MEJOR 5 STACK (5 POVS)",
+            views: 231021,
+          },
+          {
+            videoId: "Vj3oSC8Cgxc",
+            title: "ASÍ SUBÍ MIS BANCOS EN 24 HORAS en ARC RAIDERS - GUÍA PARA PRINCIPIANTES",
+            views: 157823,
+          },
+          {
+            videoId: "dmkerqFKtZo",
+            title: "GUÍA DEFINITIVA DE ARCS - Trucos y Consejos para DESTRUIR a TODOS con MENOS RECURSOS y RIESGOS",
+            views: 131121,
+          },
+          {
+            videoId: "XTLHdOcKbxI",
+            title: "No nos van a ganar 8 hierros ¿VERDAD? 2 vs 8 Hierros ft.Franluque | Parte 1",
+            views: 98215,
+          },
+        ],
+        more: [...pick('valorant', [3, 15, 6, 25, 28, 36, 37, 40, 43, 44, 47, 48, 49, 50, 52]), ...pick('cs2', [3, 5, 8])],
+      },
+    ],
+  },
+  {
+    id: 'zok3r',
+    client: { ...zok3r, short: "ZoK3R", image: zok3r.avatar },
+    made: 500,
+    colors: ['#ffffff', '#ece9e5', '#cbc5be'],
+    panel: ['#e7e3de', '#d3cdc6'],
+    onPanel: '#18120e',
+    groups: [
+      {
+        channel: zok3r,
+        videos: zok3r.videos,
+        // Bez miniatur dwóch poradników, które są już wyżej
+        more: galleries.deadlock.filter(({ id }) => !['deadlock-03', 'deadlock-10'].includes(id)),
+      },
+    ],
+  },
+];
+
+export const creatorVideos = (creator) => creator.groups.flatMap((group) => group.videos);

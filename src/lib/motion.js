@@ -1,5 +1,3 @@
-import Lenis from 'lenis';
-
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -15,30 +13,23 @@ export const range = (v, a, b) => clamp((v - a) / (b - a));
 export const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-// --- PŁYNNE PRZEWIJANIE (Lenis) ---
-let lenis = null;
-
-export const initSmoothScroll = () => {
-  if (prefersReducedMotion() || lenis) return () => {};
-  lenis = new Lenis({ duration: 1.15, anchors: { offset: -72 } });
-  let id;
-  const raf = (time) => {
-    lenis.raf(time);
-    id = requestAnimationFrame(raf);
-  };
-  id = requestAnimationFrame(raf);
-  return () => {
-    cancelAnimationFrame(id);
-    lenis.destroy();
-    lenis = null;
-  };
+// --- PRZEWIJANIE ---
+// Jest natywne: przeglądarka robi je poza głównym wątkiem, więc nie szarpie i nie ma własnej bezwładności,
+// która po przejściu na inną stronę ciągnęłaby ją w dół. Płynne są tylko skoki do sekcji.
+// Włączone dopiero po wczytaniu, żeby wejście prosto w link do sekcji od razu było na miejscu.
+export const initSmoothAnchors = () => {
+  if (prefersReducedMotion()) return () => {};
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'smooth';
+  return () => (root.style.scrollBehavior = '');
 };
 
-export const scrollToId = (id) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: -72 });
-  else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+export const scrollToId = (id) => document.getElementById(id)?.scrollIntoView();
+
+// Od razu ustawia element na środku ekranu (także przy zablokowanym przewijaniu)
+export const jumpTo = (el) => {
+  const r = el.getBoundingClientRect();
+  window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: 'instant' });
 };
 
 export const lockScroll = (locked) => {
@@ -46,7 +37,6 @@ export const lockScroll = (locked) => {
   const scrollbar = window.innerWidth - document.documentElement.clientWidth;
   document.body.style.paddingRight = locked && scrollbar > 0 ? `${scrollbar}px` : '';
   document.body.style.overflow = locked ? 'hidden' : '';
-  if (lenis) locked ? lenis.stop() : lenis.start();
 };
 
 // --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU ---
@@ -65,8 +55,9 @@ export const initReveal = () => {
     { rootMargin: '0px 0px -6% 0px' }
   );
   els.forEach((el) => {
-    // data-reveal="draw" – bez przesunięcia, tylko rysowanie odręcznych kresek w środku
-    el.classList.add(el.dataset.reveal === 'draw' ? 'reveal-draw' : 'reveal');
+    // data-reveal="words" – nagłówek wchodzi słowo po słowie (komponent Words), "steps" – kroki po kolei (Workflow)
+    const { reveal } = el.dataset;
+    el.classList.add(reveal ? `reveal-${reveal}` : 'reveal');
     observer.observe(el);
   });
   return () => observer.disconnect();
