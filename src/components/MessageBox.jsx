@@ -39,7 +39,13 @@ const MessageBox = ({ id, value, onChange, images, setImages, canAttach, placeho
 
   return (
     <>
-      <div onDragOver={onDragOver} onDragLeave={() => setIsOver(false)} onDrop={onDrop} className={cn(className, "p-0", isOver && "border-signal/60")}>
+      <div
+        data-attach={canAttach || undefined}
+        onDragOver={onDragOver}
+        onDragLeave={() => setIsOver(false)}
+        onDrop={onDrop}
+        className={cn(className, "p-0", isOver && "border-signal/60")}
+      >
         <textarea
           id={id}
           name="message"

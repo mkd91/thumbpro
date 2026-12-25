@@ -123,22 +123,23 @@ const Simulator = () => {
 
   useEffect(() => saveSettings({ title, channel, group, dark }), [title, channel, group, dark]);
 
-  // Upuszczenie i wklejenie działa na całej stronie
+  // Upuszczenie i wklejenie działa na całej stronie, oprócz pola wiadomości, które przyjmuje własne obrazy (MessageBox)
   useEffect(() => {
     const hasFiles = (e) => e.dataTransfer?.types.includes('Files');
+    const isMessage = (e) => Boolean(e.target.closest?.('[data-attach]'));
     const onOver = (e) => {
       if (!hasFiles(e)) return;
       e.preventDefault();
-      setDragging(true);
+      setDragging(!isMessage(e));
     };
     const onLeave = (e) => !e.relatedTarget && setDragging(false);
     const onDrop = (e) => {
       if (!hasFiles(e)) return;
       e.preventDefault();
       setDragging(false);
-      add(e.dataTransfer.files);
+      if (!isMessage(e)) add(e.dataTransfer.files);
     };
-    const onPaste = (e) => e.clipboardData?.files.length && add(e.clipboardData.files);
+    const onPaste = (e) => e.clipboardData?.files.length && !isMessage(e) && add(e.clipboardData.files);
     const onKey = (e) => {
       if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
       const index = Number(e.key) - 1;

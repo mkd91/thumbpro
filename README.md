@@ -70,7 +70,7 @@ Está en `/simulador-miniaturas`, `/en/thumbnail-simulator` y `/pl/symulator-min
 
 ## Formulario de contacto
 
-`api/contact.js` recibe el formulario y lo pasa a un script de Google (`google/contacto.gs`). El script lo apunta en una hoja de cálculo y lo manda por email con las imágenes adjuntas. Al responder a ese email, se contesta directamente a la persona.
+`api/contact.js` recibe el formulario y lo pasa a un script de Google (`google/contacto.gs`). El script lo apunta en una hoja de cálculo y lo manda por email, con las imágenes adjuntas y un botón para responder a esa persona.
 
 Para conectarlo:
 
