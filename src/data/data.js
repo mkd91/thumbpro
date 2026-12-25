@@ -7,13 +7,17 @@ export const stats = [
 ];
 
 // --- MEDIA SPOŁECZNOŚCIOWE ---
-// Profile w stopce, pod przyciskiem powrotu na górę. W kółku jest pierwsza litera nazwy.
+// Profile w stopce i pod formularzem. W kółku jest pierwsza litera nazwy.
 export const social = [{ name: 'X', handle: '@KubaFX', url: 'https://x.com/KubaFX' }];
 
 // --- KALENDARZ ---
-// Link do rezerwacji (np. "https://cal.com/kubafx/15min"). Dopóki jest null, formularz
+// Link do strony rezerwacji (Kalendarz Google: "https://calendar.app.google/…"). Dopóki jest null, formularz
 // "Llamada de 15 min" wysyła prośbę mailem, a termin potwierdzasz sam.
 export const callUrl = null;
+
+// --- STATYSTYKI ---
+// Website ID z Umami (np. "94db1cb1-74f4-4a40-ad6c-962362670409"). Dopóki jest null, nic nie jest liczone.
+export const analytics = null;
 
 // --- MINIATURY ---
 // Pliki w /public/miniaturas: <gra>-<nr>-400/640/960.webp (ściana i siatka) oraz -1600.avif (podgląd).

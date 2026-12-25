@@ -13,7 +13,7 @@ const SIMULATOR_PAGE_SECTIONS = ['faq', 'contacto', 'llamada'];
 
 export const LanguageProvider = ({ route: initialRoute, children }) => {
   const [route, setRoute] = useState(initialRoute);
-  const { language, game, creator, simulator, notFound } = route;
+  const { language, game, creator, simulator, legal, notFound } = route;
 
   useEffect(() => {
     document.documentElement.lang = route.language;
@@ -43,7 +43,7 @@ export const LanguageProvider = ({ route: initialRoute, children }) => {
   // Link do sekcji: na tej samej stronie albo, jeśli jej tu nie ma, na stronie głównej
   const sectionHref = (id) => {
     const isHere = () => {
-      if (notFound) return false;
+      if (notFound || legal) return false;
       if (creator) return CREATOR_PAGE_SECTIONS.includes(id);
       if (simulator) return SIMULATOR_PAGE_SECTIONS.includes(id);
       return !game || GAME_PAGE_SECTIONS.includes(id) || (id === 'casos' && channels.some((c) => c.game === game));
@@ -53,7 +53,7 @@ export const LanguageProvider = ({ route: initialRoute, children }) => {
 
   return (
     <LanguageContext.Provider
-      value={{ language, route, game, creator, simulator, notFound, setLanguage, sectionHref, t: translations[language] }}
+      value={{ language, route, game, creator, simulator, legal, notFound, setLanguage, sectionHref, t: translations[language] }}
     >
       {children}
     </LanguageContext.Provider>

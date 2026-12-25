@@ -1,4 +1,4 @@
-import { beforeAfter, channels, creatorVideos, creators, galleries, homeSelection } from './data';
+import { analytics, beforeAfter, channels, creatorVideos, creators, galleries, homeSelection } from './data';
 import { games } from './games';
 import { pageMeta } from './meta';
 import { simulator } from './simulator';
@@ -120,9 +120,10 @@ const structuredData = (route) => {
 };
 
 export const buildHead = (route) => {
-  const { language, game, creator, simulator: isTool, notFound } = route;
+  const { language, game, creator, simulator: isTool, legal, notFound } = route;
   const { title, description } = pageMeta(route);
-  if (notFound) return [`<title>${escape(title)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
+  // Strony prawne są dla ludzi, a nie dla Google (jest w nich adres i NIF)
+  if (notFound || legal) return [`<title>${escape(title)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
 
   const url = pageUrl(language, route);
   const others = LANGUAGES.filter((l) => l.code !== language).flatMap((l) => LOCALES[l.code].og);
@@ -154,6 +155,13 @@ export const buildHead = (route) => {
     .join('\n    ');
 };
 
+// Umami: liczy odwiedziny bez plików cookie, tylko na prawdziwej domenie (nie w podglądach Vercela)
+export const buildAnalytics = () => {
+  const { hostname } = new URL(SITE_URL);
+  const domains = `${hostname},${hostname.replace('www.', '')}`;
+  return analytics && `<script defer src="https://cloud.umami.is/script.js" data-website-id="${escape(analytics)}" data-domains="${domains}"></script>`;
+};
+
 // Nasze pliki miniatur z filmów (reszta obrazków jest na YouTube)
 const videoFiles = (videos) =>
   videos.filter((video) => video.img).map(({ img, widths = VIDEO_WIDTHS }) => `${img}-${widths.at(-1)}.webp`);
@@ -173,7 +181,7 @@ const pageImages = ({ game, creator, simulator: isTool }) => {
 };
 
 export const buildSitemap = (date) => {
-  const urls = ROUTES.map((route) => {
+  const urls = ROUTES.filter(({ legal }) => !legal).map((route) => {
     const images = pageImages(route)
       .map((src) => `    <image:image><image:loc>${escape(absolute(src))}</image:loc></image:image>`)
       .join('\n');

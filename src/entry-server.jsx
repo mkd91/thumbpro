@@ -15,4 +15,4 @@ export const render = (route) =>
   );
 
 export { ROUTES, matchRoute } from './lib/routes';
-export { buildHead, buildRobots, buildSitemap } from './data/seo';
+export { buildAnalytics, buildHead, buildRobots, buildSitemap } from './data/seo';

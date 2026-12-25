@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { cn } from './UI';
+import Choice from './Choice';
 import { useLanguage } from '../context/LanguageContext';
 
 const DAYS_AHEAD = 7;
@@ -12,22 +12,6 @@ const upcomingDays = () =>
   });
 
 const format = (date, locale, options) => new Intl.DateTimeFormat(locale, options).format(date);
-
-const Choice = ({ checked, onChange, label, className, children }) => (
-  <label className="cursor-pointer">
-    <input type="checkbox" checked={checked} onChange={onChange} aria-label={label} className="peer sr-only" />
-    <span
-      className={cn(
-        "flex h-full items-center justify-center rounded-[14px] bg-ink-800 text-center text-paper-dim transition duration-300 ease-out",
-        "hover:text-paper peer-checked:gloss",
-        "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal",
-        className
-      )}
-    >
-      {children}
-    </span>
-  </label>
-);
 
 // Dni i pory dnia, które pasują klientowi (można zaznaczyć kilka albo nic)
 const CallFields = ({ value, onChange }) => {

@@ -16,7 +16,7 @@ await build({
   build: { ssr: 'src/entry-server.jsx', outDir: ssr, emptyOutDir: true, copyPublicDir: false },
 });
 
-const { ROUTES, matchRoute, render, buildHead, buildRobots, buildSitemap } = await import(
+const { ROUTES, matchRoute, render, buildHead, buildRobots, buildSitemap, buildAnalytics } = await import(
   pathToFileURL(path.join(ssr, 'entry-server.js')).href
 );
 
@@ -34,7 +34,7 @@ const preload = `<link rel="preload" href="/assets/${font}" as="font" type="font
 
 const renderPage = (route) => {
   let html = replaceOnce(template, '<html lang="es">', `<html lang="${route.language}">`);
-  html = replaceOnce(html, '<!--seo-->', `${buildHead(route)}\n    ${preload}`);
+  html = replaceOnce(html, '<!--seo-->', [buildHead(route), preload, buildAnalytics()].filter(Boolean).join('\n    '));
   return replaceOnce(html, '<!--app-->', render(route));
 };
 

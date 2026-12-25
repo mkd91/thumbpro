@@ -1,9 +1,13 @@
+import { track } from './analytics';
 import { translations } from '../data/translations';
 
-const FORMSPREE_URL = "https://formspree.io/f/mykneodl";
+// Formularz trafia do arkusza Google i na maila (api/contact.js + google/contacto.gs).
+// Dopóki w api/contact.js nie ma adresu arkusza, wiadomości idą jak dotąd na Formspree, bez obrazów.
+export const HAS_SHEET = import.meta.env.HAS_SHEET;
+const FORMSPREE_URL = 'https://formspree.io/f/mykneodl';
 
-// Maile przychodzą po hiszpańsku, niezależnie od języka, w którym pisze klient
-const es = translations.es.contact;
+// Wiadomości przychodzą po hiszpańsku, niezależnie od języka, w którym pisze klient
+const { contact: es, services } = translations.es;
 const NO_PREFERENCE = 'Sin preferencia';
 
 // np. "viernes 25 de diciembre"
@@ -19,26 +23,47 @@ const callDetails = ({ days, slots, topic }) => ({
       .map(formatDay)
   ),
   momento: `${list([...slots].sort().map((i) => es.call.slots[i].toLowerCase()))} (hora de ${Intl.DateTimeFormat().resolvedOptions().timeZone})`,
-  ...(topic && { tema: topic }),
+  mensaje: topic,
 });
 
-// Zwraca 'success', 'error' (serwer odrzucił) albo 'connError' (brak połączenia)
-export const sendContact = async ({ mode, name, email, message, call, trap, language }) => {
-  const fields = {
-    _subject: mode === 'call' ? `${es.tabs.call}: ${name}` : `${es.tabs.message}: ${name}`,
-    name,
+// np. "Growth: 10 miniaturas al mes"
+const planLabel = (plan) => {
+  if (!plan) return '';
+  return services[plan] ? `${services[plan].title}: ${services[plan].features[0]}` : es.form.otherPlan;
+};
+
+const toSheet = (data, images, trap) =>
+  fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...data, imagenes: images.map((url) => url.split(',')[1]), web: trap }),
+  });
+
+const toFormspree = (data, trap) => {
+  const body = new FormData();
+  body.append('_subject', `${data.tipo}: ${data.nombre}`);
+  Object.entries(data).forEach(([field, value]) => value && body.append(field, value));
+  body.append('_gotcha', trap);
+  return fetch(FORMSPREE_URL, { method: 'POST', body, headers: { Accept: 'application/json' } });
+};
+
+// Zwraca 'success', 'error' (serwer odrzucił) albo 'connError' (brak połączenia).
+// `trap` to pole niewidoczne dla ludzi: wypełniają je tylko boty.
+export const sendContact = async ({ mode, name, email, channel, plan, message, images, call, trap, language }) => {
+  const data = {
+    tipo: es.tabs[mode],
+    nombre: name,
     email,
-    ...(mode === 'call' ? callDetails(call) : { message }),
+    ...(mode === 'call' ? callDetails(call) : { canal: channel, pedido: planLabel(plan), mensaje: message }),
     idioma: language,
     pagina: window.location.pathname,
-    _gotcha: trap, // pole niewidoczne dla ludzi; wypełniają je tylko boty, a Formspree odrzuca takie wiadomości
   };
-  const body = new FormData();
-  Object.entries(fields).forEach(([key, value]) => body.append(key, value));
 
   try {
-    const response = await fetch(FORMSPREE_URL, { method: 'POST', body, headers: { Accept: 'application/json' } });
-    return response.ok ? 'success' : 'error';
+    const response = await (HAS_SHEET ? toSheet(data, mode === 'call' ? [] : images, trap) : toFormspree(data, trap));
+    if (!response.ok) return 'error';
+    track('Formulario enviado', { tipo: data.tipo, ...(data.pedido && { pedido: data.pedido }) });
+    return 'success';
   } catch {
     return 'connError';
   }

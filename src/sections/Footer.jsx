@@ -2,7 +2,9 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { creators, social, wordmarkWall } from '../data/data';
 import { GAMES, games } from '../data/games';
+import { LEGAL, legal } from '../data/legal';
 import { simulator } from '../data/simulator';
+import { legalReady } from '../data/titular';
 import { useLanguage } from '../context/LanguageContext';
 import { small } from '../lib/images';
 import { pathFor } from '../lib/routes';
@@ -70,10 +72,21 @@ const Footer = () => {
         </svg>
       </div>
 
-      <p className="mt-6 text-center text-[13px] text-paper-mute md:mt-8">
-        {/* Rok z przeglądarki, bo HTML powstaje przy budowaniu i po Nowym Roku byłby stary */}
-        © <span suppressHydrationWarning ref={(el) => el && (el.textContent = new Date().getFullYear())}>{new Date().getFullYear()}</span> ThumbPro+. {t.footer.rights}
-      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-[13px] text-paper-mute md:mt-8">
+        <p>
+          {/* Rok z przeglądarki, bo HTML powstaje przy budowaniu i po Nowym Roku byłby stary */}
+          © <span suppressHydrationWarning ref={(el) => el && (el.textContent = new Date().getFullYear())}>{new Date().getFullYear()}</span> ThumbPro+. {t.footer.rights}
+        </p>
+        {legalReady && LEGAL.map((page) => (
+          <a
+            key={page}
+            href={pathFor(language, { legal: page })}
+            className="py-1 transition-colors duration-300 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+          >
+            {legal[language][page].title}
+          </a>
+        ))}
+      </div>
     </footer>
   );
 };
