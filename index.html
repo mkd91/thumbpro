@@ -31,6 +31,50 @@
         navigation: auto;
       }
     </style>
+    <script>
+      // Teczka twórcy przy przejściu między stronami (components/Folder.jsx, style ::view-transition w src/index.css).
+      // Tutaj, bo przeglądarka pyta o to, zanim wczyta się reszta kodu.
+      (function () {
+        function name(selector, value) {
+          document.querySelectorAll(selector).forEach(function (el) {
+            el.style.viewTransitionName = value ? value(el) : 'none';
+          });
+        }
+        // Wyjście ze strony twórcy: zapamiętaj, czyja to teczka. Polecą tylko te miniatury, które widać na ekranie.
+        addEventListener('pageswap', function () {
+          var page = document.querySelector('[data-creator]');
+          try {
+            if (page) sessionStorage.setItem('folder', page.dataset.creator);
+            else sessionStorage.removeItem('folder');
+          } catch (e) {}
+          document.querySelectorAll('[data-land]').forEach(function (el) {
+            var box = el.getBoundingClientRect();
+            if (box.bottom < 0 || box.top > innerHeight) el.style.viewTransitionName = 'none';
+          });
+        });
+        // Powrót na stronę, na której widać tę teczkę: jej miniatury wracają do środka
+        addEventListener('pagereveal', function (event) {
+          var from = null;
+          try {
+            from = sessionStorage.getItem('folder');
+            sessionStorage.removeItem('folder');
+          } catch (e) {}
+          var folder = from && document.querySelector('[data-folder="' + from + '"]');
+          var box = folder && folder.getBoundingClientRect();
+          var back = event.viewTransition && box && box.bottom > 60 && box.top < innerHeight - 60;
+          name('[data-fly]');
+          name('[data-land]', back ? null : function (el) { return el.dataset.land; });
+          if (!back) return;
+          folder.querySelectorAll('[data-fly]').forEach(function (el) { el.style.viewTransitionName = el.dataset.fly; });
+          document.documentElement.dataset.vt = 'back';
+          var done = function () {
+            delete document.documentElement.dataset.vt;
+            name('[data-fly]');
+          };
+          event.viewTransition.finished.then(done, done);
+        });
+      })();
+    </script>
     <!-- Chrome pobiera stronę już po najechaniu na link do niej, więc otwiera się od razu -->
     <script type="speculationrules">
       {

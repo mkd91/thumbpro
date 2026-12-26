@@ -14,7 +14,7 @@ import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' };
-// Nazwa dla przejścia między stronami (patrz Folder i index.css)
+// Nazwa dla przejścia między stronami (patrz Folder, index.html i index.css)
 const lands = (name, style) => ({ 'data-land': name, style: { ...style, viewTransitionName: name } });
 
 // Tył teczki twórcy na całą szerokość strony. W przejściu ze strony głównej (Folder) mała teczka rośnie właśnie do niego.
@@ -72,7 +72,7 @@ const CreatorPage = ({ creator: id }) => {
 
   return (
     <>
-      <section id="top" className="relative pb-20 pt-[84px] md:pb-28 md:pt-[104px]">
+      <section id="top" data-creator={id} className="relative pb-20 pt-[84px] md:pb-28 md:pt-[104px]">
         <div className="relative [--thumb:calc((min(100vw,1200px)-40px)*0.5625)] md:[--thumb:calc((min(100vw,1200px)-64px)*0.5625)]">
           {/* Teczka kończy się w połowie pierwszej miniatury */}
           <FolderBack panel={panel} className="inset-x-2 bottom-[calc(84px+var(--thumb)*0.42)] top-0 md:inset-x-3.5 md:bottom-[calc(56px+var(--thumb)*0.46)]" />

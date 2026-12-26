@@ -23,8 +23,11 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Redes sociales del pie y botones de contacto directo | `social`, en `src/data/data.js` |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx`; su tamaño, `--arc-w`, en `src/index.css` |
 | Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js`; la luz naranja de detrás, `.wordmark-glow`, en `src/index.css` |
+| Vídeos que se encienden en la feed oscura de la portada | `spotlight`, en `src/data/data.js`; el movimiento, en `src/sections/Feed.jsx` y `.feed` en `src/index.css` |
+| Tarjeta de cada creador en la portada: titular y color de fondo | `headline` y `tint`, en `creators` (`src/data/data.js`); la tarjeta, en `src/sections/Creators.jsx` |
 | Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
-| Fondo de cada carpeta en la portada | `--field-a` y `--field-b`, al principio de `src/index.css` |
+| Animación al entrar en una carpeta y al volver | `::view-transition` en `src/index.css` y el script de `index.html` |
+| Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso`; su fondo, `--field-a` y `--field-b` en `src/index.css` |
 | Luz naranja del plan más elegido | `.plan-popular`, en `src/index.css` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
@@ -60,6 +63,8 @@ En `creators`, dentro de `src/data/data.js`, cada vídeo lleva el código del en
 - `more` son las demás miniaturas del portfolio hechas para ese canal, que salen debajo sin visitas.
 - `made` es cuántas miniaturas se han hecho para él (por ejemplo, `1200` se ve como «+1.200 miniaturas»). Con `null` no sale nada.
 - `quote` es una frase de su opinión. Si no hay, no sale ninguna.
+- `headline` es el titular de su tarjeta en la portada. Las visitas y los suscriptores que lleva se ponen solos.
+- En la tarjeta salen sus tres vídeos con más visitas.
 
 Los casos de las páginas de juego salen de `channels` y pueden tener tres o cuatro vídeos.
 

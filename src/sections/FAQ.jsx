@@ -7,7 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 // Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna. Symulator ma własne pytania (`questions`).
 const FAQ = ({ game, questions: own }) => {
   const { language, t } = useLanguage();
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState(0);
 
   const page = game && games[game][language];
   const questions = own ?? [
