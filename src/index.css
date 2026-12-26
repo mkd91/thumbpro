@@ -352,10 +352,22 @@ html[lang="pl"] #top .poster {
   filter: saturate(0.6) brightness(0.64);
 }
 
-/* Wielki napis w stopce: maska z liter "THUMBPRO" (krój "poster" zamieniony na krzywe) */
-.wordmark {
-  -webkit-mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
-  mask: url('./assets/wordmark.svg') 0 0 / 100% auto no-repeat;
+/* Światło za pomarańczowym plusem w stopce (lib/wordmark.js) */
+.wordmark-glow {
+  position: absolute;
+  left: 95.15%;
+  top: 50%;
+  width: 66%;
+  aspect-ratio: 1.6;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(255 92 31 / 0.34), rgb(255 92 31 / 0.17) 34%, rgb(255 92 31 / 0.06) 66%, transparent);
+}
+@media (max-width: 639px) {
+  .wordmark-glow {
+    left: 89%;
+    top: 75%;
+    width: 150%;
+  }
 }
 
 /* Najczęściej wybierany plan: ciemna karta, a od dołu pomarańczowe światło, które wychodzi też pod nią */

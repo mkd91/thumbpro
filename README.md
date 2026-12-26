@@ -21,7 +21,8 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
 | Antes y después | `src/sections/BeforeAfter.jsx` |
 | Redes sociales del pie y botones de contacto directo | `social`, en `src/data/data.js` |
-| Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
+| Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx`; su tamaño, `--arc-w`, en `src/index.css` |
+| Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js`; la luz naranja de detrás, `.wordmark-glow`, en `src/index.css` |
 | Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
 | Fondo de cada carpeta en la portada | `--field-a` y `--field-b`, al principio de `src/index.css` |
 | Luz naranja del plan más elegido | `.plan-popular`, en `src/index.css` |

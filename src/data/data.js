@@ -68,13 +68,6 @@ export const homeWall = spread([
   galleries.cs2.slice(0, 3),
 ]);
 
-// Miniatury, które wypełniają wielki napis w stopce (3 rzędy po 8). Najjaśniejsze, bo napis leży na czarnym.
-export const wordmarkWall = [
-  'valorant-19', 'overwatch-2-32', 'marvel-rivals-06', 'valorant-05', 'overwatch-2-15', 'valorant-41', 'overwatch-2-19', 'cs2-02',
-  'overwatch-2-28', 'valorant-01', 'vlogs-06', 'overwatch-2-18', 'valorant-30', 'marvel-rivals-13', 'valorant-36', 'overwatch-2-26',
-  'valorant-46', 'marvel-rivals-22', 'overwatch-2-08', 'valorant-42', 'cs2-08', 'overwatch-2-11', 'valorant-12', 'vlogs-04',
-].map((id) => byId[id]);
-
 // --- KANAŁY KLIENTÓW ---
 // Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
 // Film bez `img` bierze miniaturę z YouTube. `quote` to dosłowny fragment opinii z translations.js (bez niej nie ma cytatu).
