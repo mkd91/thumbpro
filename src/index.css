@@ -157,6 +157,22 @@ body {
   @apply bg-signal text-night;
 }
 
+/* Przyciski i linki: kliknięcie nie zaznacza napisu. Linki wewnątrz tekstu można zaznaczyć i skopiować. */
+@layer base {
+  a, button, summary, label:has(input:is([type="checkbox"], [type="radio"], [type="file"])) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Cel skoku z menu dostaje fokus (lib/motion.js), ale to nie przycisk, więc bez obwódki */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  p a, blockquote a {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
 @layer components {
   /* Nagłówki sekcji: spokojne, normalna szerokość */
   .title {
@@ -253,6 +269,7 @@ html[lang="pl"] #top .poster {
   --m: 8px;                              /* bloki (gradient, feed, stopka): odstęp od brzegu ekranu, róg i ich własne linie */
   --round: 28px;
   --cell: max(16px, calc(50% - 632px));
+  --arc-w: clamp(270px, 27vw, 560px);    /* szerokość miniatury na łuku w Hero */
 }
 @media (min-width: 768px) {
   :root {
@@ -314,7 +331,18 @@ html[lang="pl"] #top .poster {
   .dawn::before { left: var(--cell); }
   .dawn::after { right: var(--cell); }
   .dawn-hero {
-    bottom: calc(clamp(270px, 27vw, 560px) * 0.42); /* szerokość miniatury w ArcStrip */
+    bottom: calc(var(--arc-w) * 0.42);
+  }
+  /* Brzegi łuku miniatur. Maska na samym łuku kazałaby liczyć ją od nowa w każdej klatce, a ta warstwa rysuje się raz. */
+  .hero-edges {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--page);
+    clip-path: inset(calc(100% - var(--arc-w) * 0.86) 0 0);
+    -webkit-mask-image: linear-gradient(to right, #000, transparent 7%, transparent 93%, #000);
+    mask-image: linear-gradient(to right, #000, transparent 7%, transparent 93%, #000);
+    pointer-events: none;
   }
   .rule-dawn {
     --x: var(--cell);
@@ -412,7 +440,7 @@ html[data-theme="dark"] .plan-popular {
 /* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translateY(18px); /* nie translate3d: każdy czekający element miałby własną warstwę na karcie graficznej */
 }
 .reveal.in {
   opacity: 1;
@@ -460,7 +488,7 @@ html[data-theme="dark"] .plan-popular {
 .reveal-words .word {
   opacity: 0;
   filter: blur(8px);
-  transform: translate3d(0, 0.4em, 0);
+  transform: translateY(0.4em);
 }
 .reveal-words.in .word {
   opacity: 1;

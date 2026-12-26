@@ -2,8 +2,11 @@ import React from 'react';
 import { cn } from './UI';
 
 // Kafelek do zaznaczenia: dzień i pora rozmowy albo pakiet
+// Podwójne kliknięcie liczy się jak jedno, bo inaczej zaznaczałoby i od razu odznaczało.
+const onClick = (e) => e.detail === 2 && e.target.tagName !== 'INPUT' && e.preventDefault();
+
 const Choice = ({ checked, onChange, label, className, children }) => (
-  <label className="cursor-pointer">
+  <label onClick={onClick} className="cursor-pointer select-none">
     <input type="checkbox" checked={checked} onChange={onChange} aria-label={label} className="peer sr-only" />
     <span
       className={cn(

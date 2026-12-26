@@ -10,12 +10,13 @@ import NotFoundPage from './pages/NotFoundPage';
 import SimulatorPage from './pages/SimulatorPage';
 import { useLanguage } from './context/LanguageContext';
 import { initTracking } from './lib/analytics';
-import { initReveal, initSmoothAnchors } from './lib/motion';
+import { initReveal, initSmoothAnchors, initSteadyClicks } from './lib/motion';
 
 function App() {
   const { game, creator, simulator, legal, notFound } = useLanguage();
 
   useEffect(() => initSmoothAnchors(), []);
+  useEffect(() => initSteadyClicks(), []);
   useEffect(() => initReveal(), []);
   useEffect(() => initTracking(), []);
 

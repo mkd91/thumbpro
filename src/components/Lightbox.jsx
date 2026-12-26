@@ -96,7 +96,8 @@ const Slide = ({ v, item, alt, size, current, near, hd, shown, slides }) => {
       }}
       data-slide={v}
       aria-hidden={!current}
-      className={cn('absolute left-1/2 top-1/2', !current && 'cursor-pointer')}
+      // Miniatura i jej przygaszenie to osobne warstwy: rysują się raz, a w ruchu karta graficzna tylko je przesuwa
+      className={cn('absolute left-1/2 top-1/2 will-change-transform', !current && 'cursor-pointer')}
       style={{ width: size.width, height: size.height, marginLeft: -size.width / 2, marginTop: -size.height / 2 - LIFT }}
     >
       {/* Cień w kolorach miniatury */}
@@ -111,7 +112,7 @@ const Slide = ({ v, item, alt, size, current, near, hd, shown, slides }) => {
         />
       )}
       <div data-frame className="relative h-full w-full overflow-hidden rounded-[16px] bg-ink md:rounded-[24px]">
-        <div data-image className="h-full w-full">
+        <div data-image className="h-full w-full will-change-[opacity]">
           {/* Najpierw obrazek z siatki (już wczytany), na nim duży AVIF; starsze przeglądarki dostają WebP 960 px */}
           <img {...gridImage(item)} sizes="(min-width: 1024px) 365px, 47vw" alt={current ? alt : ''} draggable={false} className="h-full w-full object-cover" />
           {hd && (

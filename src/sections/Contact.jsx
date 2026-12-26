@@ -11,7 +11,7 @@ import { HAS_SHEET, sendContact } from '../lib/contact';
 import { pathFor } from '../lib/routes';
 
 const LabelText = ({ optional, children }) => (
-  <span className="mb-2 block text-sm font-medium text-paper">
+  <span className="mb-2 block select-none text-sm font-medium text-paper">
     {children} {optional && <span className="font-normal text-paper-mute">({optional})</span>}
   </span>
 );
