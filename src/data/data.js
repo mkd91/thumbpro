@@ -231,7 +231,7 @@ export const clients = [
   },
 ];
 
-// --- WYRÓŻNIONY FILM (scena "feed") ---
+// --- WYRÓŻNIONY FILM (pierwszy w scenie "feed" i przykład w symulatorze) ---
 // `widths`: rozmiary pliku, jeśli inne niż 640, 960 i 1600.
 export const featuredCase = {
   title: "SI CRUZAS LA LÍNEA GANAS 100€",
@@ -249,7 +249,10 @@ export const featuredCase = {
 //   `videos` – duże, z wyświetleniami, od najczęściej oglądanych (pierwszych pięć jest też w teczce),
 //   `more` – pozostałe z portfolio zrobione dla tego kanału.
 // `quote`: dosłowny fragment opinii z translations.js (opcjonalnie).
+// `headline`: nagłówek przy teczce na stronie głównej. Dostaje wyświetlenia najpopularniejszego filmu ("1,2 M de visitas")
+//   i subskrypcje kanału ("11,8 K"), zawsze bieżące.
 // `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "+1.200 miniaturas"; null – nic).
+// `tint`: kolor pola, na którym teczka leży na stronie głównej (widać go tylko trochę).
 // `colors`: tył teczki od góry do dołu (ostatni to też kolor cienia).
 // `glass`: szkło z przodu teczki u góry i u dołu, półprzezroczyste; `onGlass` – kolor napisów na nim.
 // `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
@@ -261,7 +264,13 @@ export const creators = [
     id: 'black',
     client: clients[0],
     made: 1000,
+    headline: {
+      es: (views) => `${views} en un solo vídeo`,
+      en: (views) => `${views} on a single video`,
+      pl: (views) => `${views} jednego filmu`,
+    },
     quote: black.quote,
+    tint: '#f5203a',
     colors: ['#ff4a5a', '#f5203a', '#b90a1d'],
     glass: ['rgb(255 122 132 / 0.6)', 'rgb(214 12 36 / 0.86)'],
     onGlass: '#ffffff',
@@ -288,7 +297,13 @@ export const creators = [
     id: 'toniki',
     client: clients[1],
     made: 1200,
+    headline: {
+      es: () => "Sus dos canales: Overwatch 2 y Marvel Rivals",
+      en: () => "Both of his channels: Overwatch 2 and Marvel Rivals",
+      pl: () => "Oba jego kanały: Overwatch 2 i Marvel Rivals",
+    },
     quote: tonikiRivals.quote,
+    tint: '#f4923f',
     colors: ['#ffb670', '#f4923f', '#c9661c'],
     glass: ['rgb(255 214 170 / 0.62)', 'rgb(240 142 62 / 0.86)'],
     onGlass: '#1a0d05',
@@ -332,11 +347,17 @@ export const creators = [
     id: 'starwraith',
     client: clients[2],
     made: 1000,
+    headline: {
+      es: (views) => `${views} con una guía de ARC Raiders`,
+      en: (views) => `${views} on an ARC Raiders guide`,
+      pl: (views) => `${views} poradnika do ARC Raiders`,
+    },
     quote: {
       es: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido.",
       en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
       pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
     },
+    tint: '#4a3f39',
     colors: ['#5d524d', '#3a322e', '#1a1614'],
     glass: ['rgb(140 126 119 / 0.55)', 'rgb(34 28 25 / 0.88)'],
     onGlass: '#ffffff',
@@ -381,6 +402,12 @@ export const creators = [
     id: 'zok3r',
     client: { ...zok3r, short: "ZoK3R", image: zok3r.avatar },
     made: 500,
+    headline: {
+      es: (views, subscribers) => `${views} con ${subscribers} suscriptores`,
+      en: (views, subscribers) => `${views} with ${subscribers} subscribers`,
+      pl: (views, subscribers) => `${views} przy ${subscribers} subskrypcji`,
+    },
+    tint: '#6f9a8b',
     colors: ['#ffffff', '#e9e5e0', '#bdb6ae'],
     glass: ['rgb(255 255 255 / 0.58)', 'rgb(240 236 231 / 0.88)'],
     onGlass: '#18120e',
@@ -395,6 +422,17 @@ export const creators = [
       },
     ],
   },
+];
+
+// --- SCENA "FEED" NA STRONIE GŁÓWNEJ ---
+// Filmy, które po kolei zapalają się w feedzie (pierwszy świeci od początku). Liczba zgodna z SLOTS w sections/Feed.jsx.
+const starwraithVideos = creators[2].groups[0].videos;
+export const spotlight = [
+  featuredCase,
+  { ...toniki.videos[0], channel: toniki.name, avatar: toniki.avatar },
+  { ...starwraithVideos[0], channel: clients[2].name, avatar: clients[2].image },
+  { ...tonikiRivals.videos[0], channel: tonikiRivals.name, avatar: tonikiRivals.avatar },
+  { ...zok3r.videos[0], channel: zok3r.name, avatar: zok3r.avatar },
 ];
 
 export const creatorVideos = (creator) => creator.groups.flatMap((group) => group.videos);

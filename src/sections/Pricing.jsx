@@ -53,6 +53,7 @@ const Pricing = () => {
                   <span className={cn("title", plan.price.length > 9 ? "text-[30px] !leading-[46px]" : "whitespace-nowrap text-[44px] !leading-[46px]")}>{plan.price}</span>
                   {plan.monthly && <span className="whitespace-nowrap text-sm text-paper-dim">{t.services.perMonth}</span>}
                 </p>
+                <p className="mt-1 text-[14px] font-medium text-paper-dim sm:min-h-[21px]">{plan.each}</p>
 
                 <ul className="mt-6 flex-1 space-y-3 text-[15px] leading-snug">
                   {plan.features.map((feature) => (

@@ -84,44 +84,89 @@
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
 }
 
-/* Przejście między stronami (włącza je @view-transition w index.html): tył teczki rośnie do nagłówka strony twórcy,
-   a miniatury i logo lecą z niej na swoje miejsca (Folder i CreatorPage) */
+/* --- PRZEJŚCIE TECZKA ↔ STRONA TWÓRCY --- (włącza je @view-transition w index.html, a nazwy nadają Folder i skrypt w index.html)
+   Tam: przód teczki się otwiera, jej tył rośnie do nagłówka strony twórcy, a miniatury i logo lecą na swoje miejsca.
+   Z powrotem (html[data-vt="back"]): miniatury wracają do teczki, a dopiero potem zamyka się przód. */
+::view-transition-old(root) {
+  animation-duration: 0.22s;
+}
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+}
 ::view-transition-group(folder-back),
 ::view-transition-group(sheet-0),
 ::view-transition-group(sheet-1),
 ::view-transition-group(sheet-2),
 ::view-transition-group(creator-avatar) {
   animation-duration: 0.7s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: cubic-bezier(0.55, 0, 0.1, 1);
 }
-/* Mała teczka i duży nagłówek mają różne proporcje: oba obrazki wypełniają wspólną, rosnącą ramkę */
+/* Mała teczka i duży nagłówek mają różne proporcje: oba obrazki wypełniają wspólną, zmieniającą się ramkę */
 ::view-transition-old(folder-back),
 ::view-transition-new(folder-back) {
   height: 100%;
   object-fit: fill;
 }
-/* Przód teczki opada i znika, a razem z nim rozmycie szkła (inaczej zostałoby na miniaturach do końca przejścia) */
-::view-transition-group(folder-front) {
-  animation: folder-clear 0.38s ease-in both;
+::view-transition-old(folder-front):only-child {
+  transform-origin: 50% 100%;
+  animation: flap-open 0.26s cubic-bezier(0.4, 0, 1, 0.7) both;
 }
-::view-transition-old(folder-front) {
-  animation: folder-drop 0.38s cubic-bezier(0.5, 0, 0.75, 0) both;
+@keyframes flap-open {
+  55% { opacity: 1; }
+  to { opacity: 0; transform: perspective(60vw) rotateX(-84deg); }
 }
-@keyframes folder-clear {
-  to { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
-}
-@keyframes folder-drop {
-  to { opacity: 0; transform: translateY(38%); }
+::view-transition-old(folder-pill):only-child,
+::view-transition-old(sheet-3):only-child,
+::view-transition-old(sheet-4):only-child {
+  animation-duration: 0.2s;
 }
 /* Napisy na teczce pojawiają się, gdy jest już prawie na miejscu */
 ::view-transition-new(creator-back),
 ::view-transition-new(creator-title),
 ::view-transition-new(creator-heading) {
-  animation: land-text 0.42s var(--ease) 0.26s both;
+  animation: land-text 0.42s var(--ease) 0.36s both;
 }
 @keyframes land-text {
   from { opacity: 0; transform: translateY(10px); }
 }
+::view-transition-old(creator-back):only-child,
+::view-transition-old(creator-title):only-child,
+::view-transition-old(creator-heading):only-child {
+  animation-duration: 0.18s;
+}
+
+html[data-vt='back']::view-transition-new(folder-front) {
+  transform-origin: 50% 100%;
+  animation: flap-close 0.46s cubic-bezier(0.3, 1.3, 0.5, 1) 0.42s both;
+}
+@keyframes flap-close {
+  from { opacity: 0; transform: perspective(60vw) rotateX(-84deg); }
+  35% { opacity: 1; }
+}
+html[data-vt='back']::view-transition-new(folder-pill) {
+  animation: pill-in 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) 0.66s both;
+}
+@keyframes pill-in {
+  from { opacity: 0; transform: scale(0.4); }
+}
+/* Miniatury, których na stronie twórcy już nie było widać, wpadają do teczki z góry */
+html[data-vt='back']::view-transition-new(sheet-0):only-child,
+html[data-vt='back']::view-transition-new(sheet-1):only-child,
+html[data-vt='back']::view-transition-new(sheet-2):only-child,
+html[data-vt='back']::view-transition-new(sheet-3):only-child,
+html[data-vt='back']::view-transition-new(sheet-4):only-child {
+  animation: sheet-drop 0.5s cubic-bezier(0.22, 1.12, 0.36, 1) 0.24s both;
+}
+html[data-vt='back']::view-transition-new(sheet-2):only-child { animation-delay: 0.1s; }
+html[data-vt='back']::view-transition-new(sheet-1):only-child { animation-delay: 0.17s; }
+@keyframes sheet-drop {
+  from { opacity: 0; transform: translateY(-55%) rotate(-5deg) scale(0.92); }
+}
+/* Teczka, do której wracamy, jest od razu zamknięta */
+html[data-vt='back'] :is(.folder-sheet, .folder-front, .folder-ghost, .folder-pill) {
+  transition: none;
+}
+
 /* Kolejność taka jak w teczce, także przy powrocie. Menu zostaje na wierzchu i się nie rusza. */
 ::view-transition-group(folder-back),
 ::view-transition-group(sheet-3),
@@ -375,9 +420,219 @@ html[lang="pl"] #top .poster {
   }
 }
 
-/* Inne miniatury w feedzie: przygaszone na stałe, żeby od początku świeciła ta jedna */
+/* --- FEED --- (sections/Feed.jsx) */
+.feed {
+  --h: 508px;
+  --top: 152px;  /* górny brzeg powiększonej miniatury i pierwszego rzędu feedu */
+  --foot: 148px; /* miejsce na podpis i paski pod nią */
+  --w: min(100vw - 2 * var(--m) - 28px, 560px); /* bez %, bo liczy się z niej też wysokość */
+  height: var(--h);
+}
+/* Polski tytuł ma w telefonie trzy linie */
+html[lang='pl'] .feed {
+  --h: 540px;
+  --top: 184px;
+}
+@media (min-width: 768px) {
+  .feed,
+  html[lang='pl'] .feed {
+    --h: clamp(640px, 95svh, 1000px);
+    --top: 178px;
+    --foot: 168px;
+    --w: min(100vw - 2 * var(--m) - 96px, (var(--h) - var(--top) - var(--foot)) * 16 / 9);
+  }
+}
+/* Inne miniatury w feedzie są przygaszone na stałe, a gdy jedna świeci, cały feed ciemnieje jeszcze trochę */
 .feed-thumb {
   filter: saturate(0.6) brightness(0.64);
+  transition: filter 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .feed-thumb:hover { filter: none; }
+}
+.feed-wall {
+  top: calc(var(--top) + 4px);
+  transition: opacity 0.9s var(--ease);
+}
+.feed[data-lit] .feed-wall {
+  opacity: 0.6;
+}
+.feed-veil {
+  background: linear-gradient(to top, rgb(var(--panel)) 118px, transparent 230px);
+}
+@media (min-width: 768px) {
+  .feed-veil { background: linear-gradient(to top, rgb(var(--panel)) 60px, transparent 340px); }
+}
+/* Ciepłe światło za powiększoną miniaturą */
+.feed-glow {
+  left: calc(50% - var(--w) * 0.8);
+  top: calc(var(--top) - var(--w) * 0.14);
+  width: calc(var(--w) * 1.6);
+  height: calc(var(--w) * 0.84);
+  background: radial-gradient(closest-side, rgb(255 92 31 / 0.42), rgb(255 92 31 / 0.16) 55%, transparent);
+  opacity: 0;
+  transition: opacity 1.1s ease 0.15s;
+  pointer-events: none;
+}
+.feed[data-lit] .feed-glow {
+  opacity: 1;
+}
+.feed-spot {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: var(--top);
+  width: var(--w);
+  z-index: 1;
+  transform: translate(var(--x, 0), var(--y, 0)) scale(var(--s, 1));
+}
+.feed-spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--panel));
+  opacity: 0.42;
+}
+.feed-spot[data-spot='back'] { z-index: 2; }
+.feed-spot[data-spot='on'] {
+  z-index: 3;
+  transform: none;
+}
+.feed-spot[data-spot='on']::after { opacity: 0; }
+.feed[data-ready] .feed-spot { transition: transform 0.95s cubic-bezier(0.55, 0, 0.1, 1); }
+.feed[data-ready] .feed-spot::after { transition: opacity 0.7s ease; }
+.feed[data-ready] .feed-spot[data-spot='on'],
+.feed[data-ready] .feed-spot[data-spot='on']::after { transition-delay: 0.12s; }
+.feed-foot {
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  top: calc(var(--top) + var(--w) * 9 / 16 + 16px);
+}
+@media (min-width: 768px) {
+  .feed-foot { top: calc(var(--top) + var(--w) * 9 / 16 + 22px); }
+}
+.feed-caption {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.feed-caption[data-on] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--ease) 0.45s, transform 0.7s var(--ease) 0.45s;
+}
+.feed-bar {
+  transform-origin: 0 50%;
+  animation: feed-bar linear both;
+}
+@keyframes feed-bar {
+  from { transform: scaleX(0); }
+}
+
+/* Pole pod teczką na stronie głównej: tło strony z odrobiną koloru twórcy (--tint) */
+.case-field {
+  background: radial-gradient(70% 62% at 50% 44%, var(--field-a), var(--field-b));
+  background: radial-gradient(75% 66% at 50% 44%, color-mix(in srgb, var(--tint) 8%, var(--page)), color-mix(in srgb, var(--tint) 25%, var(--page)));
+}
+
+/* --- TECZKA TWÓRCY --- (components/Folder.jsx)
+   Miniatura jest w jednym z trzech położeń: zamknięta (zmienne --c…), otwarta (--o…) albo czeka nad pustą teczką na pierwszy wjazd na ekran. */
+.folder {
+  --spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+.folder-sheet {
+  --x: 0em;
+  --y: var(--cy);
+  --r: 0deg;
+  --s: var(--cs);
+  --lift: 0em;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, 0) translate(var(--x), var(--y)) rotate(var(--r)) translateY(var(--lift)) scale(var(--s));
+  transition: transform 0.7s var(--spring);
+}
+.folder[data-open] .folder-sheet {
+  --x: var(--ox);
+  --y: var(--oy);
+  --r: var(--or);
+  --s: var(--os);
+}
+/* Wskazana miniatura wysuwa się przed pozostałe */
+.folder-sheet[data-up] {
+  --lift: -2.4em;
+  z-index: 6 !important;
+}
+@media (hover: hover) {
+  .folder[data-open] .folder-sheet:hover {
+    --lift: -1.6em;
+  }
+}
+.folder-front {
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--spring);
+}
+.folder[data-open] .folder-front {
+  transform: rotateX(-30deg);
+}
+/* Główna miniatura widziana przez szkło: leży dokładnie tam, gdzie ona, gdy teczka jest zamknięta */
+.folder-ghost {
+  inset: -4.5em 2.5em auto;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  filter: blur(1.5em) saturate(1.5);
+  transition: opacity 0.6s var(--ease), transform 0.7s var(--spring);
+}
+.folder[data-open] .folder-ghost {
+  opacity: 0.4;
+  transform: translateY(-3.5em) scale(0.9);
+}
+.folder-pill {
+  transform: rotate(5deg);
+  transition: transform 0.7s var(--spring);
+}
+.folder[data-open] .folder-pill {
+  transform: translate(0.4em, -7.7em) rotate(-3deg);
+}
+.folder-arrow {
+  transition: transform 0.45s var(--ease);
+}
+.folder[data-open] .folder-arrow {
+  transform: translateX(0.22em);
+}
+
+.folder[data-stage='waiting'] :is(.folder-sheet, .folder-front, .folder-ghost, .folder-pill) {
+  transition: none;
+}
+.folder[data-stage='waiting'] .folder-ghost {
+  opacity: 0;
+}
+.folder[data-stage='waiting'] .folder-sheet {
+  --y: -8em;
+  --r: calc(var(--or) * 0.7 - 5deg);
+  --s: 0.9;
+  opacity: 0;
+}
+.folder[data-stage='waiting'] .folder-front {
+  transform: rotateX(-46deg);
+}
+.folder[data-stage='waiting'] .folder-pill {
+  transform: rotate(-20deg) scale(0);
+}
+/* Najgłębsza wpada pierwsza, główna ostatnia */
+.folder[data-stage='landing'] .folder-sheet {
+  --at: calc((4 - var(--i)) * 95ms);
+  transition:
+    transform 0.75s var(--spring) var(--at),
+    opacity 0.18s linear var(--at);
+}
+.folder[data-stage='landing'] .folder-front {
+  transition: transform 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) 0.52s;
+}
+.folder[data-stage='landing'] .folder-ghost {
+  transition: opacity 0.45s ease 0.42s;
+}
+.folder[data-stage='landing'] .folder-pill {
+  transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.86s;
 }
 
 /* Światło za pomarańczowym plusem w stopce (lib/wordmark.js) */
@@ -389,6 +644,7 @@ html[lang="pl"] #top .poster {
   aspect-ratio: 1.6;
   transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgb(255 92 31 / 0.34), rgb(255 92 31 / 0.17) 34%, rgb(255 92 31 / 0.06) 66%, transparent);
+  pointer-events: none; /* światło sięga nad linki stopki */
 }
 @media (max-width: 639px) {
   .wordmark-glow {
@@ -409,32 +665,31 @@ html[data-theme="dark"] .plan-popular {
   box-shadow: var(--ring), 0 34px 70px -30px rgb(255 92 31 / 0.5);
 }
 
-/* Kroki (Workflow): numer zapala się, potem linia dochodzi do następnego */
-.step-line {
-  position: absolute;
-  top: 58px;
-  bottom: 10px;
-  left: 23px;
-  width: 2px;
-  border-radius: 2px;
-  background: rgb(var(--paper) / 0.1);
+/* --- KROKI --- (sections/Workflow.jsx) małe sceny z jednej miniatury */
+.scene {
+  background: radial-gradient(75% 80% at 50% 45%, var(--field-a), var(--field-b));
 }
-.step-line::after {
-  content: '';
+.brief { transform: rotate(-2deg); }
+.brief-shot { transform: rotate(calc((var(--i) - 1) * 4deg)); }
+.layers {
+  --gap: 39px;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) translateY(44px) rotateX(55deg) rotateZ(-34deg);
+}
+.layer {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: rgb(var(--signal));
-  transform-origin: 0 0;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.95);
+  transform: translateZ(calc(var(--i) * var(--gap)));
 }
-@media (min-width: 768px) {
-  .step-line {
-    top: 23px;
-    bottom: auto;
-    left: calc(50% + 38px);
-    width: calc(100% - 76px);
-    height: 2px;
-  }
+.layer-base { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), -26px 34px 50px -12px rgb(60 26 6 / 0.42); }
+.review { transform: translateY(12px) rotate(1.5deg); }
+/* Przygaszony znaczek, zanim poprawka jest zrobiona */
+.review-dim {
+  background: radial-gradient(34% 62% at 71% 40%, rgb(18 8 40 / 0.72), rgb(18 8 40 / 0.4) 60%, transparent);
+  opacity: 0;
 }
 
 /* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
@@ -450,35 +705,43 @@ html[data-theme="dark"] .plan-popular {
     transform 0.8s var(--ease) var(--d, 0ms);
 }
 
-/* Kroki po kolei */
-.reveal-steps .step-number {
-  color: rgb(var(--signal-ink));
-  background: rgb(var(--ink-900));
-  box-shadow: var(--shadow-soft);
-  text-shadow: none;
+/* Sceny kroków: karta wjeżdża jak inne elementy, a potem porusza się jej środek */
+.reveal-scene {
+  opacity: 0;
+  transform: translateY(22px);
 }
-.reveal-steps .step-line::after {
-  transform: scale(1, 0);
-}
-.reveal-steps.in .step-number {
-  animation: step-on 0.5s var(--ease) calc(0.25s + var(--i) * 0.85s) forwards;
-}
-.reveal-steps.in .step-line::after {
+.reveal-scene.in {
+  opacity: 1;
   transform: none;
-  transition: transform 0.6s cubic-bezier(0.5, 0, 0.3, 1) calc(0.5s + var(--i) * 0.85s);
+  transition: opacity 0.7s var(--ease) var(--d), transform 0.8s var(--ease) var(--d);
 }
-@media (min-width: 768px) {
-  .reveal-steps:not(.in) .step-line::after {
-    transform: scale(0, 1);
-  }
+.reveal-scene :is(.brief-shot, .brief-send, .review-note, .review-check) {
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s linear;
+  transition-delay: calc(var(--d) + var(--at, 0ms));
 }
-@keyframes step-on {
-  40% { transform: scale(1.12); }
-  to {
-    color: #fff;
-    background: linear-gradient(180deg, #ff8442 0%, #fb5f1c 52%, #ec4204 100%);
-    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), 0 1px 2px rgb(150 40 0 / 0.3), 0 6px 14px -7px rgb(243 74 8 / 0.5);
-  }
+.reveal-scene .brief-shot { --at: calc(420ms + var(--i) * 110ms); }
+.reveal-scene .brief-send { --at: 820ms; }
+.reveal-scene .review-note { --at: 480ms; }
+.reveal-scene .review-check { --at: 1250ms; }
+.reveal-scene:not(.in) :is(.brief-send, .review-note, .review-check) {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.reveal-scene:not(.in) .brief-shot {
+  opacity: 0;
+  transform: translateY(26px) rotate(-14deg) scale(0.8);
+}
+.reveal-scene .layer {
+  transition: transform 1.1s cubic-bezier(0.3, 1.25, 0.4, 1) calc(var(--d) + 380ms);
+}
+.reveal-scene:not(.in) .layer {
+  transform: translateZ(calc(var(--i) * 1px));
+}
+.reveal-scene .review-dim {
+  transition: opacity 0.7s ease calc(var(--d) + 1250ms);
+}
+.reveal-scene:not(.in) .review-dim {
+  opacity: 1;
 }
 
 /* Nagłówki wchodzą słowo po słowie: z rozmycia do ostrości */
