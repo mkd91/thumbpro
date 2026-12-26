@@ -80,7 +80,7 @@ const CreatorPage = ({ creator: id }) => {
           <a
             href={`${pathFor(language)}#casos`}
             {...lands('creator-back', { color: onPanel })}
-            className="group absolute left-[30px] top-px flex h-[38px] items-center gap-1.5 rounded-full text-[14px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-current md:left-[42px] md:h-[46px] md:text-[15px]"
+            className="group absolute left-[30px] top-px z-10 flex h-[38px] items-center gap-1.5 rounded-full text-[14px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-current md:left-[42px] md:h-[46px] md:text-[15px]"
           >
             <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
             {t.creators.all}

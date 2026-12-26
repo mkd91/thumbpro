@@ -389,6 +389,7 @@ html[lang="pl"] #top .poster {
   aspect-ratio: 1.6;
   transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgb(255 92 31 / 0.34), rgb(255 92 31 / 0.17) 34%, rgb(255 92 31 / 0.06) 66%, transparent);
+  pointer-events: none; /* światło sięga nad linki stopki */
 }
 @media (max-width: 639px) {
   .wordmark-glow {
