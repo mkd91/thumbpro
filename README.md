@@ -20,8 +20,9 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Degradado de la cabecera y del contacto | `--dawn-a` (arriba) y `--dawn-b` (abajo), al principio de `src/index.css` |
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
 | Antes y después | `src/sections/BeforeAfter.jsx` |
-| Redes sociales del pie | `social`, en `src/data/data.js` |
-| Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx` |
+| Redes sociales del pie y botones de contacto directo | `social`, en `src/data/data.js` |
+| Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx`; su tamaño, `--arc-w`, en `src/index.css` |
+| Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js`; la luz naranja de detrás, `.wordmark-glow`, en `src/index.css` |
 | Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
 | Fondo de cada carpeta en la portada | `--field-a` y `--field-b`, al principio de `src/index.css` |
 | Luz naranja del plan más elegido | `.plan-popular`, en `src/index.css` |
@@ -68,9 +69,34 @@ Un creador nuevo necesita además su canal en `channels` o en `clients`, un logo
 
 Está en `/simulador-miniaturas`, `/en/thumbnail-simulator` y `/pl/symulator-miniatur`. La imagen no se sube a ningún sitio: se abre en el navegador de quien la prueba. Los tamaños están medidos en YouTube el 24/12/2026; si YouTube los cambia, se corrigen en `src/simulator/data.js` y `src/simulator/views.jsx`.
 
+## Formulario de contacto
+
+`api/contact.js` recibe el formulario y lo pasa a un script de Google (`google/contacto.gs`). El script lo apunta en una hoja de cálculo y lo manda por email, con las imágenes adjuntas y un botón para responder a esa persona.
+
+Para conectarlo:
+
+1. Crea una hoja de cálculo nueva en Google y abre **Extensiones › Apps Script**.
+2. Borra lo que haya, pega `google/contacto.gs` entero y guarda.
+3. Pulsa **Ejecutar** (con la función `preparar` elegida) y da los permisos. Llega un email de prueba y la hoja queda lista.
+4. **Implementar › Nueva implementación**, tipo **Aplicación web**, ejecutar como **Yo**, acceso para **Cualquier usuario**.
+5. Copia la dirección, que acaba en `/exec`, y ponla en `SHEET_URL`, dentro de `api/contact.js`.
+
+Mientras `SHEET_URL` esté vacío, el formulario va a Formspree como antes y no deja adjuntar imágenes.
+
+- El email que recibe los avisos es `AVISAR_A`, en el script.
+- Si cambias el script, hay que publicarlo otra vez en **Implementar › Gestionar implementaciones** (lápiz › Versión: Nueva). La dirección sigue siendo la misma.
+
 ## Llamadas de 15 minutos
 
-El formulario envía la petición por email con los días y el momento que marca el cliente. Para que reserven hora directamente, basta con poner el enlace del calendario (por ejemplo, de Cal.com) en `callUrl`, dentro de `src/data/data.js`.
+El formulario envía la petición con los días y el momento que marca el cliente. Para que reserven hora directamente, pon el enlace de la página de reservas de Google Calendar en `callUrl`, dentro de `src/data/data.js`.
+
+## Visitas
+
+Se miden con Umami, sin cookies. Pon el **Website ID** en `analytics`, dentro de `src/data/data.js`. Además de las visitas, cuenta los clics en «Pedir miniatura», en los planes, en la llamada y en X, y los formularios enviados (`src/lib/analytics.js`).
+
+## Aviso legal y privacidad
+
+Los datos del titular están en `src/data/titular.js`. Mientras falte alguno, esas dos páginas y sus enlaces no salen en la web. Los textos están en `src/data/legal.js`, en los tres idiomas. Si cambias qué datos se piden o qué servicios se usan, cambia también la política.
 
 ## Visualizaciones y suscriptores
 

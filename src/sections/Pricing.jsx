@@ -2,6 +2,7 @@ import React from 'react';
 import { Check } from 'lucide-react';
 import { Roll, Section, SectionTitle, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
+import { track } from '../lib/analytics';
 import { scrollToId } from '../lib/motion';
 
 const PLANS = ['starter', 'growth', 'studio', 'sub'];
@@ -13,8 +14,9 @@ const Pricing = () => {
   const { t } = useLanguage();
 
   // Przekazuje wybrany plan do formularza kontaktowego
-  const handleOrder = (planName) => {
-    window.dispatchEvent(new CustomEvent('selectPackage', { detail: planName }));
+  const handleOrder = (plan) => {
+    track('Elegir plan', { plan: t.services[plan].title });
+    window.dispatchEvent(new CustomEvent('selectPackage', { detail: plan }));
     scrollToId('contacto');
   };
 
@@ -65,7 +67,7 @@ const Pricing = () => {
 
                 <OrderButton
                   // Plan "a medida" uzgadniamy w rozmowie, pozostałe idą prosto do formularza
-                  {...(key === 'sub' ? { href: '#llamada' } : { onClick: () => handleOrder(plan.title) })}
+                  {...(key === 'sub' ? { href: '#llamada' } : { onClick: () => handleOrder(key) })}
                   className={cn("mt-8 w-full", popular ? "btn-primary" : "btn-ghost")}
                 >
                   <Roll>{plan.btn}</Roll>

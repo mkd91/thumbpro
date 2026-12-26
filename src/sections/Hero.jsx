@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import ArcStrip from '../components/ArcStrip';
+import Backdrop from '../components/Backdrop';
 import { Dawn, Roll, Rule, cn } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -72,6 +73,12 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
       <div className="relative mt-6 md:mt-4">
         <Rule className="rule-dawn top-2.5 md:top-5" />
         <ArcStrip items={strip} className="animate-fade [animation-delay:520ms]" />
+      </div>
+      {/* Miniatury znikają przy brzegach ekranu: leży na nich to samo tło, coraz bardziej przezroczyste ku środkowi */}
+      <div aria-hidden="true" className="hero-edges">
+        <Backdrop />
+        <Dawn className="dawn-hero" />
+        <Rule className="rule-dawn top-[calc(100%-var(--arc-w)*0.86+10px)] md:top-[calc(100%-var(--arc-w)*0.86+20px)]" />
       </div>
     </section>
   );

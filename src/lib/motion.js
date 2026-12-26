@@ -16,15 +16,62 @@ export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t +
 // --- PRZEWIJANIE ---
 // Jest natywne: przeglądarka robi je poza głównym wątkiem, więc nie szarpie i nie ma własnej bezwładności,
 // która po przejściu na inną stronę ciągnęłaby ją w dół. Płynne są tylko skoki do sekcji.
+const FAR = 2;       // od tylu wysokości ekranu skok jest daleki
+const GLIDE = 0.6;   // tyle z niego przewija się płynnie
+
+const isFar = (el) => !prefersReducedMotion() && Math.abs(el.getBoundingClientRect().top) > window.innerHeight * FAR;
+
+// Przy dalekim skoku strona jest od razu blisko celu, a płynnie dojeżdża tylko ostatni kawałek.
+// Przelot przez dziesięć sekcji szarpał, bo po drodze wszystko naraz się wczytywało i wjeżdżało.
+export const scrollToId = (id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (isFar(el)) {
+    const { top } = el.getBoundingClientRect();
+    window.scrollBy({ top: top - Math.sign(top) * window.innerHeight * GLIDE, behavior: 'instant' });
+  }
+  el.scrollIntoView();
+};
+
 // Włączone dopiero po wczytaniu, żeby wejście prosto w link do sekcji od razu było na miejscu.
 export const initSmoothAnchors = () => {
   if (prefersReducedMotion()) return () => {};
   const root = document.documentElement;
   root.style.scrollBehavior = 'smooth';
-  return () => (root.style.scrollBehavior = '');
+  // Bliskie skoki robi sama przeglądarka. Przy dalekich robimy to samo co ona: wpis w historii, zdarzenie i fokus.
+  const onClick = (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest?.('a[href*="#"]');
+    if (!link || link.target || link.pathname !== window.location.pathname) return;
+    const el = document.getElementById(link.hash.slice(1));
+    if (!el || !isFar(el)) return;
+    e.preventDefault();
+    if (link.hash !== window.location.hash) {
+      window.history.pushState(null, '', link.hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    if (!el.matches('a, button, [tabindex]')) el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+    scrollToId(el.id);
+  };
+  document.addEventListener('click', onClick);
+  return () => {
+    root.style.scrollBehavior = '';
+    document.removeEventListener('click', onClick);
+  };
 };
 
-export const scrollToId = (id) => document.getElementById(id)?.scrollIntoView();
+// --- KLIKNIĘCIA ---
+// Gdy ręka drgnie przy klikaniu, przeglądarka zaczyna przeciągać link albo obrazek i kliknięcie przepada.
+// Napisów na przyciskach nie da się też zaznaczyć (patrz index.css).
+export const initSteadyClicks = () => {
+  const onDrag = (e) => {
+    const el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+    if (el?.closest('a, button')) e.preventDefault();
+  };
+  document.addEventListener('dragstart', onDrag);
+  return () => document.removeEventListener('dragstart', onDrag);
+};
 
 // Od razu ustawia element na środku ekranu (także przy zablokowanym przewijaniu)
 export const jumpTo = (el) => {

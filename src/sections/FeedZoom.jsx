@@ -111,13 +111,13 @@ const FeedZoom = () => {
       const dy = (geo.to.y - geo.from.y) * zoom;
       const scale = Math.pow(geo.scale, 1 - zoom);
       thumb.style.transform = `translate3d(${geo.from.x + dx - geo.to.x}px, ${geo.from.y + dy - geo.to.y}px, 0) scale(${scale})`;
-      thumb.style.borderRadius = `${Math.round(Math.min(24, 11 / scale))}px`;
       thumb.style.pointerEvents = show > 0.5 ? 'auto' : 'none';
       grid.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale / geo.scale})`;
       grid.style.opacity = `${1 - away}`;
       grid.style.visibility = away === 1 ? 'hidden' : '';
       titleRef.current.style.opacity = `${1 - range(p, 0.1, 0.24)}`;
       titleRef.current.style.transform = `translate3d(0, ${-40 * range(p, 0.1, 0.24)}px, 0)`;
+      caption.style.display = show ? '' : 'none'; // niewidoczna kropka nie pulsuje w tle
       caption.style.opacity = `${show}`;
       caption.style.transform = `translate3d(0, ${(1 - show) * 18}px, 0)`;
       // Liczba rośnie od zera razem z przewijaniem
@@ -172,7 +172,7 @@ const FeedZoom = () => {
   return (
     <section ref={sectionRef} data-theme="dark" className={cn("panel mt-10 md:mt-14", reduced ? "h-[100svh]" : "h-[240vh] md:h-[300vh]")}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden">
-        <div ref={titleRef} className="container-site relative pt-28 text-center md:pt-32">
+        <div ref={titleRef} className="container-site relative pt-28 text-center will-change-[transform,opacity] md:pt-32">
           <h2 data-reveal="words" className="title mx-auto max-w-[18ch] text-[clamp(2rem,4.2vw,3.25rem)]">
             <Words text={t.feed.title} />
           </h2>
@@ -192,12 +192,12 @@ const FeedZoom = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={featuredCase.title}
-          className="absolute block aspect-video overflow-hidden will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+          className="absolute block aspect-video overflow-hidden rounded-[18px] will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
         >
           <img src={`${featuredCase.img}-1280.webp`} alt="" className="h-full w-full object-cover" />
         </a>
 
-        <div ref={captionRef} className="pointer-events-none absolute flex items-center gap-3 opacity-0 md:gap-4">
+        <div ref={captionRef} className="pointer-events-none absolute flex items-center gap-3 opacity-0 will-change-[transform,opacity] md:gap-4">
           <img src={featuredCase.avatar} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover md:h-12 md:w-12" />
           <p className="min-w-0 flex-1 text-left leading-snug">
             <span className="line-clamp-2 text-[15px] font-semibold text-paper md:text-lg">{featuredCase.title}</span>

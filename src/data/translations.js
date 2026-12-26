@@ -208,18 +208,25 @@ export const translations = {
       title: "Cuéntame tu próximo vídeo",
       tabs: { message: "Mensaje", call: "Llamada de 15 min" },
       form: {
-        name: "Nombre o canal",
-        namePlaceholder: "Tu nombre o @canal",
+        name: "Nombre",
+        namePlaceholder: "Tu nombre",
         email: "Email",
         emailPlaceholder: "tu@email.com",
+        optional: "opcional",
+        channel: "Canal de YouTube",
+        channelPlaceholder: "youtube.com/@tucanal",
+        plan: "¿Qué necesitas?",
+        otherPlan: "Otra cantidad",
         message: "Mensaje",
-        messagePlaceholder: "Enlace al canal, idea del vídeo, cuántas miniaturas…",
+        messagePlaceholder: "Idea del vídeo, fecha, miniaturas que te gustan…",
+        images: "Añadir imágenes",
+        removeImage: "Quitar imagen",
+        badImage: "No se pudo abrir esa imagen. Prueba con un JPG o un PNG.",
         btn: "Enviar mensaje",
         sending: "Enviando…",
         success: "Mensaje enviado. Te respondo en menos de 24 h.",
-        error: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
-        connError: "Error de conexión. Comprueba tu internet e inténtalo de nuevo.",
-        prefill: (pkg) => `Hola, me interesa el plan ${pkg}. Mi canal es: `
+        error: "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por X.",
+        connError: "Error de conexión. Comprueba tu internet e inténtalo de nuevo."
       },
       call: {
         days: "¿Qué días te van bien?",
@@ -227,13 +234,16 @@ export const translations = {
         localTime: "tu hora local",
         slots: ["Por la mañana", "Por la tarde", "Por la noche"],
         topic: "¿De qué quieres hablar?",
-        optional: "opcional",
         topicPlaceholder: "Tu canal, el plan que te interesa…",
         btn: "Pedir llamada",
         book: "Elegir día y hora",
         success: "Recibido. Te escribo para confirmar la hora."
       },
-      disclaimer: "Te respondo en menos de 24 h. Al enviar aceptas que use tus datos solo para eso."
+      direct: (name) => `Escríbeme por ${name}`,
+      disclaimer: "Te respondo en menos de 24 h. Al enviar aceptas que use tus datos solo para eso.",
+      // Con las páginas legales activas (src/data/titular.js) sale este en lugar del anterior
+      privacy: (owner) => `Te respondo en menos de 24\u00a0h. Responsable de tus datos: ${owner}. Los uso solo para contestarte, porque me lo pides, y no los cedo a nadie. Puedes consultarlos, corregirlos o borrarlos.`,
+      privacyLink: "Política de privacidad"
     },
     footer: {
       rights: "Todos los derechos reservados.",
@@ -446,18 +456,25 @@ export const translations = {
       title: "Tell me about your next video",
       tabs: { message: "Message", call: "15-min call" },
       form: {
-        name: "Name or channel",
-        namePlaceholder: "Your name or @channel",
+        name: "Name",
+        namePlaceholder: "Your name",
         email: "Email",
         emailPlaceholder: "you@email.com",
+        optional: "optional",
+        channel: "YouTube channel",
+        channelPlaceholder: "youtube.com/@yourchannel",
+        plan: "What do you need?",
+        otherPlan: "Another amount",
         message: "Message",
-        messagePlaceholder: "Channel link, video idea, how many thumbnails…",
+        messagePlaceholder: "Video idea, date, thumbnails you like…",
+        images: "Add images",
+        removeImage: "Remove image",
+        badImage: "That image couldn't be opened. Try a JPG or a PNG.",
         btn: "Send message",
         sending: "Sending…",
         success: "Message sent. I'll get back to you within 24h.",
-        error: "The message couldn't be sent. Please try again.",
-        connError: "Connection error. Check your internet and try again.",
-        prefill: (pkg) => `Hi, I'm interested in the ${pkg} plan. My channel is: `
+        error: "The message couldn't be sent. Try again or message me on X.",
+        connError: "Connection error. Check your internet and try again."
       },
       call: {
         days: "Which days work for you?",
@@ -465,13 +482,15 @@ export const translations = {
         localTime: "your local time",
         slots: ["Morning", "Afternoon", "Evening"],
         topic: "What do you want to talk about?",
-        optional: "optional",
         topicPlaceholder: "Your channel, the plan you're considering…",
         btn: "Request a call",
         book: "Pick a day and time",
         success: "Got it. I'll email you to confirm the time."
       },
-      disclaimer: "I reply within 24h. By sending this you agree that I use your details only for that."
+      direct: (name) => `Message me on ${name}`,
+      disclaimer: "I reply within 24h. By sending this you agree that I use your details only for that.",
+      privacy: (owner) => `I reply within 24h. Your data controller is ${owner}. I use your details only to answer you, because you asked me to, and share them with no one. You can see, correct or delete them.`,
+      privacyLink: "Privacy policy"
     },
     footer: {
       rights: "All rights reserved.",
@@ -680,18 +699,25 @@ export const translations = {
       title: "Opowiedz mi o swoim następnym filmie",
       tabs: { message: "Wiadomość", call: "Rozmowa 15 min" },
       form: {
-        name: "Imię lub kanał",
-        namePlaceholder: "Twoje imię lub @kanał",
+        name: "Imię",
+        namePlaceholder: "Twoje imię",
         email: "E-mail",
         emailPlaceholder: "ty@email.com",
+        optional: "opcjonalnie",
+        channel: "Kanał na YouTube",
+        channelPlaceholder: "youtube.com/@twojkanal",
+        plan: "Czego potrzebujesz?",
+        otherPlan: "Inna liczba",
         message: "Wiadomość",
-        messagePlaceholder: "Link do kanału, pomysł na film, ile miniatur…",
+        messagePlaceholder: "Pomysł na film, termin, miniatury, które Ci się podobają…",
+        images: "Dodaj obrazy",
+        removeImage: "Usuń obraz",
+        badImage: "Nie udało się otworzyć tego obrazu. Spróbuj z plikiem JPG lub PNG.",
         btn: "Wyślij wiadomość",
         sending: "Wysyłanie…",
         success: "Wiadomość wysłana. Odpowiem w ciągu 24 h.",
-        error: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
-        connError: "Błąd połączenia. Sprawdź internet i spróbuj ponownie.",
-        prefill: (pkg) => `Cześć, interesuje mnie pakiet ${pkg}. Mój kanał: `
+        error: "Nie udało się wysłać wiadomości. Spróbuj ponownie albo napisz do mnie na X.",
+        connError: "Błąd połączenia. Sprawdź internet i spróbuj ponownie."
       },
       call: {
         days: "Które dni Ci pasują?",
@@ -699,13 +725,15 @@ export const translations = {
         localTime: "Twój czas lokalny",
         slots: ["Rano", "Po południu", "Wieczorem"],
         topic: "O czym chcesz porozmawiać?",
-        optional: "opcjonalnie",
         topicPlaceholder: "Twój kanał, pakiet, który Cię interesuje…",
         btn: "Poproś o rozmowę",
         book: "Wybierz dzień i godzinę",
         success: "Mam to. Napiszę, żeby potwierdzić godzinę."
       },
-      disclaimer: "Odpowiadam w ciągu 24 h. Wysyłając, zgadzasz się, że użyję Twoich danych tylko do tego."
+      direct: (name) => `Napisz do mnie na ${name}`,
+      disclaimer: "Odpowiadam w ciągu 24 h. Wysyłając, zgadzasz się, że użyję Twoich danych tylko do tego.",
+      privacy: (owner) => `Odpowiadam w ciągu 24\u00a0h. Administratorem Twoich danych jest ${owner}. Używam ich tylko, żeby Ci odpowiedzieć, bo o to prosisz, i nikomu ich nie udostępniam. Możesz je sprawdzić, poprawić lub usunąć.`,
+      privacyLink: "Polityka prywatności"
     },
     footer: {
       rights: "Wszelkie prawa zastrzeżone.",

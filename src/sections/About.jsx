@@ -33,6 +33,7 @@ const About = () => {
     render();
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      words.forEach((word) => (word.style.willChange = visible ? 'opacity' : '')); // zapalanie bez rysowania tekstu od nowa
       onScroll();
     });
     observer.observe(el);
@@ -43,7 +44,7 @@ const About = () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      words.forEach((word) => (word.style.opacity = ''));
+      words.forEach((word) => Object.assign(word.style, { opacity: '', willChange: '' }));
     };
   }, [t]);
 

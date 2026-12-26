@@ -1,32 +1,42 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CalendarDays } from 'lucide-react';
+import { ArrowRight, CalendarDays, MessageCircle } from 'lucide-react';
 import { Dawn, Roll, Rule, Section, SectionTitle, cn } from '../components/UI';
 import CallFields from '../components/CallFields';
-import { callUrl } from '../data/data';
+import Choice from '../components/Choice';
+import MessageBox from '../components/MessageBox';
+import { callUrl, social } from '../data/data';
+import { legalReady, titular } from '../data/titular';
 import { useLanguage } from '../context/LanguageContext';
-import { sendContact } from '../lib/contact';
+import { HAS_SHEET, sendContact } from '../lib/contact';
+import { pathFor } from '../lib/routes';
+
+const LabelText = ({ optional, children }) => (
+  <span className="mb-2 block select-none text-sm font-medium text-paper">
+    {children} {optional && <span className="font-normal text-paper-mute">({optional})</span>}
+  </span>
+);
 
 const Field = ({ label, optional, children }) => (
   <label className="block">
-    <span className="mb-2 block text-sm font-medium text-paper">
-      {label} {optional && <span className="font-normal text-paper-mute">({optional})</span>}
-    </span>
+    <LabelText optional={optional}>{label}</LabelText>
     {children}
   </label>
 );
 
 const inputClass =
-  "w-full rounded-[14px] border border-transparent bg-ink-800 px-4 py-3.5 text-paper outline-none transition duration-300 placeholder:text-paper-mute focus:border-signal/60 focus:bg-ink-900 focus:shadow-[0_0_0_4px_rgb(var(--signal)/0.12)]";
+  "w-full rounded-[14px] border border-transparent bg-ink-800 px-4 py-3.5 text-paper outline-none transition duration-300 placeholder:text-paper-mute focus-within:border-signal/60 focus-within:bg-ink-900 focus-within:shadow-[0_0_0_4px_rgb(var(--signal)/0.12)]";
 
-const EMPTY = { name: '', email: '', message: '', trap: '', call: { days: [], slots: [], topic: '' } };
+const EMPTY = { name: '', email: '', channel: '', plan: '', message: '', trap: '', call: { days: [], slots: [], topic: '' } };
 const MODES = ['message', 'call'];
+const PLANS = ['starter', 'growth', 'studio', 'other'];
 
 const Contact = () => {
   const { language, t } = useLanguage();
   const [mode, setMode] = useState('message');
   const [form, setForm] = useState(EMPTY);
+  const [images, setImages] = useState([]);
   const [status, setStatus] = useState('idle'); // idle | sending | success | error | connError
-  const messageRef = useRef(null);
+  const nameRef = useRef(null);
   const c = t.contact;
 
   const switchMode = (next) => {
@@ -42,16 +52,16 @@ const Contact = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Wybór planu w cenniku wypełnia wiadomość
+  // Wybór planu w cenniku zaznacza go w formularzu
   useEffect(() => {
     const onSelect = (e) => {
       switchMode('message');
-      setForm((prev) => ({ ...prev, message: c.form.prefill(e.detail) }));
-      setTimeout(() => messageRef.current?.focus({ preventScroll: true }), 600);
+      setForm((prev) => ({ ...prev, plan: e.detail }));
+      setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 600);
     };
     window.addEventListener('selectPackage', onSelect);
     return () => window.removeEventListener('selectPackage', onSelect);
-  }, [c]);
+  }, []);
 
   const onTab = (next) => {
     switchMode(next);
@@ -64,9 +74,11 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-    const result = await sendContact({ mode, ...form, language });
+    const result = await sendContact({ mode, ...form, images, language });
     setStatus(result);
-    if (result === 'success') setForm(EMPTY);
+    if (result !== 'success') return;
+    setForm(EMPTY);
+    setImages([]);
   };
 
   const feedback = {
@@ -123,6 +135,7 @@ const Contact = () => {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label={c.form.name}>
                     <input
+                      ref={nameRef}
                       name="name"
                       required
                       autoComplete="name"
@@ -149,7 +162,7 @@ const Contact = () => {
                 {isCall ? (
                   <>
                     <CallFields value={form.call} onChange={(call) => setForm({ ...form, call })} />
-                    <Field label={c.call.topic} optional={c.call.optional}>
+                    <Field label={c.call.topic} optional={c.form.optional}>
                       <input
                         name="topic"
                         value={form.call.topic}
@@ -160,18 +173,49 @@ const Contact = () => {
                     </Field>
                   </>
                 ) : (
-                  <Field label={c.form.message}>
-                    <textarea
-                      ref={messageRef}
-                      name="message"
-                      required
-                      rows={6}
-                      value={form.message}
-                      onChange={update('message')}
-                      placeholder={c.form.messagePlaceholder}
-                      className={cn(inputClass, "block resize-none")}
-                    />
-                  </Field>
+                  <>
+                    <Field label={c.form.channel} optional={c.form.optional}>
+                      <input
+                        name="channel"
+                        autoComplete="url"
+                        value={form.channel}
+                        onChange={update('channel')}
+                        placeholder={c.form.channelPlaceholder}
+                        className={inputClass}
+                      />
+                    </Field>
+
+                    <fieldset>
+                      <legend><LabelText optional={c.form.optional}>{c.form.plan}</LabelText></legend>
+                      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
+                        {PLANS.map((key) => (
+                          <Choice
+                            key={key}
+                            checked={form.plan === key}
+                            onChange={() => setForm({ ...form, plan: form.plan === key ? '' : key })}
+                            className="flex-col px-2 py-3 leading-tight"
+                          >
+                            <span className="text-[15px] font-semibold">{t.services[key]?.title ?? c.form.otherPlan}</span>
+                            {t.services[key] && <span className="mt-0.5 text-xs">{t.services[key].features[0]}</span>}
+                          </Choice>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <div>
+                      <label htmlFor="message"><LabelText>{c.form.message}</LabelText></label>
+                      <MessageBox
+                        id="message"
+                        value={form.message}
+                        onChange={update('message')}
+                        images={images}
+                        setImages={setImages}
+                        canAttach={HAS_SHEET}
+                        placeholder={c.form.messagePlaceholder}
+                        className={inputClass}
+                      />
+                    </div>
+                  </>
                 )}
 
                 {/* Pułapka na boty: człowiek tego pola nie widzi */}
@@ -194,10 +238,22 @@ const Contact = () => {
                   </p>
                 )}
 
-                <p className="text-balance text-center text-xs leading-relaxed text-paper-mute">{c.disclaimer}</p>
+                <p className="text-balance text-center text-xs leading-relaxed text-paper-mute">
+                  {legalReady ? c.privacy(titular.nombre) : c.disclaimer}{' '}
+                  {legalReady && <a href={pathFor(language, { legal: 'privacy' })} className="underline underline-offset-2 hover:text-paper">{c.privacyLink}</a>}
+                </p>
               </form>
             )}
           </div>
+        </div>
+
+        <div data-reveal className="mt-5 flex flex-wrap justify-center gap-3">
+          {social.map(({ name, url }) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              <MessageCircle size={18} />
+              <Roll>{c.direct(name)}</Roll>
+            </a>
+          ))}
         </div>
       </div>
     </Section>

@@ -24,7 +24,7 @@ const Slot = ({ items, index }) => {
         alt=""
         draggable={false}
         decoding="async"
-        className="aspect-video w-full rounded-[calc(var(--w)*0.045)] object-cover shadow-thumb"
+        className="aspect-video w-full rounded-[calc(var(--w)*0.045)] object-cover shadow-[0_2px_5px_rgb(60_26_6/0.08),0_20px_30px_-16px_rgb(60_26_6/0.4)]"
       />
     </div>
   );
@@ -98,13 +98,9 @@ const ArcStrip = ({ items, className }) => {
     <div
       ref={ref}
       aria-hidden="true"
-      className={cn(
-        "relative w-full cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing",
-        "[mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)]",
-        className
-      )}
+      className={cn("relative w-full cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing", className)}
       style={{
-        '--w': 'clamp(270px, 27vw, 560px)',
+        '--w': 'var(--arc-w)',
         '--n': SLOTS,
         '--step': `${STEP}deg`,
         '--span': `${STEP * SLOTS}deg`,
