@@ -1,7 +1,7 @@
 import React from 'react';
 import Hero from '../sections/Hero';
 import Proof from '../sections/Proof';
-import FeedZoom from '../sections/FeedZoom';
+import Feed from '../sections/Feed';
 import Creators from '../sections/Creators';
 import BeforeAfter from '../sections/BeforeAfter';
 import Portfolio from '../sections/Portfolio';
@@ -27,7 +27,7 @@ const HomePage = () => {
         secondary={{ href: '#trabajos', label: t.hero.btnSecondary }}
       />
       <Proof />
-      <FeedZoom />
+      <Feed />
       <Creators />
       <BeforeAfter />
       <Portfolio />

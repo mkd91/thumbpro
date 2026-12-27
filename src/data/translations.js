@@ -54,6 +54,7 @@ export const translations = {
     creators: {
       title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
       made: (count) => `+${count} miniaturas`,
+      see: "Ver sus miniaturas",
       heading: "Miniaturas para",
       all: "Creadores",
       more: "Más creadores",
@@ -82,6 +83,7 @@ export const translations = {
     },
     workflow: {
       title: "Así nace una miniatura",
+      note: "¿Más brillo en el rango?", // poprawka na obrazku trzeciego kroku
       steps: [
         { title: "Brief", desc: "Me pasas el título y tus capturas." },
         { title: "Diseño", desc: "La tienes en 24–\u206048 h." },
@@ -96,6 +98,7 @@ export const translations = {
       starter: {
         title: "Starter",
         price: "150 €",
+        each: "30 € por miniatura",
         btn: "Elegir Starter",
         features: [
           "5 miniaturas",
@@ -107,6 +110,7 @@ export const translations = {
       growth: {
         title: "Growth",
         price: "280 €",
+        each: "28 € por miniatura",
         monthly: true,
         btn: "Elegir Growth",
         features: [
@@ -121,6 +125,7 @@ export const translations = {
       studio: {
         title: "Studio",
         price: "750 €",
+        each: "25 € por miniatura",
         monthly: true,
         btn: "Elegir Studio",
         features: [
@@ -299,6 +304,7 @@ export const translations = {
     creators: {
       title: (count) => `Over ${count} thumbnails.\nHere are a few`,
       made: (count) => `${count}+ thumbnails`,
+      see: "See the thumbnails",
       heading: "Thumbnails for",
       all: "Creators",
       more: "More creators",
@@ -327,6 +333,7 @@ export const translations = {
     },
     workflow: {
       title: "How a thumbnail is made",
+      note: "More glow on the rank?",
       steps: [
         { title: "Brief", desc: "You send me the title and your screenshots." },
         { title: "Design", desc: "Yours in 24–\u206048h." },
@@ -341,6 +348,7 @@ export const translations = {
       starter: {
         title: "Starter",
         price: "$175",
+        each: "$35 per thumbnail",
         btn: "Choose Starter",
         features: [
           "5 thumbnails",
@@ -352,6 +360,7 @@ export const translations = {
       growth: {
         title: "Growth",
         price: "$330",
+        each: "$33 per thumbnail",
         monthly: true,
         btn: "Choose Growth",
         features: [
@@ -366,6 +375,7 @@ export const translations = {
       studio: {
         title: "Studio",
         price: "$885",
+        each: "$29.50 per thumbnail",
         monthly: true,
         btn: "Choose Studio",
         features: [
@@ -546,6 +556,7 @@ export const translations = {
     creators: {
       title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
       made: (count) => `${count}+ miniatur`,
+      see: "Zobacz miniatury",
       heading: "Miniatury dla kanału",
       all: "Twórcy",
       more: "Więcej twórców",
@@ -574,6 +585,7 @@ export const translations = {
     },
     workflow: {
       title: "Jak powstaje miniatura",
+      note: "Więcej blasku na randze?",
       steps: [
         { title: "Brief", desc: "Podsyłasz tytuł i zrzuty ekranu." },
         { title: "Projekt", desc: "Gotowa w 24–\u206048 h." },
@@ -588,6 +600,7 @@ export const translations = {
       starter: {
         title: "Starter",
         price: "650 zł",
+        each: "130 zł za miniaturę",
         btn: "Wybieram Starter",
         features: [
           "5 miniatur",
@@ -599,6 +612,7 @@ export const translations = {
       growth: {
         title: "Growth",
         price: "1190 zł",
+        each: "119 zł za miniaturę",
         monthly: true,
         btn: "Wybieram Growth",
         features: [
@@ -613,6 +627,7 @@ export const translations = {
       studio: {
         title: "Studio",
         price: "3190 zł",
+        each: "ok. 106 zł za miniaturę",
         monthly: true,
         btn: "Wybieram Studio",
         features: [

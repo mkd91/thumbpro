@@ -102,6 +102,8 @@ export const initReveal = () => {
     { rootMargin: '0px 0px -6% 0px' }
   );
   els.forEach((el) => {
+    // Powrót w środek strony: to, co od razu widać, nie wjeżdża drugi raz
+    if (window.scrollY > 0 && el.getBoundingClientRect().top < window.innerHeight) return;
     // data-reveal="words" – nagłówek wchodzi słowo po słowie (komponent Words), "steps" – kroki po kolei (Workflow)
     const { reveal } = el.dataset;
     el.classList.add(reveal ? `reveal-${reveal}` : 'reveal');
