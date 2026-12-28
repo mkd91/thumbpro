@@ -8,7 +8,7 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 
 ## Estilo
 
-La interfaz no lleva color: la página es blanca, los bloques grandes son grises y el naranja queda para cosas sueltas (la etiqueta del titular, el «+» del logo, las visitas, el botón del plan más elegido). El color lo ponen las miniaturas. Sin degradados de fondo, luces ni brillos.
+Todo sale de un mismo azul a distintas intensidades: la página, las tarjetas, las líneas, las sombras y hasta los negros. Los degradados van siempre de arriba abajo y del tono claro al oscuro. Como el ambiente es frío, las miniaturas (caras, rojos, amarillos) saltan hacia delante. Sin luces ni brillos alrededor de las cosas.
 
 La web de antes de este cambio está guardada entera en la rama `copia/web-2026-12-27`.
 
@@ -24,8 +24,9 @@ La web de antes de este cambio está guardada entera en la rama `copia/web-2026-
 | Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
-| Color de acento, el naranja | `--signal` y, para textos pequeños, `--signal-ink`; están dos veces (claro y oscuro) al principio de `src/index.css` |
-| Bloques grises de la cabecera y del contacto | `Slab` en `src/components/UI.jsx` y `.slab` en `src/index.css` |
+| Color de acento | `--signal`, `--signal-ink` (textos pequeños) y `--accent` (degradado); están dos veces (claro y oscuro) al principio de `src/index.css` |
+| Degradados de los bloques grandes, las tarjetas, los botones y los bloques oscuros | `--slab`, `--card`, `--button` y `--panel-wash`, en el mismo sitio |
+| Bloques de la cabecera y del contacto | `Slab` en `src/components/UI.jsx` y `.slab` en `src/index.css` |
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
 | Antes y después | `src/sections/BeforeAfter.jsx` |
 | Redes sociales del pie y botones de contacto directo | `social`, en `src/data/data.js` |
@@ -36,7 +37,10 @@ La web de antes de este cambio está guardada entera en la rama `copia/web-2026-
 | Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
 | Animación al entrar en una carpeta y al volver | `::view-transition` en `src/index.css` y el script de `index.html` |
 | Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso` |
-| Tarjeta oscura del plan más elegido | `.plan-popular`, en `src/index.css` |
+| Precios: los tres planes y la tarjeta «A medida» | `src/sections/Pricing.jsx`; la tarjeta oscura del más elegido, `.plan-popular` en `src/index.css` |
+| Frase subrayada en cada opinión | `key`, en `testimonials` (`src/data/translations.js`): tiene que ser un trozo exacto del texto |
+| Preguntas frecuentes: tarjetas y animación | `src/sections/FAQ.jsx` y `.qa` en `src/index.css` |
+| Cuántas miniaturas salen antes de «Cargar más» | `STEP`, en `src/data/data.js` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |
@@ -54,13 +58,13 @@ Después se sube el número de ese juego en `src/data/data.js` (principio de «M
 
 ### Nichos
 
-Los nichos son «Negocios y finanzas», «Salud y bienestar», «Entretenimiento y lifestyle», «Educación y conocimiento», «Noticias y política» y «Gaming». Sus miniaturas se llaman `negocios-01`, `salud-01`, `vlogs-01` (entretenimiento), `educacion-01` y `noticias-01`, y su número se cambia en `galleries`.
+Los nichos son Finanzas, Salud, Lifestyle, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `salud-01`, `vlogs-01` (lifestyle), `educacion-01` y `noticias-01`, y su número se cambia en `galleries`.
 
 - Un nicho sale en la web cuando tiene al menos tres miniaturas: aparece su pestaña, su página, su enlace en el pie y su sitio en el mapa para Google. Con menos no sale en ningún lado.
 - La portada enseña los nichos a partes iguales y deja a los juegos uno de cada tres sitios.
 - Para verlos todos en una copia de prueba, con los huecos marcados: `HUECOS=1 npm run build`. Nunca en la web de verdad.
 - Un nicho nuevo necesita sus textos en `src/data/niches.js`, su línea en `galleries` y su imagen para compartir en `public/og`.
-- Las miniaturas de juegos que van delante en la portada y en la página de gaming son las de `bestOfGames`, y las de entretenimiento, las de `bestOfVlogs`.
+- Las miniaturas de juegos que van delante en la portada y en la página de gaming son las de `bestOfGames`, y las de lifestyle, las de `bestOfVlogs`.
 
 ## Añadir un antes y después
 

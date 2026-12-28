@@ -21,7 +21,7 @@ const Avatar = ({ item, size }) =>
   item.avatar ? (
     <img src={item.avatar} alt="" referrerPolicy="no-referrer" className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
   ) : (
-    <span className="grid shrink-0 place-items-center rounded-full bg-[#ff5c1f] font-bold text-white" style={{ width: size, height: size, fontSize: size * 0.45 }}>
+    <span className="grid shrink-0 place-items-center rounded-full bg-signal font-bold text-signal-on" style={{ width: size, height: size, fontSize: size * 0.45 }}>
       {item.channel.trim().charAt(0).toUpperCase()}
     </span>
   );

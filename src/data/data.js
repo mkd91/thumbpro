@@ -59,10 +59,10 @@ const bestOfGames = [
 ];
 
 // Miniatury każdej gry i każdej niszy (teksty: games.js i niches.js).
-// Nowa nisza: gallery('negocios', 6, { niche: 'business' }) i pliki negocios-01-400.webp… Ta sama miniatura może być w dwóch.
+// Nowa nisza: gallery('finanzas', 6, { niche: 'business' }) i pliki finanzas-01-400.webp… Ta sama miniatura może być w dwóch.
 export const galleries = {
   ...games,
-  business: gallery('negocios', 0, { niche: 'business' }),
+  business: gallery('finanzas', 0, { niche: 'business' }),
   health: [byId['vlogs-01'], ...gallery('salud', 0, { niche: 'health' })],
   entertainment: startWith(bestOfVlogs, vlogs),
   education: gallery('educacion', 0, { niche: 'education' }),
@@ -88,8 +88,11 @@ const mix = (count, place) =>
     return trio;
   }).flat();
 
-// Wybór na stronę główną (całość jest na stronach nisz i gier). W kolejnych rzędach gra jest w innej kolumnie.
-export const homeSelection = mix(12, (row) => [2, 0, 1][row % 3]);
+// Zakładka "Todo" na stronie głównej: po `STEP` miniatur, kolejne po kliknięciu "Cargar más". W kolejnych rzędach gra jest
+// w innej kolumnie. Gdy skończą się inne nisze, ostatnią porcję dopełniają gry.
+export const STEP = 12;
+const mixed = mix(Infinity, (row) => [2, 0, 1][row % 3]);
+export const homeSelection = [...new Set([...mixed, ...galleries.gaming])].slice(0, Math.ceil(mixed.length / STEP) * STEP);
 
 // Suwak "antes / después" na stronie głównej. Każda para to dwa obrazki tego samego kadru:
 // /antes-despues/<n>-antes-{640,1200,1920}.webp i <n>-despues-{320,640,1200,1920}.webp
@@ -328,9 +331,9 @@ export const creators = [
     client: clients[1],
     made: 1200,
     headline: {
-      es: () => "El mismo diseñador en sus dos canales",
-      en: () => "One designer for both of his channels",
-      pl: () => "Jeden projektant na oba jego kanały",
+      es: () => "Más de 4 años trabajando con él",
+      en: () => "Working with him for over 4 years",
+      pl: () => "Ponad 4 lata współpracy",
     },
     quote: tonikiRivals.quote,
     colors: ['#ffb670', '#f4923f', '#c9661c'],

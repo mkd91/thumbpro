@@ -11,7 +11,7 @@ export const Rule = ({ className }) => (
   <span aria-hidden="true" className={cn("rule", className)}><i /><i /></span>
 );
 
-// Szary blok z zaokrąglonymi rogami: nagłówek strony i kontakt.
+// Blok z gradientem i zaokrąglonymi rogami: nagłówek strony i kontakt.
 // Leży pod treścią. Rodzic ma `position: relative`, ale bez własnej warstwy (z-index, transform).
 export const Slab = ({ className }) => <span aria-hidden="true" className={cn("slab", className)} />;
 
@@ -44,7 +44,7 @@ export const Roll = ({ children }) => (
   </span>
 );
 
-// Liczba wyświetleń w pomarańczowej pigułce. `large` – większa, pod wyróżnioną miniaturą w feedzie.
+// Liczba wyświetleń w pigułce w kolorze akcentu. `large` – większa, pod wyróżnioną miniaturą w feedzie.
 export const ViewsPill = ({ large, className, children }) => (
   <span
     className={cn(

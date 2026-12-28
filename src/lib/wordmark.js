@@ -1,5 +1,5 @@
 // Wielkie logo w stopce: litery z setek małych plusów, takich jak ten na jego końcu.
-// Pod myszą plusy zapalają się na pomarańczowo i obracają, a kliknięcie puszcza przez napis falę.
+// Pod myszą plusy zapalają się w kolorze akcentu i obracają, a kliknięcie puszcza przez napis falę.
 // Wszystko jest na jednym canvasie. W spoczynku nic się nie rysuje, a w ruchu tylko te plusy, które się zmieniają.
 import { clamp, prefersReducedMotion } from './motion';
 
@@ -22,8 +22,6 @@ const WIDE = ['ThumbPro+'];
 const NARROW = ['Thumb', 'Pro+']; // na telefonie w dwóch liniach
 const GAP = 0.05;                 // odstęp między nimi (część szerokości)
 
-const LIGHT = [240, 242, 245];
-const HOT = [255, 92, 31];
 const POINTER = 0.062; // promień zapalania pod myszą (część szerokości)
 
 // Wielkość oczka siatki -> długość i grubość plusa, w pikselach ekranu. Tylko pary, w których wypada on równo co do piksela.
@@ -35,7 +33,10 @@ const easeOutBack = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 export const drawWordmark = (canvas) => {
   const ctx = canvas.getContext('2d');
   const still = prefersReducedMotion();
+  const colorOf = (name) => getComputedStyle(canvas).getPropertyValue(name).trim().split(/\s+/).map(Number);
 
+  let light = [];        // kolory z motywu (index.css): litery i akcent
+  let hot = [];
   let width = 0;
   let cell = 8;
   let dots = [];         // { x, y, arm, bar, alpha, turn, far, p }
@@ -84,6 +85,8 @@ export const drawWordmark = (canvas) => {
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     width = Math.round(box.width * dpr);
     if (!width) return false;
+    light = colorOf('--paper');
+    hot = colorOf('--signal');
     canvas.width = width;
     canvas.height = Math.round(box.height * dpr);
     const lines = (box.width > box.height * 3 ? WIDE : NARROW).map((text) => {
@@ -126,7 +129,7 @@ export const drawWordmark = (canvas) => {
     if (size <= 0) return;
     const c = clamp(h * 1.35);
     const alpha = dot.alpha + (1 - dot.alpha) * c;
-    ctx.fillStyle = `rgb(${LIGHT.map((v, i) => Math.round(v + (HOT[i] - v) * c)).join(' ')} / ${alpha.toFixed(3)})`;
+    ctx.fillStyle = `rgb(${light.map((v, i) => Math.round(v + (hot[i] - v) * c)).join(' ')} / ${alpha.toFixed(3)})`;
     let { arm, bar } = dot;
     if (h > 0.004 || size !== 1) {
       const a = (h * Math.PI * dot.turn) / 2;
@@ -153,7 +156,7 @@ export const drawWordmark = (canvas) => {
     ctx.beginPath();
     points.forEach(([px, py]) => ctx.lineTo(x + px * c - py * s, y + px * s + py * c));
     ctx.closePath();
-    ctx.fillStyle = `rgb(${HOT.join(' ')})`;
+    ctx.fillStyle = `rgb(${hot.join(' ')})`;
     ctx.fill();
   };
 

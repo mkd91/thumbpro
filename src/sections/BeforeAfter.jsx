@@ -208,7 +208,7 @@ const BeforeAfter = () => {
                   aria-valuemax={100}
                   aria-valuenow={MIDDLE}
                   onKeyDown={onKeyDown}
-                  className="pointer-events-auto absolute left-0 top-1/2 -ml-[21px] -mt-[21px] flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-night shadow-[0_2px_10px_rgb(18_21_26/0.3)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white md:-ml-6 md:-mt-6 md:h-12 md:w-12"
+                  className="pointer-events-auto absolute left-0 top-1/2 -ml-[21px] -mt-[21px] flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-night shadow-[0_2px_10px_rgb(13_20_37/0.3)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white md:-ml-6 md:-mt-6 md:h-12 md:w-12"
                 >
                   <ChevronLeft strokeWidth={2.6} className="-mr-1 h-[18px] w-[18px] md:h-5 md:w-5" />
                   <ChevronRight strokeWidth={2.6} className="-ml-1 h-[18px] w-[18px] md:h-5 md:w-5" />

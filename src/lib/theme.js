@@ -1,24 +1,30 @@
 import { useSyncExternalStore } from 'react';
+import { prefersReducedMotion } from './motion';
 
 // Motyw strony: "light" (domyślny) albo "dark". Początkowy ustawia skrypt w index.html,
 // zanim React się wczyta – dzięki temu nie ma mignięcia złych kolorów.
-const THEME_COLOR = { dark: '#0b0d10', light: '#ffffff' };
+const THEME_COLOR = { dark: '#080c14', light: '#f7faff' };
 
 export const getTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
-export const setTheme = (theme) => {
-  const html = document.documentElement;
-  // Płynne przejście kolorów tylko na czas przełączenia
-  html.classList.add('theme-switching');
-  html.dataset.theme = theme;
+const apply = (theme) => {
+  document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+  listeners.forEach((notify) => notify());
+};
+
+export const setTheme = (theme) => {
   try {
     localStorage.setItem('theme', theme);
   } catch {
     // brak dostępu do localStorage – motyw działa do końca wizyty
   }
-  setTimeout(() => html.classList.remove('theme-switching'), 450);
-  listeners.forEach((notify) => notify());
+  if (!document.startViewTransition || prefersReducedMotion()) return apply(theme);
+  // Gradienty nie zmieniają się płynnie same, więc przenikają się dwa obrazy całej strony (style w index.css)
+  const { classList } = document.documentElement;
+  classList.add('theme-switching');
+  const done = () => classList.remove('theme-switching');
+  document.startViewTransition(() => apply(theme)).finished.then(done, done);
 };
 
 const listeners = new Set();

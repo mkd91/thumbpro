@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from './UI';
 import { LANGUAGES } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
+import { opensNewTab } from '../lib/motion';
 import { pathFor } from '../lib/routes';
 
 // Wybór języka: mała lista rozwijana, a z `inline` (menu w telefonie) – trzy skróty obok siebie
@@ -35,7 +36,7 @@ const LanguageSwitch = ({ inline = false }) => {
         aria-label={lang.name}
         aria-current={active ? 'page' : undefined}
         onClick={(e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // otwieranie w nowej karcie
+          if (opensNewTab(e)) return;
           e.preventDefault();
           setOpen(false);
           setLanguage(lang.code);

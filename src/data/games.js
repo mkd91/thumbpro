@@ -1,6 +1,6 @@
 // Gry w niszy "Gaming": adresy stron, nagłówki, opisy dla Google i pytania w trzech językach. Pozostałe nisze: niches.js.
 // Klucze muszą zgadzać się z `galleries` i `channels` w data.js. Kolejność = kolejność w menu na stronie.
-// `title` to dwie części nagłówka, `highlight` trafia na pomarańczowe tło (jak "click" na stronie głównej).
+// `title` to dwie części nagłówka, `highlight` trafia na tło w kolorze akcentu (jak "click" na stronie głównej).
 // `insight` pojawia się w pytaniach tylko tam, gdzie mamy filmy z wynikami.
 export const games = {
   valorant: {

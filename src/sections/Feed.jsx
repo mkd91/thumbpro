@@ -124,7 +124,7 @@ const Feed = () => {
   const running = visible && !held && !chosen && !reduced;
 
   return (
-    <section data-theme="dark" className="panel mt-10 md:mt-14">
+    <section data-theme="dark" className="panel panel-feed mt-10 md:mt-14">
       <div ref={stageRef} data-lit={active !== null || undefined} className="feed relative overflow-hidden">
         <div aria-hidden="true" className="feed-wall absolute left-1/2 grid w-[106%] -translate-x-1/2 grid-cols-3 gap-x-2 gap-y-3 md:grid-cols-5 md:gap-x-5 md:gap-y-7">
           {cards.map((src, i) => {

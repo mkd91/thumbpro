@@ -54,7 +54,7 @@ export const translations = {
     creators: {
       title: "Creadores que repiten",
       made: (count) => `+${count} miniaturas`,
-      see: "Ver sus miniaturas",
+      see: "Abrir carpeta",
       heading: "Miniaturas para",
       all: "Creadores",
       more: "Más creadores",
@@ -72,7 +72,7 @@ export const translations = {
     portfolio: {
       title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
       all: "Todo",
-      showAll: "Ver todas",
+      more: "Cargar más",
       open: "Ampliar",
       close: "Cerrar",
       prev: "Anterior",
@@ -80,11 +80,10 @@ export const translations = {
     },
     workflow: {
       title: "Así nace una miniatura",
-      note: "¿La gráfica en rojo?", // poprawka na obrazku trzeciego kroku
       steps: [
-        { title: "Brief", desc: "Me pasas el título y tus fotos." },
-        { title: "Diseño", desc: "La tienes en 24–\u206048 h." },
-        { title: "Revisión", desc: "La ajusto hasta que te convenza." }
+        { title: "Brief", desc: "Nos pasas el título y tu idea." },
+        { title: "Diseño", desc: "Realizamos tu miniatura en 24–\u206048 h." },
+        { title: "Revisión", desc: "Ajustamos y modificamos todo a tu gusto." }
       ]
     },
     services: {
@@ -94,6 +93,7 @@ export const translations = {
       facts: ["JPG en Full HD y 4K", "Factura en todos los pedidos", "Transferencia, PayPal o tarjeta", "Cancela cuando quieras"],
       starter: {
         title: "Starter",
+        desc: "Un pack suelto, sin suscripción.",
         price: "150 €",
         each: "30 € por miniatura",
         btn: "Elegir Starter",
@@ -106,6 +106,7 @@ export const translations = {
       },
       growth: {
         title: "Growth",
+        desc: "Para canales que suben dos o tres vídeos por semana.",
         price: "280 €",
         each: "28 € por miniatura",
         monthly: true,
@@ -121,6 +122,7 @@ export const translations = {
       },
       studio: {
         title: "Studio",
+        desc: "Para canales que suben un vídeo al día.",
         price: "750 €",
         each: "25 € por miniatura",
         monthly: true,
@@ -136,6 +138,7 @@ export const translations = {
       },
       sub: {
         title: "ThumbPro+",
+        desc: "Miniaturas sin límite y toda la imagen de tu canal.",
         price: "A medida",
         btn: "Pedir llamada",
         features: [
@@ -152,15 +155,18 @@ export const translations = {
       reviews: [
         {
           name: "Black Valorant en Español",
-          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
+          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial.",
+          key: "muchas veces incluso mejoran la idea inicial"
         },
         {
           name: "Toniki",
-          text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo."
+          text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo.",
+          key: "No lo cambiaría por nadie ahora mismo"
         },
         {
           name: "StarWraith",
-          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
+          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez.",
+          key: "una de las mejores decisiones que he tomado como creador de contenido"
         }
       ]
     },
@@ -305,7 +311,7 @@ export const translations = {
     creators: {
       title: "Creators who keep coming back",
       made: (count) => `${count}+ thumbnails`,
-      see: "See the thumbnails",
+      see: "Open folder",
       heading: "Thumbnails for",
       all: "Creators",
       more: "More creators",
@@ -323,7 +329,7 @@ export const translations = {
     portfolio: {
       title: (count) => `Over ${count} thumbnails.\nHere are a few`,
       all: "All",
-      showAll: "Show all",
+      more: "Load more",
       open: "Enlarge",
       close: "Close",
       prev: "Previous",
@@ -331,11 +337,10 @@ export const translations = {
     },
     workflow: {
       title: "How a thumbnail is made",
-      note: "Could the chart be red?",
       steps: [
-        { title: "Brief", desc: "You send me the title and your photos." },
-        { title: "Design", desc: "Yours in 24–\u206048h." },
-        { title: "Revisions", desc: "I adjust it until you're happy." }
+        { title: "Brief", desc: "Send us the title and your idea." },
+        { title: "Design", desc: "We make your thumbnail in 24–\u206048h." },
+        { title: "Revisions", desc: "We tweak and change anything you like." }
       ]
     },
     services: {
@@ -345,6 +350,7 @@ export const translations = {
       facts: ["JPG in Full HD and 4K", "Invoice with every order", "Bank transfer, PayPal or card", "Cancel anytime"],
       starter: {
         title: "Starter",
+        desc: "A one-off pack, no subscription.",
         price: "$175",
         each: "$35 per thumbnail",
         btn: "Choose Starter",
@@ -357,6 +363,7 @@ export const translations = {
       },
       growth: {
         title: "Growth",
+        desc: "For channels posting two or three videos a week.",
         price: "$330",
         each: "$33 per thumbnail",
         monthly: true,
@@ -372,6 +379,7 @@ export const translations = {
       },
       studio: {
         title: "Studio",
+        desc: "For channels posting a video every day.",
         price: "$885",
         each: "$29.50 per thumbnail",
         monthly: true,
@@ -387,6 +395,7 @@ export const translations = {
       },
       sub: {
         title: "ThumbPro+",
+        desc: "No limit on thumbnails, plus your channel's whole look.",
         price: "Custom",
         btn: "Request a call",
         features: [
@@ -403,15 +412,18 @@ export const translations = {
       reviews: [
         {
           name: "Black Valorant en Español",
-          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
+          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea.",
+          key: "often even improve on the initial idea"
         },
         {
           name: "Toniki",
-          text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now."
+          text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now.",
+          key: "I wouldn't trade them for anyone else right now"
         },
         {
           name: "StarWraith",
-          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
+          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once.",
+          key: "one of the best decisions I've made as a content creator"
         }
       ]
     },
@@ -558,7 +570,7 @@ export const translations = {
     creators: {
       title: "Twórcy, którzy wracają po kolejne",
       made: (count) => `${count}+ miniatur`,
-      see: "Zobacz miniatury",
+      see: "Otwórz teczkę",
       heading: "Miniatury dla kanału",
       all: "Twórcy",
       more: "Więcej twórców",
@@ -576,7 +588,7 @@ export const translations = {
     portfolio: {
       title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
       all: "Wszystkie",
-      showAll: "Pokaż wszystkie",
+      more: "Pokaż więcej",
       open: "Powiększ",
       close: "Zamknij",
       prev: "Poprzednia",
@@ -584,11 +596,10 @@ export const translations = {
     },
     workflow: {
       title: "Jak powstaje miniatura",
-      note: "Może wykres na czerwono?",
       steps: [
-        { title: "Brief", desc: "Podsyłasz tytuł i swoje zdjęcia." },
-        { title: "Projekt", desc: "Gotowa w 24–\u206048 h." },
-        { title: "Poprawki", desc: "Poprawiam, aż będzie Ci pasować." }
+        { title: "Brief", desc: "Podsyłasz nam tytuł i swój pomysł." },
+        { title: "Projekt", desc: "Robimy miniaturę w 24–\u206048 h." },
+        { title: "Poprawki", desc: "Poprawiamy i zmieniamy wszystko pod Ciebie." }
       ]
     },
     services: {
@@ -598,6 +609,7 @@ export const translations = {
       facts: ["JPG w Full HD i 4K", "Faktura do każdego zamówienia", "Przelew, PayPal lub karta", "Rezygnujesz, kiedy chcesz"],
       starter: {
         title: "Starter",
+        desc: "Jednorazowa paczka, bez abonamentu.",
         price: "650 zł",
         each: "130 zł za miniaturę",
         btn: "Wybieram Starter",
@@ -610,6 +622,7 @@ export const translations = {
       },
       growth: {
         title: "Growth",
+        desc: "Dla kanałów z dwoma, trzema filmami w tygodniu.",
         price: "1190 zł",
         each: "119 zł za miniaturę",
         monthly: true,
@@ -625,6 +638,7 @@ export const translations = {
       },
       studio: {
         title: "Studio",
+        desc: "Dla kanałów z filmem każdego dnia.",
         price: "3190 zł",
         each: "ok. 106 zł za miniaturę",
         monthly: true,
@@ -640,6 +654,7 @@ export const translations = {
       },
       sub: {
         title: "ThumbPro+",
+        desc: "Miniatury bez limitu i cały wygląd Twojego kanału.",
         price: "Indywidualnie",
         btn: "Umów rozmowę",
         features: [
@@ -656,15 +671,18 @@ export const translations = {
       reviews: [
         {
           name: "Black Valorant en Español",
-          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł."
+          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł.",
+          key: "często nawet ulepszają mój pomysł"
         },
         {
           name: "Toniki",
-          text: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja. Zawsze zaangażowany, nigdy nie zawalił żadnego zamówienia. Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo."
+          text: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja. Zawsze zaangażowany, nigdy nie zawalił żadnego zamówienia. Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo.",
+          key: "Teraz nie zamieniłbym go na nikogo"
         },
         {
           name: "StarWraith",
-          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli."
+          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli.",
+          key: "jedna z najlepszych decyzji, jakie podjąłem jako twórca"
         }
       ]
     },

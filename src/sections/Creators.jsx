@@ -1,21 +1,33 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowRight } from 'lucide-react';
 import Folder from '../components/Folder';
 import { Roll, Section, SectionTitle, cn } from '../components/UI';
 import { creatorVideos, creators, folderSheets } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { videoPreview } from '../lib/images';
+import { opensNewTab } from '../lib/motion';
 import { formatSubscribers, formatViews } from '../lib/number';
 import { pathFor } from '../lib/routes';
+import { flyFrom } from '../lib/transition';
 import { useYouTubeStats } from '../lib/youtube';
 
 const TOP = 3; // tyle filmów jest na liście obok teczki
 
-// Teczka twórcy, a obok nagłówek i jego najczęściej oglądane filmy. Najechany film wysuwa z teczki swoją miniaturę.
+// Teczka twórcy, a obok nagłówek i jego najczęściej oglądane filmy. Najechany film wysuwa z teczki swoją miniaturę,
+// a przycisk otwiera teczkę tak samo jak ona sama.
 const Case = ({ creator, flip }) => {
   const { language, t } = useLanguage();
   const live = useYouTubeStats();
   const [lifted, setLifted] = useState(null);
+  const [opened, setOpened] = useState(false); // mysz albo fokus na przycisku
+
+  // Tak jak w Folder: strona wraca z pamięci przeglądarki z teczką już zamkniętą
+  useEffect(() => {
+    const onHide = () => flushSync(() => setOpened(false));
+    window.addEventListener('pagehide', onHide);
+    return () => window.removeEventListener('pagehide', onHide);
+  }, []);
 
   const videos = creatorVideos(creator);
   const sheets = folderSheets(creator);
@@ -25,10 +37,10 @@ const Case = ({ creator, flip }) => {
   const headline = creator.headline[language](views(top[0]), formatSubscribers(live.subscribers(creator.client), language));
 
   return (
-    <li className="case card grid overflow-hidden md:rounded-[24px] lg:grid-cols-2">
+    <li className="case card grid overflow-hidden lg:grid-cols-2">
       {/* Miejsce nad teczką jest na wachlarz, który z niej wyjeżdża */}
-      <div className={cn("flex justify-center bg-ink-800 pb-12 pt-[104px] [--k:0.86] max-[359px]:[--k:0.74] sm:[--k:1.1] lg:pb-14 lg:pt-28 lg:[--k:1.04] xl:[--k:1.18]", flip && "lg:order-last")}>
-        <Folder creator={creator} lifted={lifted} />
+      <div className={cn("wash flex justify-center pb-12 pt-[104px] [--k:0.86] max-[359px]:[--k:0.74] sm:[--k:1.1] lg:pb-14 lg:pt-28 lg:[--k:1.04] xl:[--k:1.18]", flip && "lg:order-last")}>
+        <Folder creator={creator} lifted={lifted} opened={opened} />
       </div>
 
       <div className="flex min-w-0 flex-col justify-center px-6 pb-7 pt-8 md:px-10 md:pb-10 md:pt-10 lg:px-11 xl:px-14">
@@ -55,7 +67,15 @@ const Case = ({ creator, flip }) => {
         </ul>
 
         <div data-reveal style={{ '--d': '300ms' }} className="mt-6 md:mt-8">
-          <a href={pathFor(language, { creator: creator.id })} className="btn-ghost group max-md:w-full">
+          <a
+            href={pathFor(language, { creator: creator.id })}
+            onClick={(e) => !opensNewTab(e) && flyFrom(e.currentTarget.closest('.case').querySelector('[data-folder]'))}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setOpened(true)}
+            onPointerLeave={() => setOpened(false)}
+            onFocus={(e) => e.target.matches(':focus-visible') && setOpened(true)}
+            onBlur={() => setOpened(false)}
+            className="btn-ghost group max-md:w-full"
+          >
             <Roll>{t.creators.see}</Roll>
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>

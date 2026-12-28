@@ -27,11 +27,11 @@ const HomePage = () => {
       />
       <Proof />
       <Portfolio />
+      <Workflow />
       <BeforeAfter />
       <Creators />
       <Feed />
       <Testimonials />
-      <Workflow />
       <Pricing />
       <FAQ />
       <Contact />

@@ -40,7 +40,7 @@ export const initSmoothAnchors = () => {
   root.style.scrollBehavior = 'smooth';
   // Bliskie skoki robi sama przeglądarka. Przy dalekich robimy to samo co ona: wpis w historii, zdarzenie i fokus.
   const onClick = (e) => {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.defaultPrevented || e.button || opensNewTab(e)) return;
     const link = e.target.closest?.('a[href*="#"]');
     if (!link || link.target || link.pathname !== window.location.pathname) return;
     const el = document.getElementById(link.hash.slice(1));
@@ -62,6 +62,9 @@ export const initSmoothAnchors = () => {
 };
 
 // --- KLIKNIĘCIA ---
+// Kliknięcie z Ctrl, Shift itd. otwiera link w nowej karcie albo oknie: wtedy nie przejmujemy go
+export const opensNewTab = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+
 // Gdy ręka drgnie przy klikaniu, przeglądarka zaczyna przeciągać link albo obrazek i kliknięcie przepada.
 // Napisów na przyciskach nie da się też zaznaczyć (patrz index.css).
 export const initSteadyClicks = () => {

@@ -23,8 +23,9 @@ export default {
         signal: {
           DEFAULT: "rgb(var(--signal) / <alpha-value>)",      // jedyny kolor akcentu
           ink: "rgb(var(--signal-ink) / <alpha-value>)",      // ten sam akcent jako mały tekst
+          on: "rgb(var(--signal-on) / <alpha-value>)",        // napis na akcencie
         },
-        night: "#12151a",                                     // stały ciemny (tekst na pomarańczowym)
+        night: "#0d1425",                                     // stały ciemny (napisy na białych etykietach na obrazkach)
       },
       fontFamily: {
         sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],

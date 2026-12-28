@@ -5,65 +5,88 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --- MOTYWY --- (kanały RGB, żeby działały modyfikatory przezroczystości typu bg-ink/50) */
+/* --- MOTYWY --- (kanały RGB, żeby działały modyfikatory przezroczystości typu bg-ink/50)
+   Wszystko jest z jednego chłodnego niebieskiego w różnym natężeniu: tło, karty, linie, cienie i czerń.
+   Dzięki temu gradienty są spokojne, a ciepłe miniatury (twarze, czerwień, żółć) wychodzą na pierwszy plan. */
 :root,
 [data-theme="light"] {
-  --ink: 255 255 255;
+  --ink: 247 250 255;
   --ink-900: 255 255 255;
-  --ink-800: 243 244 246;
-  --ink-700: 226 229 234;
-  --paper: 18 21 26;
-  --paper-dim: 91 99 110;
-  --paper-mute: 101 109 120;
-  --signal: 255 92 31;
-  --signal-ink: 202 57 8;            /* ten sam pomarańcz w małych napisach i liczbach: ciemniejszy, żeby dało się czytać */
+  --ink-800: 236 243 255;
+  --ink-700: 216 227 249;
+  --paper: 13 20 37;
+  --paper-dim: 75 88 114;
+  --paper-mute: 90 104 130;
+  --signal: 47 103 240;              /* akcent */
+  --signal-ink: 36 86 211;           /* ten sam akcent w małych napisach i liczbach: ciemniejszy, żeby dało się czytać */
+  --signal-on: 255 255 255;          /* napis na akcencie */
 
-  /* Kolor mają tylko miniatury. Strona jest biała, szare są duże płaszczyzny (--ink-800), a pomarańczowe pojedyncze rzeczy. */
-  --page: #ffffff;
-  --panel: 15 18 22;
-  --guide: 18 21 26 / 0.09;
-  --cross: 18 21 26 / 0.38;
+  /* Gradienty: zawsze z góry na dół, od jaśniejszego do ciemniejszego */
+  --page: #f7faff;
+  --slab: linear-gradient(#f4f8ff, #ccddff);                    /* duże bloki: nagłówek, kontakt, pole pod teczką */
+  --card: linear-gradient(#ffffff, #f5f9ff);                    /* karty i jasne przyciski */
+  --accent: linear-gradient(#5286fd, #2259e9);                  /* wyróżnione słowo, ptaszki, przycisk wybranego planu */
+  --button: linear-gradient(#4076f5, #1f56e6);                  /* główny przycisk */
+  --button-on: 255 255 255;
+  --panel: 13 21 36;                                            /* ciemne bloki: feed, stopka, wybrany plan, otwarte pytanie */
+  --panel-wash: linear-gradient(155deg, #233555, #0f1829 46%, #0b1220);
 
-  --ring: 0 0 0 1px rgb(18 21 26 / 0.09);
-  --shadow-soft: var(--ring);
-  --shadow-card: var(--ring), 0 1px 2px rgb(18 21 26 / 0.04);
-  --shadow-float: var(--ring), 0 10px 30px -16px rgb(18 21 26 / 0.28); /* to, co leży nad stroną: menu, listy */
-  --shadow-thumb: 0 18px 36px -22px rgb(18 21 26 / 0.45);
+  --shade: 51 75 126;                /* kolor cieni i linii */
+  --guide: var(--shade) / 0.15;
+  --cross: var(--shade) / 0.6;
+  --ring: 0 0 0 1px rgb(var(--shade) / 0.1);
+  --shadow-soft: var(--ring), 0 1px 2px rgb(var(--shade) / 0.06);
+  --shadow-card: var(--ring), 0 1px 2px rgb(var(--shade) / 0.05), 0 18px 38px -20px rgb(var(--shade) / 0.26);
+  --shadow-float: var(--ring), 0 14px 34px -16px rgb(var(--shade) / 0.42); /* to, co leży nad stroną: menu, listy */
+  --shadow-thumb: 0 1px 2px rgb(var(--shade) / 0.12), 0 18px 32px -18px rgb(var(--shade) / 0.5);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(var(--shade) / 0.3), 0 8px 16px -8px rgb(var(--signal) / 0.5);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --ink: 11 13 16;
-  --ink-900: 20 23 28;
-  --ink-800: 28 32 38;
-  --ink-700: 44 49 57;
-  --paper: 240 242 245;
-  --paper-dim: 162 170 181;
-  --paper-mute: 134 142 154;
-  --signal: 255 106 43;
-  --signal-ink: 255 134 77;
+  --ink: 8 12 20;
+  --ink-900: 16 22 33;
+  --ink-800: 25 32 47;
+  --ink-700: 41 51 69;
+  --paper: 240 242 248;
+  --paper-dim: 163 173 191;
+  --paper-mute: 130 140 161;
+  --signal: 65 120 252;
+  --signal-ink: 139 176 253;
+  --signal-on: 255 255 255;
 
-  --page: #0b0d10;
-  --panel: 20 23 28;
-  --guide: 232 238 247 / 0.09;
-  --cross: 232 238 247 / 0.4;
+  --page: #080c14;
+  --slab: linear-gradient(#0e141f, #182950);
+  --card: linear-gradient(#141b29, #0f1521);
+  --accent: linear-gradient(#5286fd, #2259e9);
+  --button: linear-gradient(#4076f5, #1f56e6);
+  --button-on: 255 255 255;
+  --panel: 13 19 32;
+  --panel-wash: linear-gradient(155deg, #26385f, #121b2e 46%, #0d1423);
 
-  --ring: 0 0 0 1px rgb(232 238 247 / 0.1);
+  --shade: 0 0 0;
+  --guide: 214 226 255 / 0.1;
+  --cross: 214 226 255 / 0.42;
+  --ring: 0 0 0 1px rgb(214 226 255 / 0.1);
   --shadow-soft: var(--ring);
-  --shadow-card: var(--ring);
+  --shadow-card: var(--ring), 0 18px 38px -20px rgb(0 0 0 / 0.8);
   --shadow-float: var(--ring), 0 14px 34px -16px rgb(0 0 0 / 0.8);
-  --shadow-thumb: 0 18px 36px -20px rgb(0 0 0 / 0.9);
+  --shadow-thumb: 0 18px 32px -18px rgb(0 0 0 / 0.9);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 
 :root {
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-panel: 0 26px 46px -22px rgb(24 46 104 / 0.55); /* pod ciemną kartą; zależy od strony, nie od karty */
+}
+html[data-theme="dark"] {
+  --shadow-panel: 0 26px 46px -22px rgb(0 0 0 / 0.9);
 }
 
-/* Płynne przejście kolorów tylko w momencie przełączania motywu */
-.theme-switching,
+/* Zmiana motywu (lib/theme.js): cała strona przenika się jako jeden obraz */
 .theme-switching * {
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
+  view-transition-name: none !important;
 }
 
 /* --- PRZEJŚCIE TECZKA ↔ STRONA TWÓRCY --- (włącza je @view-transition w index.html, a nazwy nadają Folder i skrypt w index.html)
@@ -74,6 +97,10 @@
 }
 ::view-transition-new(root) {
   animation-duration: 0.32s;
+}
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 ::view-transition-group(folder-back),
 ::view-transition-group(sheet-0),
@@ -181,7 +208,7 @@ body {
 }
 
 ::selection {
-  @apply bg-signal text-night;
+  @apply bg-signal text-signal-on;
 }
 
 /* Przyciski i linki: kliknięcie nie zaznacza napisu. Linki wewnątrz tekstu można zaznaczyć i skopiować. */
@@ -224,26 +251,62 @@ body {
   }
 
   .card {
-    @apply rounded-[18px] bg-ink-900 shadow-card md:rounded-[20px];
+    @apply rounded-[20px] shadow-card md:rounded-[24px];
+    background: var(--card);
+  }
+  /* Pole z gradientem, na którym coś leży: teczka twórcy, scena kroku */
+  .wash {
+    background: var(--slab);
+  }
+  /* Akcent z gradientem: wyróżnione słowo, ptaszki */
+  .accent {
+    background: var(--accent);
+    color: rgb(var(--signal-on));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
 
-  /* Przyciski: jednolity kolor, bez gradientów i kolorowych cieni */
-  .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-[12px] px-6 text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
+  /* Wybór niszy: biała pigułka z ciemnym zaznaczeniem. Zanim skrypt ustawi zaznaczenie, tło ma sama wybrana zakładka. */
+  .segment {
+    background: var(--card);
   }
-  /* Zaznaczone: wybrana nisza, dzień rozmowy, numer kroku */
+  .segment [aria-current] {
+    @apply bg-paper text-ink-900;
+  }
+  .segment [data-ready] [aria-current] {
+    background: none;
+  }
+  .segment-mark {
+    @apply absolute left-0 h-10 rounded-full bg-paper opacity-0;
+  }
+  .segment [data-ready] .segment-mark {
+    opacity: 1;
+    transition: transform 0.5s var(--ease), width 0.5s var(--ease);
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-[12px] px-6 text-[16px] font-semibold tracking-[-0.01em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
+    transition: filter 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  /* Zaznaczone: wybrany dzień rozmowy albo plan w formularzu */
   .solid {
     @apply bg-paper text-ink-900;
   }
   .btn-primary {
-    @apply btn solid hover:bg-signal hover:text-night;
+    @apply btn hover:brightness-110;
+    background: var(--button);
+    color: rgb(var(--button-on));
+    box-shadow: var(--shadow-button);
   }
-  /* Jedyny pomarańczowy przycisk: przy najczęściej wybieranym planie */
+  /* Przycisk najczęściej wybieranego planu: na ciemnej karcie */
   .btn-accent {
-    @apply btn bg-signal text-night hover:bg-[#ff7a47];
+    @apply btn hover:brightness-110;
+    background: var(--accent);
+    color: rgb(var(--signal-on));
+    box-shadow: var(--shadow-button);
   }
   .btn-ghost {
-    @apply btn bg-ink-900 text-paper shadow-soft hover:bg-ink-800;
+    @apply btn text-paper shadow-soft hover:shadow-float;
+    background: var(--card);
   }
 
   /* Po najechaniu napis wyjeżdża w górę, a z dołu wjeżdża ten sam (komponent Roll) */
@@ -324,13 +387,13 @@ body {
     display: none;
   }
 
-  /* Szary blok (Slab) i linie w nim */
+  /* Blok z gradientem (Slab) i linie w nim */
   .slab {
     position: absolute;
     inset: var(--m);
     z-index: -6;
     border-radius: var(--round);
-    background: rgb(var(--ink-800));
+    background: var(--slab);
     pointer-events: none;
   }
   .slab::before { left: var(--cell); }
@@ -360,9 +423,21 @@ body {
     position: relative;
     margin-inline: var(--m);
     border-radius: var(--round);
-    background: rgb(var(--panel));
+    background: var(--panel-wash);
     color: rgb(var(--paper));
     overflow: clip;
+  }
+}
+
+/* Miniatura w portfolio: cień w kolorze tła, a pod myszą lekko się unosi */
+.thumb {
+  box-shadow: var(--shadow-thumb);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .thumb:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px rgb(var(--shade) / 0.18), 0 26px 40px -18px rgb(var(--shade) / 0.6);
   }
 }
 
@@ -380,7 +455,10 @@ body {
   }
 }
 
-/* --- FEED --- (sections/Feed.jsx) */
+/* --- FEED --- (sections/Feed.jsx) Na dole tło jest jednolite, bo gasną w nim miniatury */
+.panel-feed {
+  background: linear-gradient(#1f2f4e, rgb(var(--panel)) 46%);
+}
 .feed {
   --h: 540px;
   --top: 184px;  /* górny brzeg powiększonej miniatury i pierwszego rzędu feedu */
@@ -575,17 +653,61 @@ html[lang='pl'] .feed {
   transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.86s;
 }
 
-/* Najczęściej wybierany plan: ciemna karta, a na ciemnej stronie jaśniejsza od pozostałych */
+/* Najczęściej wybierany plan: ciemna karta */
 .plan-popular {
-  background: rgb(var(--panel));
+  background: var(--panel-wash);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--shadow-panel);
 }
-html[data-theme="dark"] .plan-popular {
-  background: rgb(var(--ink-700));
+
+/* --- OPINIE --- (sections/Testimonials.jsx) jedno zdanie podkreślone jak zakreślaczem */
+.marker {
+  color: inherit;
+  background: linear-gradient(rgb(var(--signal) / 0.18) 0 0) 0 84% / 100% 0.52em no-repeat;
 }
+
+/* --- PYTANIA --- (sections/FAQ.jsx) Otwarta karta ciemnieje: gradient leży na niej gotowy i tylko się pojawia */
+.qa {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: box-shadow 0.45s var(--ease);
+}
+.qa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--panel-wash);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.qa-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.qa-body p {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.qa-arrow {
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.qa[data-open] {
+  box-shadow: var(--shadow-panel);
+}
+.qa[data-open]::before { opacity: 1; }
+.qa[data-open] .qa-body { grid-template-rows: 1fr; }
+.qa[data-open] .qa-body p {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+.qa[data-open] .qa-arrow { transform: rotate(180deg); }
 
 /* --- KROKI --- (sections/Workflow.jsx) małe sceny z jednej miniatury */
 .brief { transform: rotate(-2deg); }
-.brief-shot { transform: rotate(calc((var(--i) - 1) * 4deg)); }
+.sketch path { stroke-dasharray: 1; }
 .layers {
   --gap: 58px;
   transform-style: preserve-3d;
@@ -595,16 +717,16 @@ html[data-theme="dark"] .plan-popular {
   position: absolute;
   inset: 0;
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.2);
-  box-shadow: 0 0 0 1px rgb(18 21 26 / 0.16);
+  background: rgb(255 255 255 / 0.26);
+  box-shadow: 0 0 0 1px rgb(var(--shade) / 0.3);
   transform: translateZ(calc(var(--i) * var(--gap)));
 }
-.layer-base { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), -22px 28px 40px -14px rgb(18 21 26 / 0.4); }
-.review { transform: translateY(12px) rotate(1.5deg); }
-/* Wersja sprzed poprawki, na wierzchu gotowej: znika, gdy poprawka jest zrobiona */
+.layer-base { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), -22px 28px 40px -14px rgb(var(--shade) / 0.7); }
 .review-draft {
-  opacity: 0;
+  opacity: 0.75;
+  transform: translate(-14px, -24px) rotate(-7deg) scale(0.94);
 }
+.review-final { transform: translate(8px, 10px) rotate(2deg); }
 
 /* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
 .reveal {
@@ -629,21 +751,26 @@ html[data-theme="dark"] .plan-popular {
   transform: none;
   transition: opacity 0.7s var(--ease) var(--d), transform 0.8s var(--ease) var(--d);
 }
-.reveal-scene :is(.brief-shot, .brief-send, .review-note, .review-check) {
-  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s linear;
-  transition-delay: calc(var(--d) + var(--at, 0ms));
+/* Szkic rysuje się kreska po kresce, a na koniec leci z wiadomością */
+.reveal-scene .sketch path { transition: stroke-dashoffset 0.9s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.1s linear; }
+.reveal-scene .sketch path:nth-child(3) { transition-delay: calc(var(--d) + 300ms); }
+.reveal-scene .sketch path:nth-child(2) { transition-delay: calc(var(--d) + 520ms); }
+.reveal-scene .sketch path:nth-child(4) { transition-delay: calc(var(--d) + 760ms); }
+.reveal-scene .sketch path:nth-child(5) { transition-delay: calc(var(--d) + 900ms); }
+.reveal-scene .sketch path:nth-child(1) { transition-delay: calc(var(--d) + 1080ms); }
+.reveal-scene:not(.in) .sketch path {
+  stroke-dashoffset: 1;
+  opacity: 0;
 }
-.reveal-scene .brief-shot { --at: calc(420ms + var(--i) * 110ms); }
-.reveal-scene .brief-send { --at: 820ms; }
-.reveal-scene .review-note { --at: 480ms; }
-.reveal-scene .review-check { --at: 1250ms; }
-.reveal-scene:not(.in) :is(.brief-send, .review-note, .review-check) {
+.reveal-scene :is(.brief-send, .review-check) {
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s linear;
+  transition-delay: calc(var(--d) + var(--at));
+}
+.reveal-scene .brief-send { --at: 1650ms; }
+.reveal-scene .review-check { --at: 1150ms; }
+.reveal-scene:not(.in) :is(.brief-send, .review-check) {
   opacity: 0;
   transform: scale(0.4);
-}
-.reveal-scene:not(.in) .brief-shot {
-  opacity: 0;
-  transform: translateY(26px) rotate(-14deg) scale(0.8);
 }
 .reveal-scene .layer {
   transition: transform 1.1s cubic-bezier(0.3, 1.25, 0.4, 1) calc(var(--d) + 380ms);
@@ -651,11 +778,23 @@ html[data-theme="dark"] .plan-popular {
 .reveal-scene:not(.in) .layer {
   transform: translateZ(calc(var(--i) * 1px));
 }
-.reveal-scene .review-draft {
-  transition: opacity 0.7s ease calc(var(--d) + 1250ms);
-}
+/* Najpierw widać wersję roboczą, a potem przykrywa ją gotowa */
+.reveal-scene .review-draft { transition: transform 0.8s var(--ease) calc(var(--d) + 550ms), opacity 0.8s ease calc(var(--d) + 550ms); }
 .reveal-scene:not(.in) .review-draft {
   opacity: 1;
+  transform: none;
+}
+.reveal-scene .review-final { transition: transform 0.85s cubic-bezier(0.25, 1.2, 0.4, 1) calc(var(--d) + 600ms), opacity 0.3s ease calc(var(--d) + 600ms); }
+.reveal-scene:not(.in) .review-final {
+  opacity: 0;
+  transform: translate(80px, 46px) rotate(12deg);
+}
+
+/* Podkreślenie w opinii rysuje się, gdy karta jest już na miejscu */
+.reveal .marker { background-size: 0 0.52em; }
+.reveal.in .marker {
+  background-size: 100% 0.52em;
+  transition: background-size 1.1s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--d) + 450ms);
 }
 
 /* Nagłówki wchodzą słowo po słowie */
