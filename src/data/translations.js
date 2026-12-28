@@ -32,7 +32,7 @@ export const translations = {
     hero: {
       title: ["Miniaturas", "que hacen"],
       highlight: "click",
-      desc: "Miniaturas de YouTube para cualquier canal, hable de lo que hable. Entrega en 24–\u206048 h.",
+      desc: "Diseñadas para captar la atención y potenciar la imagen de tu canal. Entrega en 24–\u206048 h.",
       btnPrimary: "Pedir miniatura",
       btnSecondary: "Ver portfolio"
     },
@@ -288,7 +288,7 @@ export const translations = {
     hero: {
       title: ["Thumbnails", "that get"],
       highlight: "clicks",
-      desc: "YouTube thumbnails for any channel, whatever it's about. Delivered in 24–\u206048h.",
+      desc: "Designed to grab attention and strengthen your channel's image. Delivered in 24–\u206048h.",
       btnPrimary: "Order a thumbnail",
       btnSecondary: "See portfolio"
     },
@@ -544,7 +544,7 @@ export const translations = {
     hero: {
       title: ["Miniatury,", "w które się"],
       highlight: "klika",
-      desc: "Miniatury na YouTube dla każdego kanału, niezależnie od tematu. Gotowe w 24–\u206048 h.",
+      desc: "Zaprojektowane, by przyciągać uwagę i wzmacniać wizerunek Twojego kanału. Gotowe w 24–\u206048 h.",
       btnPrimary: "Zamów miniaturę",
       btnSecondary: "Zobacz portfolio"
     },
