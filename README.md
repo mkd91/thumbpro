@@ -56,17 +56,22 @@ Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la origina
 - `valorant-53-960.webp`, calidad 76
 - `valorant-53-1600.avif`, calidad 58 (la que se ve al ampliar)
 
-Después se sube el número de ese juego en `src/data/data.js` (principio de «MINIATURY»). Los números más bajos salen primero, así que las mejores van delante. La web no enseña cuántas hay de cada juego.
+Después se añade ese número a su lista, en `games` o `galleries`, dentro de `src/data/data.js`. El orden de la lista es el de la web, así que las mejores van delante. La web no enseña cuántas hay de cada tema.
+
+Si quitas una miniatura de juego de su lista, no borres sus archivos sin mirar antes las páginas de los creadores (`more`) y el simulador, que también las usan.
 
 ### Nichos
 
-Los nichos son Finanzas, Tech & AI, Salud, Lifestyle, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `tech-01`, `salud-01`, `vlogs-01` (lifestyle), `educacion-01` y `noticias-01`, y su número se cambia en `galleries`.
+Los nichos son Finanzas, Tech & AI, Salud, Entretenimiento, Lifestyle, Vlogs, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `tech-01`, `salud-01`, `entretenimiento-01`, `lifestyle-01`, `vlog-01`, `educacion-01` y `noticias-01`.
 
-- Un nicho sale en la web cuando tiene al menos tres miniaturas: aparece su pestaña, su página, su enlace en el pie y su sitio en el mapa para Google. Con menos no sale en ningún lado.
+- Un nicho sale en la web desde su primera miniatura. Hasta llenar la primera fila (`ROW`, tres) salen huecos con «Aquí va tu miniatura», que llevan al contacto.
+- Los que están vacíos no salen en ningún lado. Hoy son Lifestyle, Educación y Noticias. Para verlos en una copia de prueba: `HUECOS=1 npm run build`.
+- Mientras Lifestyle esté vacío, su dirección lleva a la portada (`redirects`, en `vercel.json`). Al ponerle miniaturas hay que quitar esas tres líneas.
+- Con menos de tres, su página le pide a Google que espere (`noindex`) y no sale en el pie ni en el mapa. Al llegar a tres entra sola.
+- Al llegar a tres también necesita su imagen para compartir en `public/og`.
 - La portada enseña los nichos a partes iguales y deja a los juegos uno de cada tres sitios.
-- Para verlos todos en una copia de prueba, con los huecos marcados: `HUECOS=1 npm run build`. Nunca en la web de verdad.
-- Un nicho nuevo necesita sus textos en `src/data/niches.js`, su línea en `galleries` y su imagen para compartir en `public/og`.
-- Las miniaturas de juegos que van delante en la portada y en la página de gaming son las de `bestOfGames`, y las de lifestyle, las de `bestOfVlogs`.
+- Un nicho nuevo necesita sus textos en `src/data/niches.js` y su línea en `galleries`.
+- Las miniaturas de juegos que van delante en la portada y en la página de gaming son las de `bestOfGames`.
 
 ## Añadir un antes y después
 

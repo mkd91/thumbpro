@@ -6,7 +6,7 @@ import Portfolio from '../sections/Portfolio';
 import Pricing from '../sections/Pricing';
 import FAQ from '../sections/FAQ';
 import Contact from '../sections/Contact';
-import { channels, galleries, hasNiche, homeWall } from '../data/data';
+import { channels, stripFor } from '../data/data';
 import { games } from '../data/games';
 import { niches } from '../data/niches';
 import { useLanguage } from '../context/LanguageContext';
@@ -23,8 +23,7 @@ const TopicPage = ({ niche, game }) => {
         title={page.title}
         highlight={page.highlight}
         desc={page.desc}
-        // Nisza bez miniatur jest tylko w kopii próbnej: w pasku lecą wtedy te ze strony głównej
-        strip={game || hasNiche(niche) ? galleries[game ?? niche].slice(0, 28) : homeWall}
+        strip={stripFor(game ?? niche)}
         secondary={{ href: '#llamada', label: t.nav.call }}
       />
       {channels.some((c) => c.game === game) && <Cases game={game} />}
