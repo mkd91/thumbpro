@@ -47,10 +47,10 @@ const Footer = () => {
   const { language, sectionHref, t } = useLanguage();
 
   return (
-    <footer data-theme="dark" className="panel mb-2 px-5 pb-6 pt-12 md:mb-3.5 md:px-12 md:pb-9 md:pt-16">
+    <footer data-theme="dark" className="panel opens mb-2 px-5 pb-6 pt-12 md:mb-3.5 md:px-12 md:pb-9 md:pt-16">
       <div className="mx-auto max-w-[1520px]">
         <div className="flex flex-col gap-10 text-[15px] lg:flex-row lg:justify-between">
-          <div className="flex h-fit shrink-0 flex-wrap gap-x-7 gap-y-3 lg:flex-col">
+          <div data-reveal className="flex h-fit shrink-0 flex-wrap gap-x-7 gap-y-3 lg:flex-col">
             <Badge href="#top" icon={<ArrowUp size={17} />}>{t.footer.top}</Badge>
             {social.map(({ name, handle, url }) => (
               <Badge key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name}: ${handle}`} icon={name[0]}>{handle}</Badge>
@@ -58,19 +58,19 @@ const Footer = () => {
           </div>
 
           <nav aria-label="ThumbPro+" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:flex lg:gap-x-14 xl:gap-x-20">
-            <ul>
+            <ul data-reveal>
               <FooterLink href={sectionHref('trabajos')}>{t.nav.work}</FooterLink>
               <FooterLink href={pathFor(language, { simulator: true })}>{simulator[language].title}</FooterLink>
               {[['precios', 'pricing'], ['faq', 'faq'], ['llamada', 'call']].map(([id, key]) => (
                 <FooterLink key={id} href={sectionHref(id)}>{t.nav[key]}</FooterLink>
               ))}
             </ul>
-            <ul>
+            <ul data-reveal>
               {creators.map(({ id, client }) => (
                 <FooterLink key={id} href={pathFor(language, { creator: id })}>{`${t.creators.heading} ${client.short}`}</FooterLink>
               ))}
             </ul>
-            <ul className="max-sm:col-span-2 max-sm:columns-2 max-sm:gap-x-8">
+            <ul data-reveal className="max-sm:col-span-2 max-sm:columns-2 max-sm:gap-x-8">
               {visibleNiches.map((niche) => (
                 <FooterLink key={niche} href={pathFor(language, { niche })}>{niches[niche][language].link}</FooterLink>
               ))}

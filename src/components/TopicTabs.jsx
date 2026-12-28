@@ -68,7 +68,7 @@ const TopicTabs = ({ niche, game, onPick, className }) => {
   }, [current, game]);
 
   return (
-    <nav ref={ref} aria-label={t.nav.work} className={className}>
+    <nav ref={ref} data-reveal style={{ '--dy': '22px', '--wait': '120ms' }} aria-label={t.nav.work} className={className}>
       <div className="segment mx-auto w-fit max-w-full overflow-x-auto rounded-full shadow-float [scrollbar-width:none]">
         <ul className="relative flex w-max p-[5px]">
           <li ref={markRef} aria-hidden="true" className="segment-mark" />

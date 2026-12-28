@@ -58,7 +58,7 @@ const CreatorPage = ({ creator: id }) => {
     const place = all.indexOf(video);
     const flies = place < 3; // wystawała z teczki
     return (
-      <li key={video.videoId} {...(!flies && { 'data-reveal': '' })} style={{ '--d': `${(i % 2) * 90}ms` }} className={big ? "md:col-span-full" : undefined}>
+      <li key={video.videoId} {...(!flies && { 'data-reveal': '' })} style={{ '--dy': '44px', '--ds': 0.97 }} className={big ? "md:col-span-full" : undefined}>
         <Video
           raised
           big={big}

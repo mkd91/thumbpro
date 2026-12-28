@@ -90,27 +90,38 @@ export const lockScroll = (locked) => {
 };
 
 // --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU ---
-// Elementy z atrybutem data-reveal pojawiają się, gdy wjadą na ekran.
-// Klasa "reveal" dodawana jest dopiero z JS, więc bez JS wszystko jest po prostu widoczne.
+// Elementy z atrybutem data-reveal wjeżdżają, gdy są już kawałek nad dolną krawędzią ekranu. Tuż przy niej ruch
+// kończyłby się, zanim ktoś go zauważy. Wartość atrybutu wybiera ruch (style .reveal-… w index.css), pusta to zwykły wjazd.
+// Klasę dodaje dopiero JS, więc bez niego wszystko jest po prostu widoczne.
+const HEIGHT = 12;                        // tyle % wysokości ekranu od dołu
+const HEIGHTS = { line: 5, scene: 20 };   // linie wcześniej, sceny kroków dopiero, gdy dobrze je widać
+
 export const initReveal = () => {
   if (prefersReducedMotion()) return () => {};
-  const els = [...document.querySelectorAll('[data-reveal]')];
-  const observer = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }),
-    { rootMargin: '0px 0px -6% 0px' }
-  );
-  els.forEach((el) => {
-    // Powrót w środek strony: to, co od razu widać, nie wjeżdża drugi raz
-    if (window.scrollY > 0 && el.getBoundingClientRect().top < window.innerHeight) return;
-    // data-reveal="words" – nagłówek wchodzi słowo po słowie (komponent Words), "steps" – kroki po kolei (Workflow)
-    const { reveal } = el.dataset;
-    el.classList.add(reveal ? `reveal-${reveal}` : 'reveal');
-    observer.observe(el);
+  const observers = {};
+  // Sąsiedzi, którzy wjeżdżają w tej samej chwili, ruszają jeden po drugim (--n). W telefonie karty są jedna pod drugą,
+  // każda wjeżdża sama i na nic nie czeka.
+  const enter = (entries, observer) => {
+    const before = new Map();
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      const n = before.get(target.parentElement) ?? 0;
+      before.set(target.parentElement, n + 1);
+      target.style.setProperty('--n', n);
+      target.classList.add('in');
+      observer.unobserve(target);
+    });
+  };
+  const observerAt = (height) =>
+    (observers[height] ??= new IntersectionObserver(enter, { rootMargin: `0px 0px -${height}% 0px` }));
+
+  document.querySelectorAll('[data-reveal]').forEach((el) => {
+    // Co widać od razu po wejściu (albo po powrocie w środek strony), zostaje na miejscu
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    const kind = el.dataset.reveal.replace('true', ''); // pusty atrybut React zapisuje jako "true"
+    el.classList.add(kind ? `reveal-${kind}` : 'reveal');
+    // Stopka jest na samym końcu: jej dolna część nigdy nie wjedzie wyżej
+    observerAt(el.closest('footer') ? 0 : (HEIGHTS[kind] ?? HEIGHT)).observe(el);
   });
-  return () => observer.disconnect();
+  return () => Object.values(observers).forEach((observer) => observer.disconnect());
 };

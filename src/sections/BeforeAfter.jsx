@@ -60,8 +60,9 @@ const Label = ({ className, children }) => (
   </span>
 );
 
-const Picture = ({ name, alt }) => (
-  <img {...beforeAfterImage(name)} sizes="(min-width: 1200px) 1136px, 92vw" alt={alt} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+// `together` – pierwsza para: oba obrazki pokazują się w tej samej klatce, inaczej "después" mignęłoby samo
+const Picture = ({ name, alt, together }) => (
+  <img {...beforeAfterImage(name)} sizes="(min-width: 1200px) 1136px, 92vw" alt={alt} loading="lazy" decoding={together ? 'sync' : 'async'} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
 );
 
 // Część kadru po jednej stronie linii. Ramka jedzie z linią, a jej zawartość w przeciwną stronę, więc stoi w miejscu.
@@ -167,9 +168,11 @@ const BeforeAfter = () => {
       <div className="container-site">
         <SectionTitle>{t.beforeAfter.title}</SectionTitle>
 
-        <div data-reveal>
+        <div>
           <div
             ref={frameRef}
+            data-reveal
+            style={{ '--dy': '48px', '--ds': 0.95 }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
@@ -182,8 +185,8 @@ const BeforeAfter = () => {
                 {beforeAfter.map((name, i) => (
                   // Poprzednia para znika dopiero, gdy nowa całkiem ją zakryje
                   <div key={name} aria-hidden={i !== active} className={cn("absolute inset-0 transition-opacity", i === active ? "z-[1] duration-300" : "opacity-0 delay-300 duration-0")}>
-                    <Picture name={`${name}-despues`} alt={t.beforeAfter.after} />
-                    <Side before idle={i !== active}><Picture name={`${name}-antes`} alt={t.beforeAfter.before} /></Side>
+                    <Picture name={`${name}-despues`} alt={t.beforeAfter.after} together={!i} />
+                    <Side before idle={i !== active}><Picture name={`${name}-antes`} alt={t.beforeAfter.before} together={!i} /></Side>
                   </div>
                 ))}
               </div>
@@ -219,7 +222,7 @@ const BeforeAfter = () => {
 
           <ul className="mt-4 flex justify-center gap-2.5 md:mt-6 md:gap-4">
             {beforeAfter.map((name, i) => (
-              <li key={name}>
+              <li key={name} data-reveal style={{ '--dy': '20px' }}>
                 <button
                   type="button"
                   onClick={() => choose(i)}

@@ -37,18 +37,18 @@ const Case = ({ creator, flip }) => {
   const headline = creator.headline[language](views(top[0]), formatSubscribers(live.subscribers(creator.client), language));
 
   return (
-    <li className="case card grid overflow-hidden lg:grid-cols-2">
+    <li data-reveal className={cn("case card grid overflow-hidden lg:grid-cols-2", flip && "case-flip")}>
       {/* Miejsce nad teczką jest na wachlarz, który z niej wyjeżdża */}
       <div className={cn("wash flex justify-center pb-12 pt-[104px] [--k:0.86] max-[359px]:[--k:0.74] sm:[--k:1.1] lg:pb-14 lg:pt-28 lg:[--k:1.04] xl:[--k:1.18]", flip && "lg:order-last")}>
         <Folder creator={creator} lifted={lifted} opened={opened} />
       </div>
 
       <div className="flex min-w-0 flex-col justify-center px-6 pb-7 pt-8 md:px-10 md:pb-10 md:pt-10 lg:px-11 xl:px-14">
-        <h3 data-reveal className="title max-w-[18ch] text-[clamp(1.5rem,2.5vw,2rem)]">{headline}</h3>
+        <h3 data-reveal style={{ '--wait': '80ms' }} className="title max-w-[18ch] text-[clamp(1.5rem,2.5vw,2rem)]">{headline}</h3>
 
         <ul onPointerLeave={() => setLifted(null)} className="-mx-3 mt-5 md:mt-7">
-          {top.map((video, i) => (
-            <li key={video.videoId} data-reveal style={{ '--d': `${80 + i * 70}ms` }}>
+          {top.map((video) => (
+            <li key={video.videoId} data-reveal style={{ '--wait': '120ms' }}>
               <a
                 href={`https://www.youtube.com/watch?v=${video.videoId}`}
                 target="_blank"
@@ -66,7 +66,7 @@ const Case = ({ creator, flip }) => {
           ))}
         </ul>
 
-        <div data-reveal style={{ '--d': '300ms' }} className="mt-6 md:mt-8">
+        <div data-reveal style={{ '--wait': '160ms' }} className="mt-6 md:mt-8">
           <a
             href={pathFor(language, { creator: creator.id })}
             onClick={(e) => !opensNewTab(e) && flyFrom(e.currentTarget.closest('.case').querySelector('[data-folder]'))}

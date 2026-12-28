@@ -26,7 +26,7 @@ const Pricing = () => {
         <SectionTitle>{t.services.title}</SectionTitle>
 
         <div className="plans">
-          {PLANS.map((key, i) => {
+          {PLANS.map((key) => {
             const plan = t.services[key];
             const popular = key === POPULAR;
 
@@ -35,7 +35,8 @@ const Pricing = () => {
                 key={key}
                 data-reveal
                 {...(popular && { 'data-theme': 'dark' })}
-                style={{ '--d': `${i * 80}ms` }}
+                // Wyróżniony wjeżdża z najdalsza, a na koniec zapala się nad nim światło
+                style={{ '--dy': popular ? '84px' : '52px' }}
                 className={cn("plan card", popular && "plan-popular text-paper")}
               >
                 <div className="flex min-h-[28px] items-center justify-between gap-3">
@@ -60,9 +61,9 @@ const Pricing = () => {
                 </OrderButton>
 
                 <ul className={cn("mt-6 space-y-3 border-t pt-6 text-[15px] leading-snug", popular ? "border-white/[0.13]" : "border-ink-700")}>
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex gap-3">
-                      <span className="accent mt-px grid h-5 w-5 shrink-0 place-items-center rounded-[6px]"><Check size={13} strokeWidth={3.2} /></span>
+                  {plan.features.map((feature, n) => (
+                    <li key={feature} style={{ '--i': n }} className="flex gap-3">
+                      <span className="tick accent mt-px grid h-5 w-5 shrink-0 place-items-center rounded-[6px]"><Check size={13} strokeWidth={3.2} /></span>
                       {feature}
                     </li>
                   ))}
@@ -72,9 +73,9 @@ const Pricing = () => {
           })}
         </div>
 
-        <ul data-reveal className="mx-auto mt-8 grid w-fit gap-x-8 gap-y-2.5 text-[15px] text-paper-dim sm:flex sm:w-auto sm:flex-wrap sm:justify-center md:mt-10">
+        <ul className="mx-auto mt-8 grid w-fit gap-x-8 gap-y-2.5 text-[15px] text-paper-dim sm:flex sm:w-auto sm:flex-wrap sm:justify-center md:mt-10">
           {t.services.facts.map((fact) => (
-            <li key={fact} className="flex items-center gap-2.5">
+            <li key={fact} data-reveal style={{ '--dy': '18px' }} className="flex items-center gap-2.5">
               <span aria-hidden="true" className="accent h-[7px] w-[7px] shrink-0 rounded-full" />
               {fact}
             </li>

@@ -40,6 +40,7 @@ La web de antes de este cambio está guardada entera en la rama `copia/web-2026-
 | Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso` |
 | Precios: los tres planes y la tarjeta «A medida» | `src/sections/Pricing.jsx`; la tarjeta oscura del más elegido, `.plan-popular` en `src/index.css` |
 | Frase subrayada en cada opinión | `key`, en `testimonials` (`src/data/translations.js`): tiene que ser un trozo exacto del texto |
+| Animaciones al bajar | atributo `data-reveal` en cada sección; cuándo empiezan, `initReveal` en `src/lib/motion.js`; cómo se mueven, «WJAZD ELEMENTÓW» en `src/index.css` |
 | Preguntas frecuentes: tarjetas y animación | `src/sections/FAQ.jsx` y `.qa` en `src/index.css` |
 | Cuántas miniaturas salen antes de «Cargar más» | `STEP`, en `src/data/data.js` |
 | Miniaturas | `public/miniaturas` |

@@ -59,14 +59,15 @@ const Feed = () => {
     const stage = stageRef.current;
     const measure = () => {
       const s = stage.getBoundingClientRect();
+      const k = s.width / stage.offsetWidth || 1; // blok może być właśnie pomniejszony (.opens w index.css)
       spotRefs.current.forEach((spot, i) => {
         const slot = slotRefs.current[i].getBoundingClientRect();
         const width = spot.offsetWidth;
-        const x = slot.left - s.left + slot.width / 2 - (spot.offsetLeft + width / 2);
-        const y = slot.top - s.top + slot.height / 2 - (spot.offsetTop + spot.offsetHeight / 2);
+        const x = (slot.left - s.left + slot.width / 2) / k - (spot.offsetLeft + width / 2);
+        const y = (slot.top - s.top + slot.height / 2) / k - (spot.offsetTop + spot.offsetHeight / 2);
         spot.style.setProperty('--x', `${x.toFixed(1)}px`);
         spot.style.setProperty('--y', `${y.toFixed(1)}px`);
-        spot.style.setProperty('--s', (slot.width / width).toFixed(4));
+        spot.style.setProperty('--s', (slot.width / k / width).toFixed(4));
       });
     };
     measure();
@@ -124,7 +125,7 @@ const Feed = () => {
   const running = visible && !held && !chosen && !reduced;
 
   return (
-    <section data-theme="dark" className="panel panel-feed mt-10 md:mt-14">
+    <section data-theme="dark" className="panel panel-feed opens mt-10 md:mt-14">
       <div ref={stageRef} data-lit={active !== null || undefined} className="feed relative overflow-hidden">
         <div aria-hidden="true" className="feed-wall absolute left-1/2 grid w-[106%] -translate-x-1/2 grid-cols-3 gap-x-2 gap-y-3 md:grid-cols-5 md:gap-x-5 md:gap-y-7">
           {cards.map((src, i) => {

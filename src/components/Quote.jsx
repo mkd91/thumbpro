@@ -7,7 +7,7 @@ const Quote = ({ text, name }) => (
     <blockquote data-reveal="words" className="title text-[clamp(1.5rem,3vw,2.25rem)] text-paper">
       <Words text={`“${text}”`} />
     </blockquote>
-    <figcaption data-reveal style={{ '--d': '500ms' }} className="mt-5 text-paper-dim">{name}</figcaption>
+    <figcaption data-reveal style={{ '--wait': '500ms' }} className="mt-5 text-paper-dim">{name}</figcaption>
   </figure>
 );
 
