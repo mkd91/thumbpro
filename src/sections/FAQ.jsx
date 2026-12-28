@@ -25,7 +25,7 @@ const FAQ = ({ page, questions: own }) => {
           {questions.map((item, i) => {
             const isOpen = open.includes(i);
             return (
-              <li key={item.q} data-reveal style={{ '--d': `${Math.min(i, 5) * 60}ms` }}>
+              <li key={item.q} data-reveal>
                 <div data-open={isOpen || undefined} className="qa card">
                   {/* Motyw na środku, a nie na karcie: jej tło ma przygasać płynnie */}
                   <div data-theme={isOpen ? 'dark' : undefined} className="text-paper transition-colors duration-300">

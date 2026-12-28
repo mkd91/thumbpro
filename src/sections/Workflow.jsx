@@ -64,7 +64,7 @@ const Workflow = () => {
           {t.workflow.steps.map((step, i) => {
             const Scene = SCENES[i];
             return (
-              <li key={step.title} data-reveal="scene" style={{ '--d': `${i * 110}ms` }} className="card overflow-hidden md:max-lg:grid md:max-lg:grid-cols-2">
+              <li key={step.title} data-reveal="scene" className="card overflow-hidden md:max-lg:grid md:max-lg:grid-cols-2">
                 <div aria-hidden="true" className="wash grid h-[256px] place-items-center overflow-hidden md:h-[280px]">
                   <span className="lg:max-xl:scale-[0.88] max-[359px]:scale-[0.88]"><Scene /></span>
                 </div>

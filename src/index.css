@@ -81,6 +81,7 @@
 
 :root {
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --glide: cubic-bezier(0.16, 1, 0.3, 1); /* wjazd przy przewijaniu: rusza od razu i długo, miękko staje */
   --shadow-panel: 0 26px 46px -22px rgb(24 46 104 / 0.55); /* pod ciemną kartą; zależy od strony, nie od karty */
 }
 html[data-theme="dark"] {
@@ -377,8 +378,13 @@ body {
     inset: 0 0 auto;
     z-index: -5;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgb(var(--guide)) var(--x), rgb(var(--guide)) calc(100% - var(--x)), transparent);
     pointer-events: none;
+  }
+  .rule::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(var(--guide)) var(--x), rgb(var(--guide)) calc(100% - var(--x)), transparent);
   }
   .rule i {
     position: absolute;
@@ -424,6 +430,8 @@ body {
   .rule-slab {
     --x: var(--cell);
     inset-inline: var(--m);
+  }
+  .rule-slab::before {
     background: rgb(var(--guide));
   }
 
@@ -714,14 +722,20 @@ html[lang='pl'] .feed {
 .plan-popular {
   --tint: rgb(255 255 255 / 0.09);
   position: relative;
-  background:
-    radial-gradient(112% 36% at 50% -2%, rgb(246 115 45 / 0.577), rgb(246 113 44 / 0.529) 7%, rgb(246 110 42 / 0.454) 14%, rgb(246 106 40 / 0.372) 22%, rgb(245 100 38 / 0.289) 32%, rgb(245 94 36 / 0.216) 44%, rgb(245 87 35 / 0.154) 57%, rgb(245 79 33 / 0.098) 71%, rgb(244 71 32 / 0.048) 85%, transparent),
-    linear-gradient(200deg, #10121b 8%, #101a2f 50%, #1a2b4e);
+  isolation: isolate;
+  background: linear-gradient(200deg, #10121b 8%, #101a2f 50%, #1a2b4e);
   box-shadow: var(--shadow-panel);
 }
-.plan-popular::before {
+.plan-popular::before,
+.plan-popular::after {
   content: '';
   position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(112% 36% at 50% -2%, rgb(246 115 45 / 0.577), rgb(246 113 44 / 0.529) 7%, rgb(246 110 42 / 0.454) 14%, rgb(246 106 40 / 0.372) 22%, rgb(245 100 38 / 0.289) 32%, rgb(245 94 36 / 0.216) 44%, rgb(245 87 35 / 0.154) 57%, rgb(245 79 33 / 0.098) 71%, rgb(244 71 32 / 0.048) 85%, transparent);
+}
+.plan-popular::after {
   inset: 0 24px auto;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgb(255 178 128 / 0.85) 50%, transparent);
@@ -790,28 +804,113 @@ html[lang='pl'] .feed {
 }
 .review-final { transform: translate(8px, 10px) rotate(2deg); }
 
-/* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
+/* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js)
+   Wszystko zwalnia tak samo długo i miękko. Ruszają się tylko transform i opacity, więc liczy je karta graficzna.
+   Skąd wjeżdża element, mówią --dx, --dy, --dr (obrót) i --ds (skala). Kiedy rusza: po --wait, a jeśli razem z nim
+   wjeżdżają sąsiedzi, każdy kolejny (--n, ustawia initReveal) o --step później. */
+.reveal,
+.reveal-scene {
+  --n: 0;
+  --step: 90ms;
+  --wait: 0ms;
+  --d: calc(var(--wait) + var(--n) * var(--step));
+}
 .reveal {
+  --dx: 0px;
+  --dy: 34px;
+  --dr: 0deg;
+  --ds: 1;
   opacity: 0;
-  transform: translateY(12px); /* nie translate3d: każdy czekający element miałby własną warstwę na karcie graficznej */
+  transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(var(--ds));
+}
+.reveal.card {
+  --dy: 46px;
+  --ds: 0.975;
 }
 .reveal.in {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.7s var(--ease) var(--d, 0ms),
-    transform 0.8s var(--ease) var(--d, 0ms);
+    opacity 0.9s var(--glide) var(--d),
+    transform 1.15s var(--glide) var(--d);
+}
+.gallery > .reveal {
+  --dy: 46px;
+  --ds: 0.95;
+}
+/* Twórcy: tekst obok teczki wysuwa się od zewnątrz, linijka po linijce. Sama karta tylko wjeżdża: jest duża, a w teczce
+   dzieje się wtedy sporo, więc skalowanie jej kosztowałoby najwięcej. */
+.case.reveal {
+  --dy: 56px;
+  --ds: 1;
+}
+.case .reveal { --dy: 24px; }
+@media (min-width: 1024px) {
+  .case .reveal {
+    --dx: 38px;
+    --dy: 0px;
+  }
+  .case-flip .reveal { --dx: -38px; }
+}
+
+/* Linia między sekcjami rysuje się od środka, a na końcach obracają się krzyżyki */
+.reveal-line::before { transform: scaleX(0); }
+.reveal-line i {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.2);
+}
+.reveal-line.in::before {
+  transform: none;
+  transition: transform 1.5s var(--glide);
+}
+.reveal-line.in i {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.9s var(--glide) 0.35s, opacity 0.4s ease 0.35s;
+}
+
+/* Wyróżniony plan: gdy karta stanie, zapala się światło nad nią. Ptaszki w planach wskakują jeden po drugim. */
+.plan-popular.reveal:not(.in)::before { opacity: 0; }
+.plan-popular.reveal:not(.in)::after {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.plan-popular.reveal.in::before { transition: opacity 1.1s ease 0.4s; }
+.plan-popular.reveal.in::after { transition: opacity 0.6s ease 0.4s, transform 1.3s var(--glide) 0.4s; }
+.plan.reveal:not(.in) .tick {
+  opacity: 0;
+  transform: scale(0.3);
+}
+.plan.reveal.in .tick {
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s linear;
+  transition-delay: calc(var(--d) + 380ms + var(--i) * 60ms);
+}
+
+/* Duże bloki (feed, kontakt, stopka) rozszerzają się do pełnej szerokości, w miarę jak wjeżdżają na ekran.
+   Prowadzi to samo przewijanie, poza głównym wątkiem. Starsza przeglądarka pokazuje je od razu całe. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .opens {
+      animation: opens linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes opens {
+  from { transform: scale(0.93); }
 }
 
 /* Sceny kroków: karta wjeżdża jak inne elementy, a potem porusza się jej środek */
 .reveal-scene {
+  --step: 130ms;
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(52px) scale(0.975);
 }
 .reveal-scene.in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s var(--ease) var(--d), transform 0.8s var(--ease) var(--d);
+  transition: opacity 0.9s var(--glide) var(--d), transform 1.15s var(--glide) var(--d);
 }
 /* Szkic rysuje się kreska po kresce, a na koniec leci z wiadomością */
 .reveal-scene .sketch path { transition: stroke-dashoffset 0.9s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.1s linear; }
@@ -852,27 +951,24 @@ html[lang='pl'] .feed {
   transform: translate(80px, 46px) rotate(12deg);
 }
 
-/* Podkreślenie w opinii rysuje się, gdy karta jest już na miejscu */
-.reveal .marker { background-size: 0 0.52em; }
-.reveal.in .marker {
-  background-size: 100% 0.52em;
-  transition: background-size 1.1s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--d) + 450ms);
-}
-
-/* Nagłówki wchodzą słowo po słowie */
+/* Nagłówki wchodzą słowo po słowie i po drodze łapią ostrość */
 .word {
   display: inline-block;
 }
 .reveal-words .word {
   opacity: 0;
-  transform: translateY(0.35em);
+  filter: blur(5px);
+  transform: translateY(0.45em);
 }
 .reveal-words.in .word {
+  --at: calc(var(--i) * 45ms);
   opacity: 1;
+  filter: none;
   transform: none;
   transition:
-    opacity 0.5s var(--ease) calc(var(--d, 0ms) + var(--i) * 35ms),
-    transform 0.7s var(--ease) calc(var(--d, 0ms) + var(--i) * 35ms);
+    opacity 0.55s ease-out var(--at),
+    filter 0.6s ease-out var(--at),
+    transform 1s var(--glide) var(--at);
 }
 
 /* Miniatury na zakrzywionym ekranie (komponent ArcStrip): jadą po wewnętrznej stronie walca */

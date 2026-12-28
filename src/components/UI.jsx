@@ -6,18 +6,19 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-// Pozioma linia z krzyżykami tam, gdzie przecina pionowe linie strony (Backdrop) albo bloku Slab (`rule-slab`)
-export const Rule = ({ className }) => (
-  <span aria-hidden="true" className={cn("rule", className)}><i /><i /></span>
+// Pozioma linia z krzyżykami tam, gdzie przecina pionowe linie strony (Backdrop) albo bloku Slab (`rule-slab`).
+// `drawn` – rysuje się od środka, gdy wjedzie na ekran.
+export const Rule = ({ drawn, className }) => (
+  <span aria-hidden="true" {...(drawn && { 'data-reveal': 'line' })} className={cn("rule", className)}><i /><i /></span>
 );
 
 // Blok z gradientem i zaokrąglonymi rogami: nagłówek strony i kontakt.
 // Leży pod treścią. Rodzic ma `position: relative`, ale bez własnej warstwy (z-index, transform).
-export const Slab = ({ className }) => <span aria-hidden="true" className={cn("slab", className)} />;
+export const Slab = ({ className, children }) => <span aria-hidden="true" className={cn("slab", className)}>{children}</span>;
 
 export const Section = ({ children, id, rule = true, className }) => (
   <section id={id} className={cn("frame relative py-20 md:py-28", className)}>
-    {rule && <Rule />}
+    {rule && <Rule drawn />}
     {children}
   </section>
 );

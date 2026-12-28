@@ -35,7 +35,7 @@ const Cases = ({ game }) => {
   return (
     <Section id="casos" className="pb-0 md:pb-0">
       <div className="container-site">
-        <article data-reveal className="card flex flex-col p-3 pb-5 md:p-5 md:pb-6">
+        <article data-reveal style={{ '--dy': '48px' }} className="card flex flex-col p-3 pb-5 md:p-5 md:pb-6">
           <header className="flex items-center gap-x-3 px-1 pb-4 pt-1 md:gap-x-4 md:pb-5 md:pt-0">
             <a href={channel.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="shrink-0">
               <img src={channel.avatar} alt="" referrerPolicy="no-referrer" className="h-11 w-11 rounded-full object-cover md:h-[52px] md:w-[52px]" />
@@ -54,7 +54,7 @@ const Cases = ({ game }) => {
 
           <ul className={cn("grid flex-1 grid-cols-2 gap-x-3 md:gap-x-5", layout.grid)}>
             {channel.videos.map((video, i) => (
-              <li key={video.videoId} className={layout.item[i]}>
+              <li key={video.videoId} data-reveal className={layout.item[i]}>
                 <Video video={video} big={layout.big(i)} half={layout.half} sizes={layout.sizes[layout.big(i) ? 0 : 1]} />
               </li>
             ))}

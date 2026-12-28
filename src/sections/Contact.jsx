@@ -92,14 +92,15 @@ const Contact = () => {
 
   return (
     <Section id="contacto" rule={false}>
-      <Slab className="top-0" />
-      <Rule className="rule-slab top-10 md:top-12" />
-      <Rule className="rule-slab bottom-[calc(2.5rem+var(--m))] top-auto md:bottom-[calc(3rem+var(--m))]" />
+      <Slab className="opens top-0">
+        <Rule className="rule-slab inset-x-0 top-10 md:top-12" />
+        <Rule className="rule-slab inset-x-0 bottom-10 top-auto md:bottom-12" />
+      </Slab>
       <span id="llamada" aria-hidden="true" className="absolute top-0" />
       <div className="container-site">
         <SectionTitle>{c.title}</SectionTitle>
 
-        <div data-reveal style={{ '--d': '80ms' }} className="card mx-auto max-w-[640px] p-4 sm:p-6 md:p-8">
+        <div data-reveal style={{ '--dy': '56px', '--ds': 0.97 }} className="card mx-auto max-w-[640px] p-4 sm:p-6 md:p-8">
           <div role="tablist" className="relative mb-6 grid grid-cols-2 rounded-[14px] bg-ink-800 p-1 md:mb-7">
             <span
               aria-hidden="true"

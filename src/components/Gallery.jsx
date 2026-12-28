@@ -43,7 +43,7 @@ const Gallery = ({ items: all, swapped = false, slots = 0 }) => {
             // Pierwsze rzędy wchodzą przy przewijaniu, reszta (po kliknięciu "Cargar más" albo w zakładkę) od razu
             {...(i < STEP && !swapped && { 'data-reveal': '' })}
             className={i >= STEP || swapped ? "animate-fade" : undefined}
-            style={i >= STEP || swapped ? { animationDelay: `${(i % STEP) * 35}ms` } : { '--d': `${(i % 3) * 70}ms` }}
+            style={i >= STEP || swapped ? { animationDelay: `${(i % STEP) * 35}ms` } : undefined}
           >
             <button
               data-thumb={item.id}
@@ -72,7 +72,7 @@ const Gallery = ({ items: all, swapped = false, slots = 0 }) => {
       </ul>
 
       {items.length < all.length && (
-        <div className="mt-8 flex justify-center md:mt-12">
+        <div data-reveal style={{ '--dy': '20px' }} className="mt-8 flex justify-center md:mt-12">
           <button onClick={() => setShown(shown + STEP)} className="btn-ghost px-7">
             <Roll>{t.portfolio.more}</Roll>
           </button>
