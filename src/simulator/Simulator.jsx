@@ -339,7 +339,7 @@ const Simulator = () => {
           </div>
 
           {dragging && (
-            <div className="absolute inset-0 bg-signal/90 pt-[190px] text-center font-sans text-white md:pt-[230px]">
+            <div className="absolute inset-0 bg-signal/90 pt-[190px] text-center font-sans text-signal-on md:pt-[230px]">
               <p className="title text-[clamp(1.75rem,4vw,3rem)]">{t.dropHere}</p>
             </div>
           )}

@@ -6,8 +6,9 @@
 @tailwind utilities;
 
 /* --- MOTYWY --- (kanały RGB, żeby działały modyfikatory przezroczystości typu bg-ink/50)
-   Wszystko jest z jednego chłodnego niebieskiego w różnym natężeniu: tło, karty, linie, cienie i czerń.
-   Dzięki temu gradienty są spokojne, a ciepłe miniatury (twarze, czerwień, żółć) wychodzą na pierwszy plan. */
+   Otoczenie jest z jednego chłodnego niebieskiego w różnym natężeniu: tło, karty, linie, cienie i czerń. Dzięki temu
+   gradienty są spokojne, a ciepłe miniatury (twarze, czerwień, żółć) wychodzą na pierwszy plan.
+   Pomarańczowy z logo jest akcentem: tylko to, na co ma paść wzrok. Główne przyciski są granatowe. */
 :root,
 [data-theme="light"] {
   --ink: 247 250 255;
@@ -17,16 +18,18 @@
   --paper: 13 20 37;
   --paper-dim: 75 88 114;
   --paper-mute: 90 104 130;
-  --signal: 47 103 240;              /* akcent */
-  --signal-ink: 36 86 211;           /* ten sam akcent w małych napisach i liczbach: ciemniejszy, żeby dało się czytać */
-  --signal-on: 255 255 255;          /* napis na akcencie */
+  --signal: 255 92 31;               /* akcent */
+  --signal-ink: 194 64 0;            /* ten sam akcent w małych napisach, liczbach i obwódce fokusu: ciemniejszy, żeby był czytelny */
+  --signal-on: 13 20 37;             /* napis na akcencie */
+  --tint: #ffeee2;                   /* pigułka z liczbą; pomarańczowy z przezroczystością wychodziłby na niebieskim różowy */
+  --marker: rgb(255 176 120 / 0.55); /* podkreślenie zdania w opiniach */
 
   /* Gradienty: zawsze z góry na dół, od jaśniejszego do ciemniejszego */
   --page: #f7faff;
   --slab: linear-gradient(#f4f8ff, #ccddff);                    /* duże bloki: nagłówek, kontakt, pole pod teczką */
   --card: linear-gradient(#ffffff, #f5f9ff);                    /* karty i jasne przyciski */
-  --accent: linear-gradient(#5286fd, #2259e9);                  /* wyróżnione słowo, ptaszki, przycisk wybranego planu */
-  --button: linear-gradient(#4076f5, #1f56e6);                  /* główny przycisk */
+  --accent: linear-gradient(#ff7a45, #f9500f);                  /* wyróżnione słowo, ptaszki, przycisk wybranego planu */
+  --button: linear-gradient(#24365a, #0f1829);                  /* główny przycisk */
   --button-on: 255 255 255;
   --panel: 13 21 36;                                            /* ciemne bloki: feed, stopka, wybrany plan, otwarte pytanie */
   --panel-wash: linear-gradient(155deg, #233555, #0f1829 46%, #0b1220);
@@ -39,7 +42,7 @@
   --shadow-card: var(--ring), 0 1px 2px rgb(var(--shade) / 0.05), 0 18px 38px -20px rgb(var(--shade) / 0.26);
   --shadow-float: var(--ring), 0 14px 34px -16px rgb(var(--shade) / 0.42); /* to, co leży nad stroną: menu, listy */
   --shadow-thumb: 0 1px 2px rgb(var(--shade) / 0.12), 0 18px 32px -18px rgb(var(--shade) / 0.5);
-  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(var(--shade) / 0.3), 0 8px 16px -8px rgb(var(--signal) / 0.5);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(var(--shade) / 0.3), 0 8px 16px -8px rgb(13 20 37 / 0.5);
   color-scheme: light;
 }
 
@@ -51,16 +54,18 @@
   --paper: 240 242 248;
   --paper-dim: 163 173 191;
   --paper-mute: 130 140 161;
-  --signal: 65 120 252;
-  --signal-ink: 139 176 253;
-  --signal-on: 255 255 255;
+  --signal: 255 106 43;
+  --signal-ink: 255 142 92;
+  --signal-on: 13 20 37;
+  --tint: rgb(var(--signal) / 0.17);
+  --marker: rgb(var(--signal) / 0.32);
 
   --page: #080c14;
   --slab: linear-gradient(#0e141f, #182950);
   --card: linear-gradient(#141b29, #0f1521);
-  --accent: linear-gradient(#5286fd, #2259e9);
-  --button: linear-gradient(#4076f5, #1f56e6);
-  --button-on: 255 255 255;
+  --accent: linear-gradient(#ff7a45, #f9500f);
+  --button: linear-gradient(#f4f7ff, #d5e0f8);
+  --button-on: 13 20 37;
   --panel: 13 19 32;
   --panel-wash: linear-gradient(155deg, #26385f, #121b2e 46%, #0d1423);
 
@@ -72,7 +77,7 @@
   --shadow-card: var(--ring), 0 18px 38px -20px rgb(0 0 0 / 0.8);
   --shadow-float: var(--ring), 0 14px 34px -16px rgb(0 0 0 / 0.8);
   --shadow-thumb: 0 18px 32px -18px rgb(0 0 0 / 0.9);
-  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-button: 0 1px 2px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 
@@ -263,6 +268,12 @@ body {
     background: var(--accent);
     color: rgb(var(--signal-on));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+
+  /* Liczba w pigułce: wyświetlenia, cena za miniaturę */
+  .tint {
+    @apply rounded-full font-semibold text-signal-ink;
+    background: var(--tint);
   }
 
   /* Wybór niszy: biała pigułka z ciemnym zaznaczeniem. Zanim skrypt ustawi zaznaczenie, tło ma sama wybrana zakładka. */
@@ -653,16 +664,47 @@ html[lang='pl'] .feed {
   transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.86s;
 }
 
-/* Najczęściej wybierany plan: ciemna karta */
+/* Najczęściej wybierany plan: od góry granat, a od dołu pomarańczowe światło, tylko w środku karty.
+   Odcienie po drodze są dobrane ręcznie (żar), bo zwykłe przejście pomarańczowego w granat robi się brązowe. */
 .plan-popular {
-  background: var(--panel-wash);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--shadow-panel);
+  --tint: rgb(255 255 255 / 0.09);
+  --signal-ink: 255 168 126; /* na jaśniejszym granacie niż zwykłe ciemne tło */
+  position: relative;
+  background:
+    radial-gradient(160% 64% at 72% 109%,
+      rgb(246 89 12),
+      rgb(243 80 1 / 0.92) 12%,
+      rgb(222 66 1 / 0.86) 25%,
+      rgb(237 57 1 / 0.62) 38%,
+      rgb(246 52 1 / 0.425) 50%,
+      rgb(240 44 2 / 0.29) 62%,
+      rgb(236 28 6 / 0.18) 75%,
+      rgb(240 8 30 / 0.095) 88%,
+      transparent),
+    linear-gradient(155deg, #2a4275, #13203b 42%, #0b1220);
+  box-shadow: var(--shadow-panel);
+}
+/* Cienka krawędź karty łapie oba światła: niebieskie u góry i pomarańczowe na dole */
+@supports (mask-composite: exclude) {
+  .plan-popular::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(90% 60% at 80% 104%, rgb(255 200 165 / 0.8), rgb(255 150 100 / 0.3) 45%, transparent),
+      linear-gradient(155deg, rgb(160 190 255 / 0.4), rgb(160 190 255 / 0.06) 55%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
 }
 
 /* --- OPINIE --- (sections/Testimonials.jsx) jedno zdanie podkreślone jak zakreślaczem */
 .marker {
   color: inherit;
-  background: linear-gradient(rgb(var(--signal) / 0.18) 0 0) 0 84% / 100% 0.52em no-repeat;
+  background: linear-gradient(var(--marker) 0 0) 0 84% / 100% 0.52em no-repeat;
 }
 
 /* --- PYTANIA --- (sections/FAQ.jsx) Otwarta karta ciemnieje: gradient leży na niej gotowy i tylko się pojawia */

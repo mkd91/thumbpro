@@ -53,14 +53,14 @@ const Pricing = () => {
                   <span className="title whitespace-nowrap text-[clamp(2.75rem,4.2vw,3.25rem)]">{plan.price}</span>
                   {plan.monthly && <span className="whitespace-nowrap text-[15px] text-paper-dim">{t.services.perMonth}</span>}
                 </p>
-                <p className="mt-3 w-fit rounded-full bg-signal/10 px-3 py-1 text-[14px] font-semibold text-signal-ink dark:bg-signal/[0.18]">{plan.each}</p>
+                <p className="tint mt-3 w-fit px-3 py-1 text-[14px]">{plan.each}</p>
                 <p className="mt-4 text-balance text-[16px] leading-relaxed text-paper-dim lg:min-h-[52px]">{plan.desc}</p>
 
                 <button onClick={() => handleOrder(key)} className={cn("mt-6 w-full", popular ? "btn-accent" : "btn-ghost")}>
                   <Roll>{plan.btn}</Roll>
                 </button>
 
-                <ul className="mt-7 space-y-3.5 border-t border-ink-700 pt-7 text-[16px] leading-snug">
+                <ul className={cn("mt-7 space-y-3.5 border-t pt-7 text-[16px] leading-snug", popular ? "border-white/[0.13]" : "border-ink-700")}>
                   {plan.features.map((feature) => <Feature key={feature}>{feature}</Feature>)}
                 </ul>
               </article>

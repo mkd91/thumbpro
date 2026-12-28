@@ -48,7 +48,7 @@ export const Roll = ({ children }) => (
 export const ViewsPill = ({ large, className, children }) => (
   <span
     className={cn(
-      "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-signal/10 font-semibold tabular-nums tracking-[-0.01em] text-signal-ink dark:bg-signal/[0.16]",
+      "tint inline-flex shrink-0 items-center whitespace-nowrap tabular-nums tracking-[-0.01em]",
       large ? "h-10 px-4 text-[15px] md:text-[16px]" : "h-8 px-3 text-[14px] max-[399px]:px-2.5 max-[399px]:text-[13px]",
       className
     )}

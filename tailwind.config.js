@@ -27,6 +27,10 @@ export default {
         },
         night: "#0d1425",                                     // stały ciemny (napisy na białych etykietach na obrazkach)
       },
+      // Obwódka fokusu: jasny pomarańczowy słabo widać na jasnym tle
+      outlineColor: {
+        signal: "rgb(var(--signal-ink) / <alpha-value>)",
+      },
       fontFamily: {
         sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
       },
