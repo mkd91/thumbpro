@@ -61,12 +61,12 @@ const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
 
         <p className="mx-auto mt-6 max-w-[44ch] animate-fade text-balance text-[17px] leading-relaxed text-paper-dim [animation-delay:360ms] md:mt-7 md:text-[19px]">{desc}</p>
 
-        <div className="mt-7 flex animate-fade justify-center gap-2.5 [animation-delay:440ms] max-sm:[&>a]:flex-1 max-sm:[&>a]:px-3 max-sm:[&>a]:text-[15px] md:mt-8">
-          <a href="#contacto" className="btn-primary group max-[359px]:px-4">
+        <div className="mt-7 flex animate-fade justify-center gap-2.5 [animation-delay:440ms] max-sm:[&>a]:flex-1 max-sm:[&>a]:px-3 max-sm:[&>a]:text-[15px] max-[359px]:[&>a]:text-[14px] md:mt-8">
+          <a href="#contacto" className="btn-primary group">
             <Roll>{t.hero.btnPrimary}</Roll>
-            <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+            <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 max-[359px]:hidden" />
           </a>
-          <a href={secondary.href} className="btn-ghost max-[359px]:px-4"><Roll>{secondary.label}</Roll></a>
+          <a href={secondary.href} className="btn-ghost"><Roll>{secondary.label}</Roll></a>
         </div>
       </div>
 
