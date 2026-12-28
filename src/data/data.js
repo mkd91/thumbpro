@@ -72,10 +72,11 @@ export const galleries = {
   gaming: startWith(bestOfGames, spread(Object.values(games))),
 };
 
-// Każda nisza ma zakładkę i stronę, także pusta: brakujące miejsca pierwszego rzędu zajmuje "Aquí va tu miniatura".
+// Nisza ma zakładkę i stronę od pierwszej miniatury: brakujące miejsca pierwszego rzędu zajmuje "Aquí va tu miniatura".
 // Do stopki i do Google (mapa strony, indeks) trafia dopiero, gdy ma pełny rząd.
+// Budowanie z HUECOS=1 pokazuje też nisze całkiem puste: tylko do kopii próbnej.
 export const ROW = 3;
-export const NICHES = Object.keys(niches);
+export const NICHES = Object.keys(niches).filter((niche) => import.meta.env.HUECOS || galleries[niche].length);
 export const hasNiche = (niche) => galleries[niche].length >= ROW;
 
 // Strona główna pokazuje nisze po równo: po jednej miniaturze z każdej, w kółko, także z tych dodanych później.

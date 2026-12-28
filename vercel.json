@@ -1,6 +1,11 @@
 {
   "trailingSlash": false,
   "functions": { "api/contact.js": { "maxDuration": 30 } },
+  "redirects": [
+    { "source": "/miniaturas-lifestyle", "destination": "/", "permanent": false },
+    { "source": "/en/lifestyle-thumbnails", "destination": "/en", "permanent": false },
+    { "source": "/pl/miniatury-lifestyle", "destination": "/pl", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

@@ -1,6 +1,6 @@
 // Nisze w portfolio: nazwy zakładek, adresy i teksty ich stron w trzech językach. Kolejność = kolejność zakładek.
 // Klucze muszą zgadzać się z `galleries` w data.js (tam są miniatury każdej niszy). Gaming dzieli się jeszcze na gry (games.js).
-// Zakładkę i stronę ma każda nisza, także bez miniatur (patrz `ROW` w data.js).
+// Zakładkę i stronę ma każda nisza, w której jest choć jedna miniatura (`NICHES` w data.js).
 // `title` to dwie części nagłówka, `highlight` jest w nim wyróżnione (jak "click" na stronie głównej).
 export const niches = {
   business: {

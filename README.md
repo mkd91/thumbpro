@@ -64,7 +64,9 @@ Si quitas una miniatura de juego de su lista, no borres sus archivos sin mirar a
 
 Los nichos son Finanzas, Tech & AI, Salud, Entretenimiento, Lifestyle, Vlogs, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `tech-01`, `salud-01`, `entretenimiento-01`, `lifestyle-01`, `vlog-01`, `educacion-01` y `noticias-01`.
 
-- Todos tienen su pestaña y su página, también los que están vacíos: hasta llenar la primera fila (`ROW`, tres miniaturas) salen huecos con «Aquí va tu miniatura», que llevan al contacto.
+- Un nicho sale en la web desde su primera miniatura. Hasta llenar la primera fila (`ROW`, tres) salen huecos con «Aquí va tu miniatura», que llevan al contacto.
+- Los que están vacíos no salen en ningún lado. Hoy son Lifestyle, Educación y Noticias. Para verlos en una copia de prueba: `HUECOS=1 npm run build`.
+- Mientras Lifestyle esté vacío, su dirección lleva a la portada (`redirects`, en `vercel.json`). Al ponerle miniaturas hay que quitar esas tres líneas.
 - Con menos de tres, su página le pide a Google que espere (`noindex`) y no sale en el pie ni en el mapa. Al llegar a tres entra sola.
 - Al llegar a tres también necesita su imagen para compartir en `public/og`.
 - La portada enseña los nichos a partes iguales y deja a los juegos uno de cada tres sitios.
