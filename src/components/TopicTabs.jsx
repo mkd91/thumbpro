@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { cn } from './UI';
-import { visibleNiches } from '../data/data';
+import { NICHES } from '../data/data';
 import { GAMES, games } from '../data/games';
 import { niches } from '../data/niches';
 import { useLanguage } from '../context/LanguageContext';
@@ -73,7 +73,7 @@ const TopicTabs = ({ niche, game, onPick, className }) => {
         <ul className="relative flex w-max p-[5px]">
           <li ref={markRef} aria-hidden="true" className="segment-mark" />
           <Tab look="niche" on={!current} href={`${pathFor(language)}#trabajos`} onPick={pick({})}>{t.portfolio.all}</Tab>
-          {visibleNiches.map((id) => (
+          {NICHES.map((id) => (
             <Tab key={id} look="niche" on={id === current} href={pathFor(language, { niche: id })} onPick={pick({ niche: id })}>
               {niches[id].name[language]}
             </Tab>

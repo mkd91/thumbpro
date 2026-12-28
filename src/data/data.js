@@ -23,23 +23,25 @@ export const analytics = null;
 
 // --- MINIATURY ---
 // Pliki w /public/miniaturas: <zestaw>-<nr>-400/640/960.webp (ściana i siatka) oraz -1600.avif (podgląd).
-// Nowe miniatury: dodaj pliki z kolejnym numerem i zwiększ liczbę. Najmocniejsze mają najniższe numery.
-const gallery = (set, count, topic) =>
-  Array.from({ length: count }, (_, i) => {
-    const id = `${set}-${String(i + 1).padStart(2, '0')}`;
+// Nowe miniatury: dodaj pliki z kolejnym numerem i dopisz numer do listy. Kolejność na liście = kolejność na stronie.
+// Starsze numery gier, których nie ma na liście, są jeszcze na stronach twórców i w symulatorze.
+const gallery = (set, numbers, topic) =>
+  numbers.map((n) => {
+    const id = `${set}-${String(n).padStart(2, '0')}`;
     return { id, ...topic, src: `/miniaturas/${id}` };
   });
+const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const play = (game, numbers) => gallery(game, numbers, { niche: 'gaming', game });
 
 const games = {
-  valorant: gallery('valorant', 52, { niche: 'gaming', game: 'valorant' }),
-  'overwatch-2': gallery('overwatch-2', 41, { niche: 'gaming', game: 'overwatch-2' }),
-  'marvel-rivals': gallery('marvel-rivals', 31, { niche: 'gaming', game: 'marvel-rivals' }),
-  deadlock: gallery('deadlock', 16, { niche: 'gaming', game: 'deadlock' }),
-  cs2: gallery('cs2', 8, { niche: 'gaming', game: 'cs2' }),
+  valorant: play('valorant', range(53, 62)),
+  'overwatch-2': play('overwatch-2', range(42, 46)),
+  'marvel-rivals': play('marvel-rivals', range(32, 35)),
+  deadlock: play('deadlock', range(1, 16)),
+  cs2: play('cs2', range(1, 8)),
 };
-const vlogs = gallery('vlogs', 14, { niche: 'entertainment' });
 
-const byId = Object.fromEntries([...Object.values(games), vlogs].flat().map((item) => [item.id, item]));
+const byId = Object.fromEntries(Object.values(games).flat().map((item) => [item.id, item]));
 // Podane miniatury na początek, a potem reszta zestawu
 const startWith = (ids, items) => [...ids.map((id) => byId[id]), ...items.filter(({ id }) => !ids.includes(id))];
 
@@ -50,38 +52,36 @@ const spread = (lists) =>
     .sort((a, b) => a[0] - b[0])
     .map(([, item]) => item);
 
-// Te idą pierwsze: na stronie głównej, w pasku pod nagłówkiem i na stronie swojej niszy
-const bestOfVlogs = ['vlogs-02', 'vlogs-04', 'vlogs-01', 'vlogs-12', 'vlogs-09', 'vlogs-06'];
+// Te gry idą pierwsze: na stronie głównej, w pasku pod nagłówkiem i na stronie gamingu
 const bestOfGames = [
-  'valorant-02', 'deadlock-01', 'overwatch-2-16', 'marvel-rivals-01', 'cs2-04', 'valorant-29',
-  'overwatch-2-01', 'marvel-rivals-10', 'valorant-42', 'deadlock-06', 'overwatch-2-03', 'valorant-01',
-  'marvel-rivals-11', 'overwatch-2-08',
+  'valorant-53', 'overwatch-2-42', 'marvel-rivals-32', 'deadlock-01', 'valorant-54', 'overwatch-2-43',
+  'cs2-04', 'marvel-rivals-33', 'valorant-55', 'overwatch-2-44', 'deadlock-06', 'valorant-56',
 ];
 
 // Miniatury każdej gry i każdej niszy (teksty: games.js i niches.js).
-// Nowa nisza: gallery('finanzas', 6, { niche: 'business' }) i pliki finanzas-01-400.webp… Ta sama miniatura może być w dwóch.
 export const galleries = {
   ...games,
-  business: gallery('finanzas', 0, { niche: 'business' }),
-  tech: gallery('tech', 0, { niche: 'tech' }),
-  health: [byId['vlogs-01'], ...gallery('salud', 0, { niche: 'health' })],
-  entertainment: startWith(bestOfVlogs, vlogs),
-  education: gallery('educacion', 0, { niche: 'education' }),
-  news: gallery('noticias', 0, { niche: 'news' }),
+  business: gallery('finanzas', [1], { niche: 'business' }),
+  tech: gallery('tech', [1], { niche: 'tech' }),
+  health: gallery('salud', range(1, 5), { niche: 'health' }),
+  entertainment: gallery('entretenimiento', range(1, 8), { niche: 'entertainment' }),
+  lifestyle: gallery('lifestyle', [], { niche: 'lifestyle' }),
+  vlog: gallery('vlog', [1, 2], { niche: 'vlog' }),
+  education: gallery('educacion', [], { niche: 'education' }),
+  news: gallery('noticias', [], { niche: 'news' }),
   gaming: startWith(bestOfGames, spread(Object.values(games))),
 };
 
-// Nisza jest na stronie (zakładka, własna strona, stopka, mapa strony), gdy ma czym się pokazać.
-// Budowanie z HUECOS=1 pokazuje wszystkie, z pustymi miejscami na miniatury: tylko do kopii próbnej, nie na prawdziwą stronę.
-const ENOUGH = 3;
-export const PREVIEW_SLOTS = import.meta.env.HUECOS ? 6 : 0;
-export const hasNiche = (niche) => galleries[niche].length >= ENOUGH;
-export const visibleNiches = Object.keys(niches).filter((niche) => PREVIEW_SLOTS || hasNiche(niche));
+// Każda nisza ma zakładkę i stronę, także pusta: brakujące miejsca pierwszego rzędu zajmuje "Aquí va tu miniatura".
+// Do stopki i do Google (mapa strony, indeks) trafia dopiero, gdy ma pełny rząd.
+export const ROW = 3;
+export const NICHES = Object.keys(niches);
+export const hasNiche = (niche) => galleries[niche].length >= ROW;
 
 // Strona główna pokazuje nisze po równo: po jednej miniaturze z każdej, w kółko, także z tych dodanych później.
 // Gier jest najwięcej, ale dostają tylko co trzecie miejsce. `place` mówi, które w danej trójce.
-const others = visibleNiches.filter((niche) => niche !== 'gaming' && hasNiche(niche)).map((niche) => galleries[niche]);
-const inTurns = [...new Set(others.flat().flatMap((_, i) => others.map((list) => list[i])).filter(Boolean))];
+const others = NICHES.filter((niche) => niche !== 'gaming').map((niche) => galleries[niche]);
+const inTurns = range(0, Math.max(...others.map((list) => list.length)) - 1).flatMap((i) => others.map((list) => list[i])).filter(Boolean);
 const mix = (count, place) =>
   Array.from({ length: Math.min(count, Math.floor(inTurns.length / 2) * 3) / 3 }, (_, i) => {
     const trio = inTurns.slice(i * 2, i * 2 + 2);
@@ -103,6 +103,16 @@ export const beforeAfter = ['1', '2', '3'];
 // (to piąte miejsce, patrz ArcStrip) były od razu te najlepsze.
 const wall = mix(30, () => 2);
 export const homeWall = [...wall.slice(-3), ...wall.slice(0, -3)];
+
+// Pasek na stronie niszy albo gry: jej miniatury na środku, a gdy jest ich mało, po bokach te ze strony głównej
+// (przy grze: z innych gier), żeby ta sama nie jechała dwa razy obok siebie.
+export const stripFor = (topic) => {
+  const own = galleries[topic].slice(0, 28);
+  if (own.length >= 12) return own;
+  const fill = (games[topic] ? galleries.gaming : homeWall).filter((item) => !own.includes(item)).slice(0, 18 - own.length);
+  const before = Math.max(0, 4 - Math.floor(own.length / 2));
+  return [...fill.slice(0, before), ...own, ...fill.slice(before)];
+};
 
 // --- KANAŁY KLIENTÓW ---
 // Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
@@ -292,7 +302,6 @@ export const featuredCase = {
 // `glass`: szkło z przodu teczki u góry i u dołu, półprzezroczyste; `onGlass` – kolor napisów na nim.
 // `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
 const [black, toniki, tonikiRivals, zok3r] = channels;
-const pick = (game, numbers) => numbers.map((n) => byId[`${game}-${String(n).padStart(2, '0')}`]);
 
 export const creators = [
   {
@@ -323,7 +332,8 @@ export const creators = [
           },
           featuredCase,
         ],
-        more: pick('valorant', [2, 4, 9, 21, 27, 10, 11, 13, 20, 24, 29, 32, 33, 35, 42, 45]),
+        // Bez valorant-55: ta nie jest dla niego
+        more: play('valorant', [53, 54, ...range(56, 62), 2, 4, 9, 21, 27, 10, 11, 13, 20, 24, 29, 32, 33, 35, 42, 45]),
       },
     ],
   },
@@ -346,7 +356,7 @@ export const creators = [
       {
         channel: toniki,
         videos: toniki.videos,
-        more: [...pick('overwatch-2', [2, 3, 4, 6, 10, 12, 13, 16, 23, 25, 26, 29, 30, 37]), ...pick('vlogs', [9])],
+        more: play('overwatch-2', [...range(42, 46), 2, 3, 4, 6, 10, 12, 13, 16, 23, 25, 26, 29, 30, 37]),
       },
       {
         channel: tonikiRivals,
@@ -372,7 +382,8 @@ export const creators = [
             views: 90000,
           },
         ],
-        more: galleries['marvel-rivals'].filter(({ id }) => !['marvel-rivals-01', 'marvel-rivals-03', 'marvel-rivals-15'].includes(id)),
+        // Bez 1, 3 i 15: są wyżej jako filmy
+        more: play('marvel-rivals', [...range(32, 35), 2, ...range(4, 14), ...range(16, 31)]),
       },
     ],
   },
@@ -426,7 +437,7 @@ export const creators = [
             views: 98215,
           },
         ],
-        more: [...pick('valorant', [3, 15, 6, 25, 28, 36, 37, 40, 43, 44, 47, 48, 49, 50, 52]), ...pick('cs2', [3, 5, 8])],
+        more: [...play('valorant', [3, 15, 6, 25, 28, 36, 37, 40, 43, 44, 47, 48, 49, 50, 52]), ...play('cs2', [3, 5, 8])],
       },
     ],
   },

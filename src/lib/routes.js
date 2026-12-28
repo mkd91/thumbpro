@@ -1,4 +1,4 @@
-import { creators, visibleNiches } from '../data/data';
+import { NICHES, creators } from '../data/data';
 import { LANGUAGES } from '../data/translations';
 import { GAMES, games } from '../data/games';
 import { LEGAL, LEGAL_SLUG } from '../data/legal';
@@ -23,7 +23,7 @@ export const pathFor = (language, { niche, game, creator, simulator, legal } = {
 
 const PAGES = [
   {},
-  ...visibleNiches.map((niche) => ({ niche })),
+  ...NICHES.map((niche) => ({ niche })),
   ...GAMES.map((game) => ({ game })),
   ...creators.map(({ id }) => ({ creator: id })),
   { simulator: true },

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { creators, social, visibleNiches } from '../data/data';
+import { NICHES, creators, hasNiche, social } from '../data/data';
 import { LEGAL, legal } from '../data/legal';
 import { niches } from '../data/niches';
 import { simulator } from '../data/simulator';
@@ -71,7 +71,7 @@ const Footer = () => {
               ))}
             </ul>
             <ul data-reveal className="max-sm:col-span-2 max-sm:columns-2 max-sm:gap-x-8">
-              {visibleNiches.map((niche) => (
+              {NICHES.filter(hasNiche).map((niche) => (
                 <FooterLink key={niche} href={pathFor(language, { niche })}>{niches[niche][language].link}</FooterLink>
               ))}
             </ul>

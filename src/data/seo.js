@@ -154,6 +154,8 @@ export const buildHead = (route) => {
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    // Nisza bez pełnego rzędu miniatur czeka z Google, aż będzie co pokazać
+    niche && !hasNiche(niche) && `<meta name="robots" content="noindex, follow" />`,
     GOOGLE_VERIFICATION && `<meta name="google-site-verification" content="${escape(GOOGLE_VERIFICATION)}" />`,
     `<script type="application/ld+json">${JSON.stringify(structuredData(route)).replace(/</g, '\\u003c')}</script>`,
   ]
@@ -188,7 +190,7 @@ const pageImages = ({ niche, game, creator, simulator: isTool }) => {
 };
 
 export const buildSitemap = (date) => {
-  const urls = ROUTES.filter(({ legal }) => !legal).map((route) => {
+  const urls = ROUTES.filter(({ legal, niche }) => !legal && (!niche || hasNiche(niche))).map((route) => {
     const images = pageImages(route)
       .map((src) => `    <image:image><image:loc>${escape(absolute(src))}</image:loc></image:image>`)
       .join('\n');

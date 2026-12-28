@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Gallery from '../components/Gallery';
 import TopicTabs from '../components/TopicTabs';
 import { Section, SectionTitle } from '../components/UI';
-import { PREVIEW_SLOTS, galleries, homeSelection, stats } from '../data/data';
+import { ROW, galleries, homeSelection, stats } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 
 const { value: made } = stats.find(({ key }) => key === 'thumbnails');
@@ -26,7 +26,7 @@ const Portfolio = ({ niche, game }) => {
           <SectionTitle className="mb-7 max-w-[24ch] md:mb-9">{t.portfolio.title(made[language].replace('+', ''))}</SectionTitle>
         )}
         <TopicTabs {...topic} onPick={isPage ? undefined : setPicked} className="mb-7 md:mb-9" />
-        <Gallery key={key ?? 'all'} items={key ? galleries[key] : homeSelection} swapped={picked !== null} slots={topic.niche && !topic.game ? PREVIEW_SLOTS : 0} />
+        <Gallery key={key ?? 'all'} items={key ? galleries[key] : homeSelection} swapped={picked !== null} slots={key ? ROW : 0} />
       </div>
     </Section>
   );

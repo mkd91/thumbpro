@@ -1,6 +1,6 @@
 // Nisze w portfolio: nazwy zakładek, adresy i teksty ich stron w trzech językach. Kolejność = kolejność zakładek.
 // Klucze muszą zgadzać się z `galleries` w data.js (tam są miniatury każdej niszy). Gaming dzieli się jeszcze na gry (games.js).
-// Nisza pojawia się na stronie sama, gdy ma co najmniej trzy miniatury (`visibleNiches` w data.js).
+// Zakładkę i stronę ma każda nisza, także bez miniatur (patrz `ROW` w data.js).
 // `title` to dwie części nagłówka, `highlight` jest w nim wyróżnione (jak "click" na stronie głównej).
 export const niches = {
   business: {
@@ -127,41 +127,123 @@ export const niches = {
   },
 
   entertainment: {
+    name: { es: "Entretenimiento", en: "Entertainment", pl: "Rozrywka" },
+    slug: { es: "miniaturas-entretenimiento", en: "entertainment-thumbnails", pl: "miniatury-rozrywka" },
+    es: {
+      title: ["Miniaturas", "de"],
+      highlight: "entretenimiento",
+      desc: "Series, animación, cartas, retos y humor.",
+      link: "Miniaturas de entretenimiento",
+      alt: "Miniatura de YouTube de entretenimiento",
+      meta: {
+        title: "Miniaturas de entretenimiento para YouTube | ThumbPro+",
+        description: "Miniaturas de YouTube para canales de entretenimiento: series, animación, cartas, retos y humor. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+      },
+      price: "¿Cuánto cuesta una miniatura para un canal de entretenimiento?",
+    },
+    en: {
+      title: ["Thumbnails", "for"],
+      highlight: "entertainment",
+      desc: "Series, animation, card games, challenges and comedy.",
+      link: "Entertainment thumbnails",
+      alt: "Entertainment YouTube thumbnail",
+      meta: {
+        title: "Entertainment Thumbnail Designer for YouTube | ThumbPro+",
+        description: "Custom YouTube thumbnails for entertainment channels: series, animation, card games, challenges and comedy. 24–48h delivery. 5 for $175.",
+      },
+      price: "How much does an entertainment thumbnail cost?",
+    },
+    pl: {
+      title: ["Miniatury", ""],
+      highlight: "rozrywkowe",
+      desc: "Seriale, animacje, karcianki, wyzwania i humor.",
+      link: "Miniatury rozrywkowe",
+      alt: "Miniatura rozrywkowa na YouTube",
+      meta: {
+        title: "Miniatury rozrywkowe na YouTube | ThumbPro+",
+        description: "Miniatury na YouTube dla kanałów rozrywkowych: seriale, animacje, karcianki, wyzwania i humor. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
+      },
+      price: "Ile kosztuje miniatura dla kanału rozrywkowego?",
+    },
+  },
+
+  lifestyle: {
     name: { es: "Lifestyle", en: "Lifestyle", pl: "Lifestyle" },
     slug: { es: "miniaturas-lifestyle", en: "lifestyle-thumbnails", pl: "miniatury-lifestyle" },
     es: {
       title: ["Miniaturas", "de"],
       highlight: "lifestyle",
-      desc: "Viajes, comida, retos y vlogs, a partir de tus fotos.",
+      desc: "Moda, casa, coches, lujo y rutinas, a partir de tus fotos.",
       link: "Miniaturas de lifestyle",
       alt: "Miniatura de YouTube de lifestyle",
       meta: {
-        title: "Miniaturas de lifestyle y vlogs para YouTube | ThumbPro+",
-        description: "Miniaturas de YouTube para vlogs, viajes, comida, retos, lujo y lifestyle, a partir de tus fotos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+        title: "Miniaturas de lifestyle para YouTube | ThumbPro+",
+        description: "Miniaturas de YouTube para canales de lifestyle: moda, casa, coches, lujo y rutinas, a partir de tus fotos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+      },
+      price: "¿Cuánto cuesta una miniatura para un canal de lifestyle?",
+    },
+    en: {
+      title: ["Thumbnails", "for"],
+      highlight: "lifestyle",
+      desc: "Fashion, home, cars, luxury and routines, built from your photos.",
+      link: "Lifestyle thumbnails",
+      alt: "Lifestyle YouTube thumbnail",
+      meta: {
+        title: "Lifestyle Thumbnail Designer for YouTube | ThumbPro+",
+        description: "Custom YouTube thumbnails for lifestyle channels: fashion, home, cars, luxury and routines, built from your photos. 24–48h delivery. 5 for $175.",
+      },
+      price: "How much does a lifestyle thumbnail cost?",
+    },
+    pl: {
+      title: ["Miniatury", ""],
+      highlight: "lifestylowe",
+      desc: "Moda, dom, samochody, luksus i codzienność, na podstawie Twoich zdjęć.",
+      link: "Miniatury lifestylowe",
+      alt: "Miniatura lifestylowa na YouTube",
+      meta: {
+        title: "Miniatury lifestylowe na YouTube | ThumbPro+",
+        description: "Miniatury na YouTube dla kanałów lifestylowych: moda, dom, samochody i luksus, na podstawie Twoich zdjęć. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
+      },
+      price: "Ile kosztuje miniatura lifestylowa?",
+    },
+  },
+
+  vlog: {
+    name: { es: "Vlogs", en: "Vlogs", pl: "Vlogi" },
+    slug: { es: "miniaturas-vlogs", en: "vlog-thumbnails", pl: "miniatury-vlogi" },
+    es: {
+      title: ["Miniaturas", "para"],
+      highlight: "vlogs",
+      desc: "Viajes, comida, eventos y retos, a partir de tus fotos.",
+      link: "Miniaturas para vlogs",
+      alt: "Miniatura de YouTube para un vlog",
+      meta: {
+        title: "Miniaturas para vlogs de YouTube | ThumbPro+",
+        description: "Miniaturas para vlogs de YouTube: viajes, comida, eventos y retos, a partir de tus fotos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
       },
       price: "¿Cuánto cuesta una miniatura para un vlog?",
     },
     en: {
       title: ["Thumbnails", "for"],
-      highlight: "lifestyle",
-      desc: "Travel, food, challenges and vlogs, built from your photos.",
-      link: "Lifestyle thumbnails",
-      alt: "Lifestyle YouTube thumbnail",
+      highlight: "vlogs",
+      desc: "Travel, food, events and challenges, built from your photos.",
+      link: "Vlog thumbnails",
+      alt: "Vlog YouTube thumbnail",
       meta: {
-        title: "Lifestyle & Vlog Thumbnail Designer | ThumbPro+",
-        description: "Custom YouTube thumbnails for vlogs, travel, food, challenges, luxury and lifestyle, built from your photos. 24–48h delivery. 5 for $175.",
+        title: "Vlog Thumbnail Designer for YouTube | ThumbPro+",
+        description: "Custom vlog thumbnails for YouTube: travel, food, events and challenges, built from your photos. 24–48h delivery, revisions included. 5 for $175.",
       },
       price: "How much does a vlog thumbnail cost?",
     },
     pl: {
-      title: ["Miniatury", ""],
-      highlight: "lifestylowe",
-      desc: "Podróże, jedzenie, wyzwania i vlogi, na podstawie Twoich zdjęć.",
-      link: "Miniatury lifestylowe",
-      alt: "Miniatura lifestylowa na YouTube",
+      title: ["Miniatury", "do"],
+      highlight: "vlogów",
+      desc: "Podróże, jedzenie, wydarzenia i wyzwania, na podstawie Twoich zdjęć.",
+      link: "Miniatury do vlogów",
+      alt: "Miniatura na YouTube do vloga",
       meta: {
-        title: "Miniatury lifestylowe i do vlogów na YouTube | ThumbPro+",
-        description: "Miniatury na YouTube do vlogów, podróży, jedzenia, wyzwań i lifestyle'u, na podstawie Twoich zdjęć. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
+        title: "Miniatury do vlogów na YouTube | ThumbPro+",
+        description: "Miniatury do vlogów na YouTube: podróże, jedzenie, wydarzenia i wyzwania, na podstawie Twoich zdjęć. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
       },
       price: "Ile kosztuje miniatura do vloga?",
     },

@@ -1,11 +1,6 @@
 {
   "trailingSlash": false,
   "functions": { "api/contact.js": { "maxDuration": 30 } },
-  "redirects": [
-    { "source": "/miniaturas-vlogs", "destination": "/miniaturas-lifestyle", "permanent": true },
-    { "source": "/en/vlog-thumbnails", "destination": "/en/lifestyle-thumbnails", "permanent": true },
-    { "source": "/pl/miniatury-vlogi", "destination": "/pl/miniatury-lifestyle", "permanent": true }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",

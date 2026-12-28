@@ -10,7 +10,7 @@ import { gridImage } from '../lib/images';
 const topicOf = ({ niche, game }) => games[game] ?? niches[niche];
 
 // Siatka miniatur z podglądem. Pokazuje `STEP` pierwszych, a przycisk pod nią dokłada po tyle samo. `swapped` – podmieniona
-// po kliknięciu w zakładkę: pojawia się od razu, bez czekania na przewijanie. `slots` – do tylu miejsc dopełniają ją puste (kopia próbna).
+// po kliknięciu w zakładkę: pojawia się od razu, bez czekania na przewijanie. `slots` – do tylu miejsc dopełniają ją puste, z linkiem do kontaktu.
 const Gallery = ({ items: all, swapped = false, slots = 0 }) => {
   const { language, t } = useLanguage();
   const [shown, setShown] = useState(STEP);
@@ -65,8 +65,10 @@ const Gallery = ({ items: all, swapped = false, slots = 0 }) => {
           </li>
         ))}
         {Array.from({ length: empty }, (_, i) => (
-          <li key={`empty-${i}`} className="grid aspect-video animate-fade place-items-center rounded-[10px] border border-dashed border-paper/25 px-3 text-center text-[13px] text-paper-mute md:rounded-[16px] md:text-[15px]">
-            Aquí va tu miniatura
+          <li key={`empty-${i}`} {...(swapped ? { className: "animate-fade" } : { 'data-reveal': '' })}>
+            <a href="#contacto" className="grid aspect-video place-items-center rounded-[10px] border border-dashed border-paper/25 px-3 text-center text-[13px] font-medium text-paper-dim transition-colors duration-300 hover:border-signal hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[16px] md:text-[15px]">
+              {t.portfolio.empty}
+            </a>
           </li>
         ))}
       </ul>
