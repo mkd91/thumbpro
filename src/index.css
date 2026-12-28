@@ -693,13 +693,16 @@ html[lang='pl'] .feed {
     padding: 28px 32px;
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .plans {
     grid-template-columns: 1fr 1.14fr 1fr 1fr;
     margin-bottom: 0;
     padding-block: 22px; /* miejsce na wystający plan */
   }
-  .plan { margin-bottom: 0; }
+  .plan {
+    margin-bottom: 0;
+    padding-inline: 22px;
+  }
   .plan-popular {
     margin-block: -22px;
     padding: 46px 28px;
