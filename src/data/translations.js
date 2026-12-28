@@ -12,7 +12,7 @@ export const translations = {
     meta: {
       // Tytuł do ok. 60 znaków, opis do ok. 155 – dłuższe Google ucina
       title: "Diseñador de miniaturas de YouTube | ThumbPro+",
-      description: "Miniaturas de YouTube para cualquier canal: negocios, salud, entretenimiento, educación, noticias o gaming. Entrega en 24–48 h. 5 miniaturas por 150 €.",
+      description: "Miniaturas de YouTube para cualquier canal: negocios, tecnología, salud, lifestyle, educación, noticias o gaming. Entrega en 24–48 h. 5 por 150 €.",
       service: "Diseño de miniaturas de YouTube"
     },
     nav: {
@@ -155,18 +155,15 @@ export const translations = {
       reviews: [
         {
           name: "Black Valorant en Español",
-          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial.",
-          key: "muchas veces incluso mejoran la idea inicial"
+          text: "Llevo ya bastante tiempo trabajando con este equipo y la verdad es que estoy muy a gusto. Siempre cumplen con los plazos y nunca he tenido problemas con ningún pedido. Entienden rápido lo que les pido y muchas veces incluso mejoran la idea inicial."
         },
         {
           name: "Toniki",
-          text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo.",
-          key: "No lo cambiaría por nadie ahora mismo"
+          text: "Trabajar con este equipo es lo mejor para un creador de contenido como yo. Siempre está entregado, nunca ha fallado a un pedido. Tiene iniciativa creativa y siempre está aprendiendo. No lo cambiaría por nadie ahora mismo."
         },
         {
           name: "StarWraith",
-          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez.",
-          key: "una de las mejores decisiones que he tomado como creador de contenido"
+          text: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido. Llevamos mucho tiempo trabajando juntos y la confianza es total. Siempre cumplen con los plazos, nunca me han fallado ni una sola vez."
         }
       ]
     },
@@ -180,7 +177,7 @@ export const translations = {
       questions: [
         {
           q: "¿Haces miniaturas de cualquier tema?",
-          a: "Sí. Negocios, salud, educación, noticias, viajes, gaming o lo que lleve tu canal. Con el título del vídeo y un par de miniaturas que te gusten tengo para empezar."
+          a: "Sí. Negocios, tecnología, salud, educación, noticias, viajes, gaming o lo que lleve tu canal. Con el título del vídeo y un par de miniaturas que te gusten tengo para empezar."
         },
         {
           q: "¿Cuánto tarda un pedido?",
@@ -271,7 +268,7 @@ export const translations = {
   en: {
     meta: {
       title: "YouTube Thumbnail Designer for Any Channel | ThumbPro+",
-      description: "Custom YouTube thumbnails for any channel: business, health, entertainment, education, news or gaming. 24–48h delivery. 5 thumbnails for $175.",
+      description: "Custom YouTube thumbnails for any channel: business, tech, health, lifestyle, education, news or gaming. 24–48h delivery. 5 thumbnails for $175.",
       service: "YouTube thumbnail design"
     },
     nav: {
@@ -412,18 +409,15 @@ export const translations = {
       reviews: [
         {
           name: "Black Valorant en Español",
-          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea.",
-          key: "often even improve on the initial idea"
+          text: "I've been working with this team for quite some time and I'm honestly very pleased. They always meet deadlines and I've never had issues with any order. They quickly understand what I ask for and often even improve on the initial idea."
         },
         {
           name: "Toniki",
-          text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now.",
-          key: "I wouldn't trade them for anyone else right now"
+          text: "Working with this team is the best thing for a content creator like me. They are always dedicated, never failed an order. They have creative initiative and are always learning. I wouldn't trade them for anyone else right now."
         },
         {
           name: "StarWraith",
-          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once.",
-          key: "one of the best decisions I've made as a content creator"
+          text: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator. We've been working together for a long time and the trust is total. They always meet deadlines and have never failed me once."
         }
       ]
     },
@@ -436,7 +430,7 @@ export const translations = {
       questions: [
         {
           q: "Do you make thumbnails on any topic?",
-          a: "Yes. Business, health, education, news, travel, gaming or whatever your channel covers. The video title and a couple of thumbnails you like are enough to get started."
+          a: "Yes. Business, tech, health, education, news, travel, gaming or whatever your channel covers. The video title and a couple of thumbnails you like are enough to get started."
         },
         {
           q: "Do you work with creators in the US and the UK?",
@@ -530,7 +524,7 @@ export const translations = {
   pl: {
     meta: {
       title: "Miniatury na YouTube dla każdego kanału | ThumbPro+",
-      description: "Miniatury na YouTube dla każdego kanału: biznes, zdrowie, rozrywka, edukacja, wiadomości czy gaming. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
+      description: "Miniatury na YouTube dla każdego kanału: biznes, technologia, zdrowie, lifestyle, edukacja, wiadomości czy gaming. Realizacja w 24–48 h. 5 za 650 zł.",
       service: "Projektowanie miniatur na YouTube"
     },
     nav: {
@@ -671,18 +665,15 @@ export const translations = {
       reviews: [
         {
           name: "Black Valorant en Español",
-          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł.",
-          key: "często nawet ulepszają mój pomysł"
+          text: "Współpracuję z tym zespołem już dość długo i naprawdę jestem zadowolony. Zawsze dotrzymują terminów i nigdy nie miałem problemu z żadnym zamówieniem. Szybko łapią, o co mi chodzi, a często nawet ulepszają mój pomysł."
         },
         {
           name: "Toniki",
-          text: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja. Zawsze zaangażowany, nigdy nie zawalił żadnego zamówienia. Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo.",
-          key: "Teraz nie zamieniłbym go na nikogo"
+          text: "Praca z tym zespołem to najlepsze, co może spotkać takiego twórcę jak ja. Zawsze zaangażowany, nigdy nie zawalił żadnego zamówienia. Ma inicjatywę twórczą i ciągle się uczy. Teraz nie zamieniłbym go na nikogo."
         },
         {
           name: "StarWraith",
-          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli.",
-          key: "jedna z najlepszych decyzji, jakie podjąłem jako twórca"
+          text: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca. Pracujemy razem od dawna i ufam im w stu procentach. Zawsze dotrzymują terminów, ani razu mnie nie zawiedli."
         }
       ]
     },
@@ -695,7 +686,7 @@ export const translations = {
       questions: [
         {
           q: "Robisz miniatury na każdy temat?",
-          a: "Tak. Biznes, zdrowie, edukacja, wiadomości, podróże, gaming albo cokolwiek, o czym jest Twój kanał. Na start wystarczą mi tytuł filmu i parę miniatur, które Ci się podobają."
+          a: "Tak. Biznes, technologia, zdrowie, edukacja, wiadomości, podróże, gaming albo cokolwiek, o czym jest Twój kanał. Na start wystarczą mi tytuł filmu i parę miniatur, które Ci się podobają."
         },
         {
           q: "Ile trwa realizacja zamówienia?",

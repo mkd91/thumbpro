@@ -44,6 +44,47 @@ export const niches = {
     },
   },
 
+  tech: {
+    name: { es: "Tech & AI", en: "Tech & AI", pl: "Tech i AI" },
+    slug: { es: "miniaturas-tecnologia", en: "tech-ai-thumbnails", pl: "miniatury-technologia" },
+    es: {
+      title: ["Miniaturas", "de"],
+      highlight: "tech & AI",
+      desc: "Inteligencia artificial, gadgets, software y programación.",
+      link: "Miniaturas de tech & AI",
+      alt: "Miniatura de YouTube de tecnología",
+      meta: {
+        title: "Miniaturas de tecnología e IA para YouTube | ThumbPro+",
+        description: "Miniaturas de YouTube para canales de tecnología, inteligencia artificial, gadgets y programación. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
+      },
+      price: "¿Cuánto cuesta una miniatura para un canal de tecnología?",
+    },
+    en: {
+      title: ["Thumbnails", "for"],
+      highlight: "tech & AI",
+      desc: "Artificial intelligence, gadgets, software and coding.",
+      link: "Tech & AI thumbnails",
+      alt: "Tech YouTube thumbnail",
+      meta: {
+        title: "Tech & AI Thumbnail Designer for YouTube | ThumbPro+",
+        description: "Custom YouTube thumbnails for tech, AI, gadget, software and coding channels. 24–48h delivery, revisions included. 5 for $175.",
+      },
+      price: "How much does a tech thumbnail cost?",
+    },
+    pl: {
+      title: ["Miniatury", ""],
+      highlight: "technologiczne",
+      desc: "Sztuczna inteligencja, gadżety, aplikacje i programowanie.",
+      link: "Miniatury technologiczne",
+      alt: "Miniatura na YouTube o technologii",
+      meta: {
+        title: "Miniatury o technologii i AI na YouTube | ThumbPro+",
+        description: "Miniatury na YouTube dla kanałów o technologii, AI, gadżetach i programowaniu. Realizacja w 24–48 h, poprawki w cenie. 5 za 650 zł.",
+      },
+      price: "Ile kosztuje miniatura dla kanału o technologii?",
+    },
+  },
+
   health: {
     name: { es: "Salud", en: "Health", pl: "Zdrowie" },
     slug: { es: "miniaturas-salud", en: "health-thumbnails", pl: "miniatury-zdrowie" },

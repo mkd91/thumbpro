@@ -63,6 +63,7 @@ const bestOfGames = [
 export const galleries = {
   ...games,
   business: gallery('finanzas', 0, { niche: 'business' }),
+  tech: gallery('tech', 0, { niche: 'tech' }),
   health: [byId['vlogs-01'], ...gallery('salud', 0, { niche: 'health' })],
   entertainment: startWith(bestOfVlogs, vlogs),
   education: gallery('educacion', 0, { niche: 'education' }),

@@ -8,7 +8,7 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 
 ## Estilo
 
-El ambiente es un mismo azul a distintas intensidades: la página, las tarjetas, las líneas, las sombras y hasta los negros. Encima va el naranja del logo, solo en lo que hay que mirar: la palabra destacada, los números, las marcas y el plan más elegido. Los botones principales son azul noche. Los degradados van siempre de arriba abajo y del tono claro al oscuro. Como el ambiente es frío, las miniaturas (caras, rojos, amarillos) saltan hacia delante. Sin luces ni brillos alrededor de las cosas: la única luz es la naranja, y va por dentro de la tarjeta de Growth.
+El ambiente es un mismo azul a distintas intensidades: la página, las tarjetas, las líneas, las sombras y hasta los negros. Encima va el naranja del logo, solo en lo que hay que mirar: la palabra destacada, los números, las marcas y el plan más elegido. Los botones principales son azul noche. Los degradados van siempre de arriba abajo y del tono claro al oscuro. Como el ambiente es frío, las miniaturas (caras, rojos, amarillos) saltan hacia delante. Sin luces ni brillos alrededor de las cosas: la única luz es la naranja, suave, que entra por arriba en la tarjeta de Growth.
 
 La web de antes de este cambio está guardada entera en la rama `copia/web-2026-12-27`.
 
@@ -24,8 +24,8 @@ La web de antes de este cambio está guardada entera en la rama `copia/web-2026-
 | Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
-| Color de acento | `--signal`, `--signal-ink` (textos pequeños), `--accent` (degradado), `--tint` (fondo de las pastillas) y `--marker` (subrayado de las opiniones); están dos veces (claro y oscuro) al principio de `src/index.css` |
-| Luz naranja de la tarjeta de Growth | `.plan-popular` en `src/index.css` |
+| Color de acento | `--signal`, `--signal-ink` (textos pequeños), `--accent` (degradado) y `--tint` (fondo de las pastillas); están dos veces (claro y oscuro) al principio de `src/index.css` |
+| Tarjetas de los planes: tamaño de Growth y su luz naranja | `.plans`, `.plan` y `.plan-popular` en `src/index.css` |
 | Degradados de los bloques grandes, las tarjetas, los botones y los bloques oscuros | `--slab`, `--card`, `--button` y `--panel-wash`, en el mismo sitio |
 | Bloques de la cabecera y del contacto | `Slab` en `src/components/UI.jsx` y `.slab` en `src/index.css` |
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
@@ -59,7 +59,7 @@ Después se sube el número de ese juego en `src/data/data.js` (principio de «M
 
 ### Nichos
 
-Los nichos son Finanzas, Salud, Lifestyle, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `salud-01`, `vlogs-01` (lifestyle), `educacion-01` y `noticias-01`, y su número se cambia en `galleries`.
+Los nichos son Finanzas, Tech & AI, Salud, Lifestyle, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `tech-01`, `salud-01`, `vlogs-01` (lifestyle), `educacion-01` y `noticias-01`, y su número se cambia en `galleries`.
 
 - Un nicho sale en la web cuando tiene al menos tres miniaturas: aparece su pestaña, su página, su enlace en el pie y su sitio en el mapa para Google. Con menos no sale en ningún lado.
 - La portada enseña los nichos a partes iguales y deja a los juegos uno de cada tres sitios.

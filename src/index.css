@@ -22,7 +22,6 @@
   --signal-ink: 194 64 0;            /* ten sam akcent w małych napisach, liczbach i obwódce fokusu: ciemniejszy, żeby był czytelny */
   --signal-on: 13 20 37;             /* napis na akcencie */
   --tint: #ffeee2;                   /* pigułka z liczbą; pomarańczowy z przezroczystością wychodziłby na niebieskim różowy */
-  --marker: rgb(255 176 120 / 0.55); /* podkreślenie zdania w opiniach */
 
   /* Gradienty: zawsze z góry na dół, od jaśniejszego do ciemniejszego */
   --page: #f7faff;
@@ -58,7 +57,6 @@
   --signal-ink: 255 142 92;
   --signal-on: 13 20 37;
   --tint: rgb(var(--signal) / 0.17);
-  --marker: rgb(var(--signal) / 0.32);
 
   --page: #080c14;
   --slab: linear-gradient(#0e141f, #182950);
@@ -664,47 +662,66 @@ html[lang='pl'] .feed {
   transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.86s;
 }
 
-/* Najczęściej wybierany plan: od góry granat, a od dołu pomarańczowe światło, tylko w środku karty.
-   Odcienie po drodze są dobrane ręcznie (żar), bo zwykłe przejście pomarańczowego w granat robi się brązowe. */
-.plan-popular {
-  --tint: rgb(255 255 255 / 0.09);
-  --signal-ink: 255 168 126; /* na jaśniejszym granacie niż zwykłe ciemne tło */
-  position: relative;
-  background:
-    radial-gradient(160% 64% at 72% 109%,
-      rgb(246 89 12),
-      rgb(243 80 1 / 0.92) 12%,
-      rgb(222 66 1 / 0.86) 25%,
-      rgb(237 57 1 / 0.62) 38%,
-      rgb(246 52 1 / 0.425) 50%,
-      rgb(240 44 2 / 0.29) 62%,
-      rgb(236 28 6 / 0.18) 75%,
-      rgb(240 8 30 / 0.095) 88%,
-      transparent),
-    linear-gradient(155deg, #2a4275, #13203b 42%, #0b1220);
-  box-shadow: var(--shadow-panel);
+/* --- PLANY --- (sections/Pricing.jsx) */
+.plans {
+  display: grid;
+  column-gap: 16px;
+  margin-bottom: -16px;
 }
-/* Cienka krawędź karty łapie oba światła: niebieskie u góry i pomarańczowe na dole */
-@supports (mask-composite: exclude) {
-  .plan-popular::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    pointer-events: none;
-    background:
-      radial-gradient(90% 60% at 80% 104%, rgb(255 200 165 / 0.8), rgb(255 150 100 / 0.3) 45%, transparent),
-      linear-gradient(155deg, rgb(160 190 255 / 0.4), rgb(160 190 255 / 0.06) 55%);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
+.plan {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  padding: 24px;
+}
+/* Karty obok siebie: cena, opis, przycisk i lista zaczynają się w każdej na tej samej wysokości */
+@media (min-width: 640px) {
+  .plans { grid-template-columns: 1fr 1fr; }
+  @supports (grid-template-rows: subgrid) {
+    .plan {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+/* Najczęściej wybierany plan jest trochę większy od reszty. W rzędzie wystaje w górę i w dół,
+   ale o tyle samo ma większy margines w środku, więc napisy zostają w jednej linii z sąsiednimi kartami. */
+@media (max-width: 639px) {
+  .plan-popular {
+    margin-inline: -8px;
+    padding: 28px 32px;
+  }
+}
+@media (min-width: 1280px) {
+  .plans {
+    grid-template-columns: 1fr 1.14fr 1fr 1fr;
+    margin-bottom: 0;
+    padding-block: 22px; /* miejsce na wystający plan */
+  }
+  .plan { margin-bottom: 0; }
+  .plan-popular {
+    margin-block: -22px;
+    padding: 46px 28px;
   }
 }
 
-/* --- OPINIE --- (sections/Testimonials.jsx) jedno zdanie podkreślone jak zakreślaczem */
-.marker {
-  color: inherit;
-  background: linear-gradient(var(--marker) 0 0) 0 84% / 100% 0.52em no-repeat;
+/* Granat, a przez górną krawędź wpada miękkie pomarańczowe światło. U góry karta jest prawie czarna, bo pomarańczowy
+   zmieszany z granatem robi się brązowy; niebieski wraca niżej. */
+.plan-popular {
+  --tint: rgb(255 255 255 / 0.09);
+  position: relative;
+  background:
+    radial-gradient(112% 36% at 50% -2%, rgb(246 115 45 / 0.577), rgb(246 113 44 / 0.529) 7%, rgb(246 110 42 / 0.454) 14%, rgb(246 106 40 / 0.372) 22%, rgb(245 100 38 / 0.289) 32%, rgb(245 94 36 / 0.216) 44%, rgb(245 87 35 / 0.154) 57%, rgb(245 79 33 / 0.098) 71%, rgb(244 71 32 / 0.048) 85%, transparent),
+    linear-gradient(200deg, #10121b 8%, #101a2f 50%, #1a2b4e);
+  box-shadow: var(--shadow-panel);
+}
+.plan-popular::before {
+  content: '';
+  position: absolute;
+  inset: 0 24px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 178 128 / 0.85) 50%, transparent);
 }
 
 /* --- PYTANIA --- (sections/FAQ.jsx) Otwarta karta ciemnieje: gradient leży na niej gotowy i tylko się pojawia */
