@@ -58,7 +58,7 @@ Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la origina
 
 Después se añade ese número a su lista, en `games` o `galleries`, dentro de `src/data/data.js`. El orden de la lista es el de la web, así que las mejores van delante. La web no enseña cuántas hay de cada tema.
 
-Los números de juegos que no están en ninguna lista siguen en las páginas de los creadores (`more`) o en el simulador: no borres esos archivos.
+Si quitas una miniatura de juego de su lista, no borres sus archivos sin mirar antes las páginas de los creadores (`more`) y el simulador, que también las usan.
 
 ### Nichos
 

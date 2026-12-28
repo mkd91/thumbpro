@@ -24,7 +24,7 @@ export const analytics = null;
 // --- MINIATURY ---
 // Pliki w /public/miniaturas: <zestaw>-<nr>-400/640/960.webp (ściana i siatka) oraz -1600.avif (podgląd).
 // Nowe miniatury: dodaj pliki z kolejnym numerem i dopisz numer do listy. Kolejność na liście = kolejność na stronie.
-// Starsze numery gier, których nie ma na liście, są jeszcze na stronach twórców i w symulatorze.
+// Pliki gier są też używane na stronach twórców i w symulatorze.
 const gallery = (set, numbers, topic) =>
   numbers.map((n) => {
     const id = `${set}-${String(n).padStart(2, '0')}`;
@@ -34,9 +34,9 @@ const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from
 const play = (game, numbers) => gallery(game, numbers, { niche: 'gaming', game });
 
 const games = {
-  valorant: play('valorant', range(53, 62)),
-  'overwatch-2': play('overwatch-2', range(42, 46)),
-  'marvel-rivals': play('marvel-rivals', range(32, 35)),
+  valorant: play('valorant', [...range(53, 62), ...range(1, 52)]),
+  'overwatch-2': play('overwatch-2', [...range(42, 46), ...range(1, 41)]),
+  'marvel-rivals': play('marvel-rivals', [...range(32, 35), ...range(1, 31)]),
   deadlock: play('deadlock', range(1, 16)),
   cs2: play('cs2', range(1, 8)),
 };
