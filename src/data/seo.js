@@ -1,6 +1,7 @@
-import { analytics, beforeAfter, channels, creatorVideos, creators, galleries, homeSelection } from './data';
+import { analytics, beforeAfter, channels, creatorVideos, creators, galleries, hasNiche, homeSelection } from './data';
 import { games } from './games';
 import { pageMeta } from './meta';
+import { niches } from './niches';
 import { simulator } from './simulator';
 import { LANGUAGES, translations } from './translations';
 import { VIDEO_WIDTHS } from '../lib/images';
@@ -26,14 +27,15 @@ const pageUrl = (language, page) => absolute(pathFor(language, page));
 const escape = (text) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const offer = (plan, language, game) => {
+const offer = (plan, route) => {
+  const { language } = route;
   const price = Number(plan.price.replace(/\D/g, ''));
   const priceCurrency = LOCALES[language].currency;
   return {
     '@type': 'Offer',
     name: plan.title,
     description: `${plan.features.join(', ').replace(/\u2060/g, '')}.`,
-    url: `${pageUrl(language, { game })}#precios`,
+    url: `${pageUrl(language, route)}#precios`,
     ...(plan.monthly
       ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency, unitCode: 'MON' } }
       : { price, priceCurrency }),
@@ -41,13 +43,14 @@ const offer = (plan, language, game) => {
 };
 
 const structuredData = (route) => {
-  const { language, game, creator, simulator: isTool } = route;
+  const { language, niche, game, creator, simulator: isTool } = route;
   const t = translations[language];
+  const topic = niche ? niches[niche] : games[game];
   const tool = isTool && simulator[language];
   const { description } = pageMeta(route);
   const organization = `${SITE_URL}/#organization`;
   const url = pageUrl(language, route);
-  const service = game ? games[game][language].link : t.meta.service;
+  const service = topic?.[language].link ?? t.meta.service;
   const client = creators.find((c) => c.id === creator)?.client;
 
   return {
@@ -102,16 +105,18 @@ const structuredData = (route) => {
               url,
               provider: { '@id': organization },
               areaServed: ['ES', 'US', 'GB', 'PL'].map((name) => ({ '@type': 'Country', name })),
-              offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], language, game)),
+              offers: ['starter', 'growth', 'studio'].map((key) => offer(t.services[key], route)),
             },
-      ...(game || client || tool
+      ...(topic || client || tool
         ? [
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'ThumbPro+', item: pageUrl(language) },
-                { '@type': 'ListItem', position: 2, name: client?.name ?? tool?.title ?? service, item: url },
-              ],
+                { name: 'ThumbPro+', item: pageUrl(language) },
+                // Gry leżą w niszy "Gaming"
+                ...(game ? [{ name: niches.gaming[language].link, item: pageUrl(language, { niche: 'gaming' }) }] : []),
+                { name: client?.name ?? tool?.title ?? service, item: url },
+              ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
             },
           ]
         : []),
@@ -120,12 +125,13 @@ const structuredData = (route) => {
 };
 
 export const buildHead = (route) => {
-  const { language, game, creator, simulator: isTool, legal, notFound } = route;
+  const { language, niche, game, creator, simulator: isTool, legal, notFound } = route;
   const { title, description } = pageMeta(route);
   // Strony prawne są dla ludzi, a nie dla Google (jest w nich adres i NIF)
   if (notFound || legal) return [`<title>${escape(title)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
 
   const url = pageUrl(language, route);
+  const image = (niche && hasNiche(niche) ? niche : null) ?? game ?? creator ?? (isTool ? 'simulador' : 'thumbpro');
   const others = LANGUAGES.filter((l) => l.code !== language).flatMap((l) => LOCALES[l.code].og);
   const [locale, ...sameLanguage] = LOCALES[language].og;
 
@@ -143,7 +149,7 @@ export const buildHead = (route) => {
     `<meta property="og:locale" content="${locale}" />`,
     ...[...sameLanguage, ...others].map((l) => `<meta property="og:locale:alternate" content="${l}" />`),
     // Podgląd linku (WhatsApp, Discord, X): /public/og, 1200×630
-    `<meta property="og:image" content="${absolute(`/og/${game ?? creator ?? (isTool ? 'simulador' : 'thumbpro')}.jpg`)}" />`,
+    `<meta property="og:image" content="${absolute(`/og/${image}.jpg`)}" />`,
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
@@ -166,17 +172,18 @@ export const buildAnalytics = () => {
 const videoFiles = (videos) =>
   videos.filter((video) => video.img).map(({ img, widths = VIDEO_WIDTHS }) => `${img}-${widths.at(-1)}.webp`);
 
-// Mapa strony: każda strona gry ze swoją całą galerią (w HTML jest tylko początek)
-const pageImages = ({ game, creator, simulator: isTool }) => {
+// Mapa strony: każda strona niszy i gry ze swoją całą galerią (w HTML jest tylko początek)
+const pageImages = ({ niche, game, creator, simulator: isTool }) => {
   if (isTool) return [];
   if (creator) {
     const page = creators.find((c) => c.id === creator);
     return [...videoFiles(creatorVideos(page)), ...page.groups.flatMap((group) => group.more).map((item) => `${item.src}-960.webp`)];
   }
+  const topic = game ?? niche;
   return [
-    ...videoFiles(channels.filter((c) => !game || c.game === game).flatMap((c) => c.videos)),
-    ...(game ? galleries[game] : homeSelection).map((item) => `${item.src}-960.webp`),
-    ...(game ? [] : beforeAfter.map((name) => `/antes-despues/${name}-despues-1920.webp`)),
+    ...videoFiles(channels.filter((c) => !topic || c.game === game).flatMap((c) => c.videos)),
+    ...(topic ? galleries[topic] : homeSelection).map((item) => `${item.src}-960.webp`),
+    ...(topic ? [] : beforeAfter.map((name) => `/antes-despues/${name}-despues-1920.webp`)),
   ];
 };
 

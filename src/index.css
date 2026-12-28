@@ -358,9 +358,8 @@ html[lang="pl"] #top .poster {
   }
   .rule i:first-child { left: calc(var(--x) - 5px); }
   .rule i:last-child { right: calc(var(--x) - 5px); }
-  /* Bez linii zaraz pod ciemnym blokiem (feed) i między zdaniem z About a opiniami */
-  .panel + .frame > .rule,
-  .frame-joined > .rule {
+  /* Bez linii zaraz pod ciemnym blokiem (feed) */
+  .panel + .frame > .rule {
     display: none;
   }
 
@@ -422,22 +421,22 @@ html[lang="pl"] #top .poster {
 
 /* --- FEED --- (sections/Feed.jsx) */
 .feed {
-  --h: 508px;
-  --top: 152px;  /* górny brzeg powiększonej miniatury i pierwszego rzędu feedu */
+  --h: 540px;
+  --top: 184px;  /* górny brzeg powiększonej miniatury i pierwszego rzędu feedu */
   --foot: 148px; /* miejsce na podpis i paski pod nią */
   --w: min(100vw - 2 * var(--m) - 28px, 560px); /* bez %, bo liczy się z niej też wysokość */
   height: var(--h);
 }
-/* Polski tytuł ma w telefonie trzy linie */
+/* Polski tytuł ma w telefonie o linię więcej */
 html[lang='pl'] .feed {
-  --h: 540px;
-  --top: 184px;
+  --h: 572px;
+  --top: 216px;
 }
 @media (min-width: 768px) {
   .feed,
   html[lang='pl'] .feed {
-    --h: clamp(640px, 95svh, 1000px);
-    --top: 178px;
+    --h: clamp(680px, 97svh, 1040px);
+    --top: 214px;
     --foot: 168px;
     --w: min(100vw - 2 * var(--m) - 96px, (var(--h) - var(--top) - var(--foot)) * 16 / 9);
   }
@@ -672,7 +671,7 @@ html[data-theme="dark"] .plan-popular {
 .brief { transform: rotate(-2deg); }
 .brief-shot { transform: rotate(calc((var(--i) - 1) * 4deg)); }
 .layers {
-  --gap: 39px;
+  --gap: 58px;
   transform-style: preserve-3d;
   transform: perspective(1200px) translateY(44px) rotateX(55deg) rotateZ(-34deg);
 }
@@ -686,9 +685,8 @@ html[data-theme="dark"] .plan-popular {
 }
 .layer-base { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), -26px 34px 50px -12px rgb(60 26 6 / 0.42); }
 .review { transform: translateY(12px) rotate(1.5deg); }
-/* Przygaszony znaczek, zanim poprawka jest zrobiona */
-.review-dim {
-  background: radial-gradient(34% 62% at 71% 40%, rgb(18 8 40 / 0.72), rgb(18 8 40 / 0.4) 60%, transparent);
+/* Wersja sprzed poprawki, na wierzchu gotowej: znika, gdy poprawka jest zrobiona */
+.review-draft {
   opacity: 0;
 }
 
@@ -737,10 +735,10 @@ html[data-theme="dark"] .plan-popular {
 .reveal-scene:not(.in) .layer {
   transform: translateZ(calc(var(--i) * 1px));
 }
-.reveal-scene .review-dim {
+.reveal-scene .review-draft {
   transition: opacity 0.7s ease calc(var(--d) + 1250ms);
 }
-.reveal-scene:not(.in) .review-dim {
+.reveal-scene:not(.in) .review-draft {
   opacity: 1;
 }
 

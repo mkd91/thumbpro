@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Section, SectionTitle, cn } from '../components/UI';
-import { games } from '../data/games';
 import { useLanguage } from '../context/LanguageContext';
 
-// Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna. Symulator ma własne pytania (`questions`).
-const FAQ = ({ game, questions: own }) => {
-  const { language, t } = useLanguage();
+// Na stronach nisz i gier (`page`) pierwsze pytania dotyczą tego tematu, reszta jest wspólna. Symulator ma własne pytania (`questions`).
+const FAQ = ({ page, questions: own }) => {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(0);
 
-  const page = game && games[game][language];
   const questions = own ?? [
     page ? { q: page.price, a: t.faq.price.a } : t.faq.price,
     ...(page?.insight ? [page.insight] : []),

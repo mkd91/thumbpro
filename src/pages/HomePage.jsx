@@ -5,7 +5,6 @@ import Feed from '../sections/Feed';
 import Creators from '../sections/Creators';
 import BeforeAfter from '../sections/BeforeAfter';
 import Portfolio from '../sections/Portfolio';
-import About from '../sections/About';
 import Workflow from '../sections/Workflow';
 import Pricing from '../sections/Pricing';
 import Testimonials from '../sections/Testimonials';
@@ -27,11 +26,10 @@ const HomePage = () => {
         secondary={{ href: '#trabajos', label: t.hero.btnSecondary }}
       />
       <Proof />
-      <Feed />
-      <Creators />
-      <BeforeAfter />
       <Portfolio />
-      <About />
+      <BeforeAfter />
+      <Creators />
+      <Feed />
       <Testimonials />
       <Workflow />
       <Pricing />

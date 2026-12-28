@@ -453,7 +453,7 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
   const round = 'grid place-items-center rounded-full text-paper transition-colors duration-300 hover:text-signal-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal';
 
   return createPortal(
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t.portfolio.title} tabIndex={-1} className="fixed inset-0 z-[60] overflow-hidden outline-none">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t.nav.work} tabIndex={-1} className="fixed inset-0 z-[60] overflow-hidden outline-none">
       {/* To samo tło, co na stronie: treść znika, a zostaje tylko siatka i miniatury */}
       <div ref={veilRef} className={cn('absolute inset-0 isolate bg-[var(--page)] transition-opacity', shown ? 'opacity-100 duration-500' : 'opacity-0 duration-[420ms]')}>
         <Backdrop />

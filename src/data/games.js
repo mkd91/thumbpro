@@ -1,4 +1,4 @@
-// Strony gier: adresy, nagłówki, opisy dla Google i pytania w trzech językach.
+// Gry w niszy "Gaming": adresy stron, nagłówki, opisy dla Google i pytania w trzech językach. Pozostałe nisze: niches.js.
 // Klucze muszą zgadzać się z `galleries` i `channels` w data.js. Kolejność = kolejność w menu na stronie.
 // `title` to dwie części nagłówka, `highlight` trafia na pomarańczowe tło (jak "click" na stronie głównej).
 // `insight` pojawia się w pytaniach tylko tam, gdzie mamy filmy z wynikami.
@@ -241,47 +241,6 @@ export const games = {
         description: "Miniatury do CS2 na YouTube: otwieranie skrzynek, skiny i akcje zawodowców. Realizacja w 24–48 h, poprawki w cenie. 5 miniatur za 650 zł.",
       },
       price: "Ile kosztuje miniatura do CS2?",
-    },
-  },
-
-  vlogs: {
-    name: { es: "Vlogs", en: "Vlogs", pl: "Vlogi" },
-    slug: { es: "miniaturas-vlogs", en: "vlog-thumbnails", pl: "miniatury-vlogi" },
-    es: {
-      title: ["Miniaturas", "para"],
-      highlight: "vlogs",
-      desc: "Viajes, comida, eventos y retos, a partir de tus fotos.",
-      link: "Miniaturas para vlogs",
-      alt: "Miniatura de YouTube para un vlog",
-      meta: {
-        title: "Miniaturas para vlogs de YouTube | ThumbPro+",
-        description: "Miniaturas para vlogs de YouTube: viajes, comida, eventos y retos, a partir de tus fotos. Entrega en 24–48 h y revisiones incluidas. 5 por 150 €.",
-      },
-      price: "¿Cuánto cuesta una miniatura para un vlog?",
-    },
-    en: {
-      title: ["Thumbnails", "for"],
-      highlight: "vlogs",
-      desc: "Travel, food, events and challenges, built from your photos.",
-      link: "Vlog thumbnails",
-      alt: "Vlog YouTube thumbnail",
-      meta: {
-        title: "Vlog Thumbnail Designer for YouTube | ThumbPro+",
-        description: "Custom vlog thumbnails for YouTube: travel, food, events and challenges, built from your photos. 24–48h delivery, revisions included. 5 for $175.",
-      },
-      price: "How much does a vlog thumbnail cost?",
-    },
-    pl: {
-      title: ["Miniatury", "do"],
-      highlight: "vlogów",
-      desc: "Podróże, jedzenie, wydarzenia i wyzwania, na podstawie Twoich zdjęć.",
-      link: "Miniatury do vlogów",
-      alt: "Miniatura na YouTube do vloga",
-      meta: {
-        title: "Miniatury do vlogów na YouTube | ThumbPro+",
-        description: "Miniatury do vlogów na YouTube: podróże, jedzenie, wydarzenia i wyzwania, na podstawie Twoich zdjęć. Realizacja w 24–48 h. 5 miniatur za 650 zł.",
-      },
-      price: "Ile kosztuje miniatura do vloga?",
     },
   },
 };

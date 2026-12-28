@@ -8,10 +8,10 @@ import { useLanguage } from '../context/LanguageContext';
 const WORD_DELAY = 90;
 const CLICK_AT = 1750; // ms: kursor dojeżdża i "klika" (patrz cursor-in w tailwind.config.js)
 
-// Długie nazwy gier (np. "de Marvel Rivals") muszą zmieścić się w jednej linii: rozmiar liczymy
+// Długie nazwy (np. "entretenimiento y lifestyle") muszą zmieścić się w jednej linii: rozmiar liczymy
 // z liczby znaków. Kroju "poster" jeden znak ma średnio ok. 0.44em szerokości.
 const fitTitle = (title, highlight) => {
-  const longest = Math.max(title[0].length, title[1].length + 1 + highlight.length);
+  const longest = Math.max(title[0].length, `${title[1]} ${highlight}`.trim().length);
   const width = (longest * 0.44 + 0.7).toFixed(2); // w em, z zapasem na pomarańczowe tło i kursor
   return `clamp(2.5rem, min(calc((100vw - 2.5rem) / ${width}), ${Math.floor(1080 / width)}px), 8.75rem)`;
 };
@@ -33,7 +33,7 @@ const Cursor = () => (
 // Nagłówek na środku i miniatury na zakrzywionym ekranie pod spodem
 const Hero = ({ title, highlight, desc, strip, secondary, fit = false }) => {
   const { t } = useLanguage();
-  const words = title[1].split(' ');
+  const words = title[1].split(' ').filter(Boolean);
 
   return (
     <section id="top" className="relative pt-[7.5rem] text-center [overflow-x:clip] md:pt-[9.5rem]">

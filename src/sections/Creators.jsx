@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import Folder from '../components/Folder';
 import { Roll, Section, SectionTitle, cn } from '../components/UI';
-import { creatorVideos, creators, folderSheets, stats } from '../data/data';
+import { creatorVideos, creators, folderSheets } from '../data/data';
 import { useLanguage } from '../context/LanguageContext';
 import { videoPreview } from '../lib/images';
 import { formatSubscribers, formatViews } from '../lib/number';
 import { pathFor } from '../lib/routes';
 import { useYouTubeStats } from '../lib/youtube';
 
-const { value: thumbnails } = stats.find(({ key }) => key === 'thumbnails');
 const TOP = 3; // tyle filmów jest na liście obok teczki
 
 // Teczka twórcy, a obok nagłówek i jego najczęściej oglądane filmy. Najechany film wysuwa z teczki swoją miniaturę.
@@ -66,14 +65,14 @@ const Case = ({ creator, flip }) => {
   );
 };
 
-// Strona główna: jedna karta na twórcę, na zmianę z teczką po lewej i po prawej
+// Strona główna i strona gamingu: jedna karta na twórcę, na zmianę z teczką po lewej i po prawej
 const Creators = () => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <Section id="casos">
       <div className="container-site">
-        <SectionTitle className="max-w-[22ch]">{t.creators.title(thumbnails[language].replace('+', ''))}</SectionTitle>
+        <SectionTitle className="max-w-[22ch]">{t.creators.title}</SectionTitle>
         <ul className="grid gap-4 md:gap-6">
           {creators.map((creator, i) => <Case key={creator.id} creator={creator} flip={i % 2 === 1} />)}
         </ul>

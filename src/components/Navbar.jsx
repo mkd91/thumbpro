@@ -14,8 +14,8 @@ const Wordmark = () => (
 );
 
 const SECTIONS = [
-  ['casos', 'results'],
   ['trabajos', 'work'],
+  ['casos', 'results'],
   ['opiniones', 'reviews'],
   ['proceso', 'process'],
   ['precios', 'pricing'],
@@ -27,7 +27,7 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 // Pływające menu. Podświetlenie przesuwa się pod sekcję, którą właśnie widać, albo pod wskazany link.
 const Navbar = () => {
-  const { language, game, creator, simulator, legal, notFound, sectionHref, t } = useLanguage();
+  const { language, route, simulator, sectionHref, t } = useLanguage();
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -57,7 +57,7 @@ const Navbar = () => {
       observer.disconnect();
       setActiveSection('');
     };
-  }, [game, creator, simulator]);
+  }, [route.path]);
 
   useIsomorphicLayoutEffect(() => {
     const mark = markRef.current;
@@ -84,7 +84,7 @@ const Navbar = () => {
         )}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 md:h-16 md:pl-6 md:pr-2.5">
-          <a href={game || creator || simulator || legal || notFound ? pathFor(language) : '#top'} aria-label="ThumbPro+" onClick={close} className="rounded-full py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
+          <a href={route.path === pathFor(language) ? '#top' : pathFor(language)} aria-label="ThumbPro+" onClick={close} className="rounded-full py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal">
             <Wordmark />
           </a>
 

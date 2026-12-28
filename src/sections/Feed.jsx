@@ -119,8 +119,8 @@ const Feed = () => {
   }, [active, value, reduced]);
 
   const slots = SLOTS[cols];
-  // Krok 39 i start 24 dobrane tak, żeby obok siebie nie było dwóch miniatur z tej samej gry
-  const cards = Array.from({ length: cols * ROWS }, (_, i) => feedPool[(i * 39 + 24) % feedPool.length]);
+  // Miniatury idą na zmianę z każdej niszy (homeWall). Od dziewiątej, bo pierwsze widać już w portfolio.
+  const cards = Array.from({ length: cols * ROWS }, (_, i) => feedPool[(i + 9) % feedPool.length]);
   const running = visible && !held && !chosen && !reduced;
 
   return (
@@ -135,7 +135,7 @@ const Feed = () => {
         <span aria-hidden="true" className="feed-glow absolute" />
         <span aria-hidden="true" className="feed-veil pointer-events-none absolute inset-0" />
 
-        <h2 data-reveal="words" className="title relative z-[4] mx-auto max-w-[22ch] px-3 pt-[60px] text-center text-[min(7.7vw,2.25rem)] md:max-w-none md:px-5 md:pt-[78px] md:text-[clamp(2rem,3.7vw,3rem)]">
+        <h2 data-reveal="words" className="title relative z-[4] mx-auto max-w-[24ch] px-3 pt-[52px] text-center text-[min(7vw,2.25rem)] md:max-w-[36ch] md:px-5 md:pt-[72px] md:text-[clamp(2rem,3.5vw,2.875rem)]">
           <Words text={t.feed.title} />
         </h2>
 

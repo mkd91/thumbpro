@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { creators, social } from '../data/data';
-import { GAMES, games } from '../data/games';
+import { creators, social, visibleNiches } from '../data/data';
 import { LEGAL, legal } from '../data/legal';
+import { niches } from '../data/niches';
 import { simulator } from '../data/simulator';
 import { legalReady } from '../data/titular';
 import { useLanguage } from '../context/LanguageContext';
@@ -72,8 +72,8 @@ const Footer = () => {
               ))}
             </ul>
             <ul className="max-sm:col-span-2 max-sm:columns-2 max-sm:gap-x-8">
-              {GAMES.map((game) => (
-                <FooterLink key={game} href={pathFor(language, { game })}>{games[game][language].link}</FooterLink>
+              {visibleNiches.map((niche) => (
+                <FooterLink key={niche} href={pathFor(language, { niche })}>{niches[niche][language].link}</FooterLink>
               ))}
             </ul>
           </nav>

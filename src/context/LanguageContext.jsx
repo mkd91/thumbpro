@@ -6,14 +6,14 @@ import { matchRoute, pathFor } from '../lib/routes';
 
 const LanguageContext = createContext();
 
-// Sekcje, które są też na stronach gier, twórców i symulatora (reszta jest tylko na stronie głównej)
-const GAME_PAGE_SECTIONS = ['trabajos', 'precios', 'faq', 'contacto', 'llamada'];
+// Sekcje, które są też na stronach nisz, gier, twórców i symulatora (reszta jest tylko na stronie głównej)
+const TOPIC_PAGE_SECTIONS = ['trabajos', 'precios', 'faq', 'contacto', 'llamada'];
 const CREATOR_PAGE_SECTIONS = ['contacto', 'llamada'];
 const SIMULATOR_PAGE_SECTIONS = ['faq', 'contacto', 'llamada'];
 
 export const LanguageProvider = ({ route: initialRoute, children }) => {
   const [route, setRoute] = useState(initialRoute);
-  const { language, game, creator, simulator, legal, notFound } = route;
+  const { language, niche, game, creator, simulator, legal, notFound } = route;
 
   useEffect(() => {
     document.documentElement.lang = route.language;
@@ -46,14 +46,15 @@ export const LanguageProvider = ({ route: initialRoute, children }) => {
       if (notFound || legal) return false;
       if (creator) return CREATOR_PAGE_SECTIONS.includes(id);
       if (simulator) return SIMULATOR_PAGE_SECTIONS.includes(id);
-      return !game || GAME_PAGE_SECTIONS.includes(id) || (id === 'casos' && channels.some((c) => c.game === game));
+      if (!niche && !game) return true;
+      return TOPIC_PAGE_SECTIONS.includes(id) || (id === 'casos' && (niche === 'gaming' || channels.some((c) => c.game === game)));
     };
     return isHere() ? `#${id}` : `${pathFor(language)}#${id}`;
   };
 
   return (
     <LanguageContext.Provider
-      value={{ language, route, game, creator, simulator, legal, notFound, setLanguage, sectionHref, t: translations[language] }}
+      value={{ language, route, niche, game, creator, simulator, legal, notFound, setLanguage, sectionHref, t: translations[language] }}
     >
       {children}
     </LanguageContext.Provider>

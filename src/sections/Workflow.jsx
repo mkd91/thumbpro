@@ -3,8 +3,8 @@ import { ArrowUp, Check, Type } from 'lucide-react';
 import { Section, SectionTitle } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 
-const LAYERS = ['fondo', 'personaje', 'cara', 'rango']; // od najgłębszej (public/proceso)
-const FINAL = '/antes-despues/3-despues'; // ta sama miniatura co w "antes / después"
+const LAYERS = ['fondo', 'persona', 'tuits']; // od najgłębszej (public/proceso)
+const FINAL = '/antes-despues/1-despues'; // ta sama miniatura co w "antes / después"
 
 // 1. Wiadomość od klienta: tytuł i jego zdjęcia
 const Brief = () => (
@@ -18,7 +18,7 @@ const Brief = () => (
     </span>
     <span className="mt-4 flex items-end gap-2">
       {[1, 2, 3].map((n) => (
-        <img key={n} src={`/proceso/captura-${n}.webp`} alt="" width="240" height="240" loading="lazy" style={{ '--i': n - 1 }} className="brief-shot h-[56px] w-[56px] rounded-[12px] object-cover shadow-soft" />
+        <img key={n} src={`/proceso/foto-${n}.webp`} alt="" width="240" height="240" loading="lazy" style={{ '--i': n - 1 }} className="brief-shot h-[56px] w-[56px] rounded-[12px] object-cover shadow-soft" />
       ))}
       <span className="brief-send gloss ml-auto grid h-10 w-10 place-items-center rounded-full"><ArrowUp size={19} strokeWidth={2.6} /></span>
     </span>
@@ -36,12 +36,12 @@ const Design = () => (
   </span>
 );
 
-// 3. Gotowa miniatura i poprawka: klient prosi o więcej blasku, a ten się zapala
+// 3. Gotowa miniatura i poprawka: klient prosi o czerwony wykres, a ten zmienia kolor
 const Review = ({ note }) => (
   <span className="review relative block w-[284px]">
     <span className="relative block overflow-hidden rounded-[16px] shadow-thumb">
       <img src={`${FINAL}-640.webp`} alt="" width="640" height="360" loading="lazy" className="aspect-video w-full" />
-      <span className="review-dim absolute inset-0" />
+      <img src="/proceso/sin-corregir.webp" alt="" width="640" height="360" loading="lazy" className="review-draft absolute inset-0 h-full w-full" />
     </span>
     <span className="review-note absolute -top-6 right-[-14px] flex items-center gap-2.5 whitespace-nowrap rounded-full bg-ink-900 py-2 pl-4 pr-2 text-[14px] font-semibold text-paper shadow-[0_16px_30px_-14px_rgb(60_26_6/0.55)]">
       {note}
