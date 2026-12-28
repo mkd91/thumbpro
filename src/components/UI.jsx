@@ -6,14 +6,14 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-// Pozioma linia z krzyżykami tam, gdzie przecina pionowe linie strony (Backdrop) albo bloku Dawn (`rule-dawn`)
+// Pozioma linia z krzyżykami tam, gdzie przecina pionowe linie strony (Backdrop) albo bloku Slab (`rule-slab`)
 export const Rule = ({ className }) => (
   <span aria-hidden="true" className={cn("rule", className)}><i /><i /></span>
 );
 
-// Blok z pionowym gradientem, od prawie białego do jasnego pomarańczu: nagłówek strony i kontakt.
+// Szary blok z zaokrąglonymi rogami: nagłówek strony i kontakt.
 // Leży pod treścią. Rodzic ma `position: relative`, ale bez własnej warstwy (z-index, transform).
-export const Dawn = ({ className }) => <span aria-hidden="true" className={cn("dawn", className)} />;
+export const Slab = ({ className }) => <span aria-hidden="true" className={cn("slab", className)} />;
 
 export const Section = ({ children, id, rule = true, className }) => (
   <section id={id} className={cn("frame relative py-20 md:py-28", className)}>
@@ -32,7 +32,7 @@ export const Words = ({ text }) =>
   });
 
 export const SectionTitle = ({ children, className }) => (
-  <h2 data-reveal="words" className={cn("title mx-auto mb-10 max-w-[20ch] text-center text-[clamp(2rem,4.2vw,3.25rem)] md:mb-14", className)}>
+  <h2 data-reveal="words" className={cn("title mx-auto mb-9 max-w-[20ch] text-center text-[clamp(1.75rem,3.6vw,2.75rem)] md:mb-12", className)}>
     <Words text={children} />
   </h2>
 );
@@ -44,22 +44,15 @@ export const Roll = ({ children }) => (
   </span>
 );
 
-// Liczba wyświetleń w pomarańczowej pigułce. `live` – większa, z pulsującą kropką:
-// suma kanału, na bieżąco z YouTube. `raised` – na białym tle, gdy leży poza kartą.
-export const ViewsPill = ({ live, raised, className, children }) => (
+// Liczba wyświetleń w pomarańczowej pigułce. `large` – większa, pod wyróżnioną miniaturą w feedzie.
+export const ViewsPill = ({ large, className, children }) => (
   <span
     className={cn(
-      "inline-flex shrink-0 items-center whitespace-nowrap rounded-full font-bold tabular-nums tracking-[-0.01em] text-signal-ink",
-      raised ? "bg-ink-900 shadow-soft" : "bg-signal-soft/[0.16] dark:bg-signal-soft/[0.18]",
-      live ? "h-10 gap-2.5 px-4 text-[15px] md:h-11 md:px-[18px] md:text-[16px]" : "h-8 px-3.5 text-[14px] max-[399px]:px-2.5 max-[399px]:text-[13px]",
+      "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-signal/10 font-semibold tabular-nums tracking-[-0.01em] text-signal-ink dark:bg-signal/[0.16]",
+      large ? "h-10 px-4 text-[15px] md:text-[16px]" : "h-8 px-3 text-[14px] max-[399px]:px-2.5 max-[399px]:text-[13px]",
       className
     )}
   >
-    {live && (
-      <span aria-hidden="true" className="relative h-2 w-2 rounded-full bg-signal">
-        <span className="absolute inset-0 animate-ping rounded-full bg-signal [animation-duration:2.2s]" />
-      </span>
-    )}
     <span>{children}</span>
   </span>
 );

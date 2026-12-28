@@ -40,7 +40,7 @@ const Gallery = ({ items: all, first = 18, swapped = false, slots = 0 }) => {
 
   return (
     <>
-      <ul ref={gridRef} className="gallery grid grid-cols-2 gap-2.5 sm:gap-4 md:gap-5 lg:grid-cols-3">
+      <ul ref={gridRef} className="gallery grid grid-cols-2 gap-2 sm:gap-3 md:gap-4 lg:grid-cols-3">
         {items.map((item, i) => (
           <li
             key={item.id}
@@ -56,27 +56,27 @@ const Gallery = ({ items: all, first = 18, swapped = false, slots = 0 }) => {
                 setOpenIndex(i);
               }}
               aria-label={`${t.portfolio.open}: ${labelFor(item)}`}
-              className="group block w-full overflow-hidden rounded-[12px] bg-ink-800 transition duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[18px] [@media(pointer:fine)]:hover:-translate-y-1.5 [@media(pointer:fine)]:hover:shadow-thumb"
+              className="group block w-full overflow-hidden rounded-[10px] bg-ink-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[14px]"
             >
               <img
                 {...gridImage(item)}
                 sizes="(min-width: 1200px) 365px, (min-width: 1024px) 31vw, 47vw"
                 alt={altFor(item)}
                 loading="lazy"
-                className="aspect-video w-full object-cover"
+                className="aspect-video w-full object-cover transition-transform duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-[1.035]"
               />
             </button>
           </li>
         ))}
         {Array.from({ length: empty }, (_, i) => (
-          <li key={`empty-${i}`} className="grid aspect-video animate-fade place-items-center rounded-[12px] border border-dashed border-paper/25 px-3 text-center text-[13px] text-paper-mute md:rounded-[18px] md:text-[15px]">
+          <li key={`empty-${i}`} className="grid aspect-video animate-fade place-items-center rounded-[10px] border border-dashed border-paper/25 px-3 text-center text-[13px] text-paper-mute md:rounded-[14px] md:text-[15px]">
             Aquí va tu miniatura
           </li>
         ))}
       </ul>
 
       {items.length < all.length && (
-        <div className="mt-10 flex justify-center md:mt-12">
+        <div className="mt-8 flex justify-center md:mt-10">
           <button onClick={() => setExpanded(true)} className="btn-ghost">
             <Roll>{t.portfolio.showAll}</Roll>
           </button>

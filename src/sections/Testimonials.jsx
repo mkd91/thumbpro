@@ -12,16 +12,17 @@ const Testimonials = () => {
   return (
     <Section id="opiniones">
       <div className="container-site">
-        <SectionTitle>{t.testimonials.title}</SectionTitle>
+        <SectionTitle className="max-w-[32ch]">{t.testimonials.title}</SectionTitle>
 
-        <div className="grid gap-4 md:gap-5 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3">
           {t.testimonials.reviews.map((review, i) => {
             const client = clients[i];
             return (
               <figure key={review.name} data-reveal style={{ '--d': `${i * 90}ms` }} className="card flex flex-col p-6 md:p-7">
-                <figcaption>
+                <blockquote className="flex-1 text-[16px] leading-[1.65] text-paper md:text-[17px]">{review.text}</blockquote>
+                <figcaption className="mt-6 border-t border-ink-700 pt-5">
                   <a href={client.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3.5">
-                    <img src={client.image} alt="" loading="lazy" className="h-12 w-12 rounded-full object-cover" />
+                    <img src={client.image} alt="" loading="lazy" className="h-11 w-11 rounded-full object-cover" />
                     <span className="min-w-0">
                       <span className="block font-semibold leading-snug tracking-[-0.01em] transition-colors duration-300 group-hover:text-signal-ink">{review.name}</span>
                       <span className="block text-sm text-paper-dim">
@@ -30,7 +31,6 @@ const Testimonials = () => {
                     </span>
                   </a>
                 </figcaption>
-                <blockquote className="mt-5 text-[16px] leading-[1.65] text-paper/85">{review.text}</blockquote>
               </figure>
             );
           })}

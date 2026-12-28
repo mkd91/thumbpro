@@ -6,6 +6,12 @@ Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una p�
 
 Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.es (Vercel). Los cambios se preparan en otra rama y se unen a `main` cuando están aprobados.
 
+## Estilo
+
+La interfaz no lleva color: la página es blanca, los bloques grandes son grises y el naranja queda para cosas sueltas (la etiqueta del titular, el «+» del logo, las visitas, el botón del plan más elegido). El color lo ponen las miniaturas. Sin degradados de fondo, luces ni brillos.
+
+La web de antes de este cambio está guardada entera en la rama `copia/web-2026-12-27`.
+
 ## Dónde está cada cosa
 
 | Qué | Archivo |
@@ -18,18 +24,19 @@ Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.
 | Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
-| Degradado de la cabecera y del contacto | `--dawn-a` (arriba) y `--dawn-b` (abajo), al principio de `src/index.css` |
+| Color de acento, el naranja | `--signal` y, para textos pequeños, `--signal-ink`; están dos veces (claro y oscuro) al principio de `src/index.css` |
+| Bloques grises de la cabecera y del contacto | `Slab` en `src/components/UI.jsx` y `.slab` en `src/index.css` |
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
 | Antes y después | `src/sections/BeforeAfter.jsx` |
 | Redes sociales del pie y botones de contacto directo | `social`, en `src/data/data.js` |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx`; su tamaño, `--arc-w`, en `src/index.css` |
-| Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js`; la luz naranja de detrás, `.wordmark-glow`, en `src/index.css` |
+| Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js` |
 | Vídeos que se encienden en la feed oscura de la portada | `spotlight`, en `src/data/data.js`; el movimiento, en `src/sections/Feed.jsx` y `.feed` en `src/index.css` |
-| Tarjeta de cada creador en la portada: titular y color de fondo | `headline` y `tint`, en `creators` (`src/data/data.js`); la tarjeta, en `src/sections/Creators.jsx` |
+| Tarjeta de cada creador en la portada: titular | `headline`, en `creators` (`src/data/data.js`); la tarjeta, en `src/sections/Creators.jsx` |
 | Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
 | Animación al entrar en una carpeta y al volver | `::view-transition` en `src/index.css` y el script de `index.html` |
-| Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso`; su fondo, `--field-a` y `--field-b` en `src/index.css` |
-| Luz naranja del plan más elegido | `.plan-popular`, en `src/index.css` |
+| Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso` |
+| Tarjeta oscura del plan más elegido | `.plan-popular`, en `src/index.css` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |

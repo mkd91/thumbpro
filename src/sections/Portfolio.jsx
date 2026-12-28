@@ -28,12 +28,12 @@ const Portfolio = ({ niche, game }) => {
         {isPage ? (
           <h2 className="sr-only">{t.nav.work}</h2>
         ) : (
-          <SectionTitle className="mb-7 max-w-[22ch] md:mb-8">{t.portfolio.title(made[language].replace('+', ''))}</SectionTitle>
+          <SectionTitle className="mb-7 max-w-[24ch] md:mb-9">{t.portfolio.title(made[language].replace('+', ''))}</SectionTitle>
         )}
-        <TopicTabs {...topic} onPick={isPage ? undefined : setPicked} className="mb-7 md:mb-10" />
+        <TopicTabs {...topic} onPick={isPage ? undefined : setPicked} className="mb-6 md:mb-8" />
         <Gallery key={key ?? 'all'} items={items} swapped={picked !== null} slots={topic.niche && !topic.game ? PREVIEW_SLOTS : 0} />
         {all.length > items.length && (
-          <div className="mt-10 flex animate-fade justify-center md:mt-12">
+          <div className="mt-8 flex animate-fade justify-center md:mt-10">
             <a href={pathFor(language, topic.game ? { game: topic.game } : topic)} className="btn-ghost group">
               <Roll>{t.portfolio.showAll}</Roll>
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />

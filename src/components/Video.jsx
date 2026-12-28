@@ -23,7 +23,7 @@ const Video = ({ video, big, half, raised, land, sizes }) => {
   const views = useYouTubeStats().views(video);
   const Tag = video.videoId ? 'a' : 'div'; // sama miniatura, jeśli nie mamy linku do filmu
   const link = video.videoId && { href: `https://www.youtube.com/watch?v=${video.videoId}`, target: '_blank', rel: 'noopener noreferrer' };
-  const radius = big && !half ? 'rounded-[18px] md:rounded-[22px]' : 'rounded-[14px] md:rounded-[18px]';
+  const radius = big && !half ? 'rounded-[14px] md:rounded-[20px]' : 'rounded-[12px] md:rounded-[14px]';
 
   return (
     <Tag
@@ -39,7 +39,7 @@ const Video = ({ video, big, half, raised, land, sizes }) => {
         className={cn(
           "block overflow-hidden bg-ink-800 bg-cover bg-center",
           radius,
-          raised && "shadow-thumb transition-transform duration-500 ease-out [@media(pointer:fine)]:group-hover:-translate-y-1.5"
+          raised && "shadow-thumb"
         )}
       >
         <img
@@ -47,7 +47,7 @@ const Video = ({ video, big, half, raised, land, sizes }) => {
           sizes={sizes}
           alt=""
           loading={land ? undefined : 'lazy'}
-          className={cn("aspect-video w-full object-cover", !raised && "transition-transform duration-700 group-hover:scale-[1.03]")}
+          className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </span>
       {video.title && (

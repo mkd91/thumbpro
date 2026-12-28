@@ -135,7 +135,7 @@ const Folder = ({ creator, compact, lifted = null }) => {
       className={cn("folder block text-center outline-none", open && "relative z-[1]")}
     >
       <span className="relative block h-[23.2em] w-[33em] text-[calc(10px*var(--k))] leading-none [perspective:110em]">
-        <span className="absolute inset-x-[1.6em] -bottom-[2.2em] h-[6em] rounded-full opacity-40 blur-[2.2em]" style={{ background: colors[2] }} />
+        <span className="absolute inset-x-[2em] -bottom-[1.2em] h-[4em] rounded-full bg-night/30 blur-[1.6em] dark:bg-black/60" />
         <svg data-fly="folder-back" viewBox="0 0 330 232" aria-hidden="true" className="absolute inset-0 h-full w-full">
           <defs>
             <linearGradient id={`folder-${id}`} x1="0" y1="0" x2="0" y2="1">
@@ -152,7 +152,7 @@ const Folder = ({ creator, compact, lifted = null }) => {
             key={i}
             data-fly={`sheet-${i}`}
             data-up={lifted === i || undefined}
-            className="folder-sheet absolute left-1/2 top-0 block aspect-video w-[28em] overflow-hidden rounded-[1.3em] bg-ink-800 shadow-[0_0_0_0.16em_rgb(255_255_255/0.92),0_1.2em_2.6em_-1em_rgb(20_8_2/0.5)]"
+            className="folder-sheet absolute left-1/2 top-0 block aspect-video w-[28em] overflow-hidden rounded-[1.3em] bg-ink-800 shadow-[0_0_0_0.16em_rgb(255_255_255/0.92),0_1em_2em_-1em_rgb(18_21_26/0.5)]"
             style={sheetStyle(SHEETS[i], i)}
           >
             <img {...videoImage(video)} sizes="360px" alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -161,7 +161,7 @@ const Folder = ({ creator, compact, lifted = null }) => {
 
         <span data-fly="folder-front" className="folder-front absolute inset-x-0 bottom-0 z-10 block h-[14em] text-left" style={{ color: onGlass }}>
           {/* Cień na miniaturach. Osobno, bo szkło jest przycięte, a cień wypada poza nie */}
-          <span className="absolute inset-x-[0.4em] bottom-0 top-[1.2em] rounded-[2.4em] shadow-[0_-0.7em_2em_-0.7em_rgb(20_8_2/0.5)]" />
+          <span className="absolute inset-x-[0.4em] bottom-0 top-[1.2em] rounded-[2.4em] shadow-[0_-0.6em_1.6em_-0.8em_rgb(18_21_26/0.5)]" />
           <span className="absolute inset-0" style={{ clipPath: FRONT_CLIP, background: `linear-gradient(180deg, ${colors[1]}, ${colors[2]})` }}>
             <span className="folder-ghost absolute" style={{ backgroundImage: `url(${videoPreview(sheets[0])})` }} />
             <span className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${glass[0]}, ${glass[1]})` }} />
@@ -195,7 +195,7 @@ const Folder = ({ creator, compact, lifted = null }) => {
           {!compact && (
             <span
               aria-hidden="true"
-              className="absolute bottom-[1.9em] right-[1.9em] grid h-[4.2em] w-[4.2em] place-items-center rounded-[1.35em] shadow-[0_0.6em_1.4em_-0.6em_rgb(20_8_2/0.6)]"
+              className="absolute bottom-[1.9em] right-[1.9em] grid h-[4.2em] w-[4.2em] place-items-center rounded-[1.35em]"
               style={{ background: onGlass, color: onGlass === '#ffffff' ? colors[2] : '#ffffff' }}
             >
               <ArrowRight strokeWidth={2.4} className="folder-arrow h-[1.9em] w-[1.9em]" />
@@ -205,8 +205,7 @@ const Folder = ({ creator, compact, lifted = null }) => {
 
         {made && !compact && (
           <span data-fly="folder-pill" className="folder-pill absolute -right-[1.2em] top-0 z-20 block">
-            <span className="flex items-center gap-[0.6em] whitespace-nowrap rounded-full bg-ink-900 px-[1.05em] py-[0.72em] text-[1.5em] font-bold tracking-[-0.01em] text-paper shadow-[0_0.9em_1.9em_-0.8em_rgb(60_26_6/0.5)] lg:text-[1.3em]">
-              <span className="h-[0.6em] w-[0.6em] rounded-full bg-signal shadow-[0_0_0_0.3em_rgb(var(--signal)/0.2)]" />
+            <span className="block whitespace-nowrap rounded-full bg-ink-900 px-[1.05em] py-[0.72em] text-[1.5em] font-semibold tracking-[-0.01em] text-paper shadow-[0_0_0_1px_rgb(18_21_26/0.08),0_0.7em_1.5em_-0.8em_rgb(18_21_26/0.5)] lg:text-[1.3em]">
               {t.creators.made(formatWhole(made, language))}
             </span>
           </span>

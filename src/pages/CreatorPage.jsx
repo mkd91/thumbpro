@@ -20,12 +20,12 @@ const lands = (name, style) => ({ 'data-land': name, style: { ...style, viewTran
 // Tył teczki twórcy na całą szerokość strony. W przejściu ze strony głównej (Folder) mała teczka rośnie właśnie do niego.
 const FolderBack = ({ panel: [top, bottom], className }) => (
   <div aria-hidden="true" {...lands('folder-back')} className={cn("absolute [--tab:38px] md:[--tab:46px]", className)}>
-    <span className="absolute left-0 top-0 h-[calc(var(--tab)+1px)] w-[132px] rounded-tl-[28px] md:w-[178px] md:rounded-tl-[44px]" style={{ background: top }} />
+    <span className="absolute left-0 top-0 h-[calc(var(--tab)+1px)] w-[132px] rounded-tl-[20px] md:w-[178px] md:rounded-tl-[28px]" style={{ background: top }} />
     <svg viewBox="0 0 60 40" preserveAspectRatio="none" className="absolute left-[131px] top-0 h-[calc(var(--tab)+1px)] w-[62px] md:left-[177px] md:w-[76px]">
       <path d="M0 0 C34 0 24 40 60 40 H0 Z" fill={top} />
     </svg>
     <span
-      className="absolute inset-x-0 bottom-0 top-[var(--tab)] rounded-[28px] rounded-tl-none md:rounded-[44px] md:rounded-tl-none"
+      className="absolute inset-x-0 bottom-0 top-[var(--tab)] rounded-[20px] rounded-tl-none md:rounded-[28px] md:rounded-tl-none"
       style={{ background: `linear-gradient(180deg, ${top} 40px, ${bottom})` }}
     />
   </div>
@@ -93,15 +93,15 @@ const CreatorPage = ({ creator: id }) => {
                   {...lands('creator-avatar')}
                   src={client.image}
                   alt=""
-                  className="h-[72px] w-[72px] rounded-full object-cover shadow-[0_10px_24px_-10px_rgb(20_8_2/0.6)] md:h-[100px] md:w-[100px] lg:h-[124px] lg:w-[124px]"
+                  className="h-[72px] w-[72px] rounded-full object-cover md:h-[100px] md:w-[100px] lg:h-[124px] lg:w-[124px]"
                 />
               </a>
               <div {...lands('creator-title')} className="min-w-0">
-                <h1 className="poster text-[min(12.4vw,4rem)] md:text-[5.75rem] lg:text-[7.25rem]">
+                <h1 className="display text-[min(8.6vw,2.75rem)] md:text-[4rem] lg:text-[5.25rem]">
                   <span className="sr-only">{t.creators.heading} </span>
                   <span className="inline-block animate-word-in">{client.short}</span>
                 </h1>
-                <p className="mt-1.5 flex animate-fade flex-wrap gap-x-4 text-[15px] font-medium [animation-delay:160ms] md:mt-2 md:text-[17px]">
+                <p className="mt-1.5 flex animate-fade flex-wrap gap-x-4 text-[15px] font-medium [animation-delay:160ms] md:mt-3 md:text-[17px]">
                   {/* Przy dwóch kanałach subskrypcje są w ich nagłówkach */}
                   {groups.length === 1 && <a href={client.url} {...outside} className="transition-opacity duration-300 hover:opacity-70">{subscribers(client)}</a>}
                   {made && <span>{t.creators.made(formatWhole(made, language))}</span>}

@@ -34,11 +34,10 @@ const Wordmark = () => {
   useEffect(() => drawWordmark(ref.current), []);
 
   return (
-    <div aria-hidden="true" className="relative mt-12 aspect-[1/0.655] select-none sm:mt-14 sm:aspect-[1000/153] md:mt-20">
-      <span className="wordmark-glow" />
+    <div aria-hidden="true" className="relative mt-12 aspect-[1/0.565] select-none sm:mt-14 sm:aspect-[1000/123] md:mt-24">
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
       <noscript>
-        <svg viewBox="0 0 1000 154" className="absolute inset-x-0 top-0 w-full fill-paper"><path d={LETTER_SHAPES} /></svg>
+        <svg viewBox="0 0 1000 123" className="absolute inset-x-0 top-0 w-full fill-paper"><path d={LETTER_SHAPES} /></svg>
       </noscript>
     </div>
   );

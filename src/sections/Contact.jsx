@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays, MessageCircle } from 'lucide-react';
-import { Dawn, Roll, Rule, Section, SectionTitle, cn } from '../components/UI';
+import { Slab, Roll, Rule, Section, SectionTitle, cn } from '../components/UI';
 import CallFields from '../components/CallFields';
 import Choice from '../components/Choice';
 import MessageBox from '../components/MessageBox';
@@ -24,7 +24,7 @@ const Field = ({ label, optional, children }) => (
 );
 
 const inputClass =
-  "w-full rounded-[14px] border border-transparent bg-ink-800 px-4 py-3.5 text-paper outline-none transition duration-300 placeholder:text-paper-mute focus-within:border-signal/60 focus-within:bg-ink-900 focus-within:shadow-[0_0_0_4px_rgb(var(--signal)/0.12)]";
+  "w-full rounded-[12px] border border-transparent bg-ink-800 px-4 py-3 text-paper outline-none transition-colors duration-200 placeholder:text-paper-mute focus-within:border-paper focus-within:bg-ink-900";
 
 const EMPTY = { name: '', email: '', channel: '', plan: '', message: '', trap: '', call: { days: [], slots: [], topic: '' } };
 const MODES = ['message', 'call'];
@@ -92,18 +92,18 @@ const Contact = () => {
 
   return (
     <Section id="contacto" rule={false}>
-      <Dawn className="top-0" />
-      <Rule className="rule-dawn top-10 md:top-12" />
-      <Rule className="rule-dawn bottom-[calc(2.5rem+var(--m))] top-auto md:bottom-[calc(3rem+var(--m))]" />
+      <Slab className="top-0" />
+      <Rule className="rule-slab top-10 md:top-12" />
+      <Rule className="rule-slab bottom-[calc(2.5rem+var(--m))] top-auto md:bottom-[calc(3rem+var(--m))]" />
       <span id="llamada" aria-hidden="true" className="absolute top-0" />
       <div className="container-site">
         <SectionTitle>{c.title}</SectionTitle>
 
         <div data-reveal style={{ '--d': '80ms' }} className="card mx-auto max-w-[640px] p-4 sm:p-6 md:p-8">
-          <div role="tablist" className="relative mb-6 grid grid-cols-2 rounded-full bg-ink-800 p-1 md:mb-7">
+          <div role="tablist" className="relative mb-6 grid grid-cols-2 rounded-[14px] bg-ink-800 p-1 md:mb-7">
             <span
               aria-hidden="true"
-              className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink-900 shadow-soft transition-transform duration-500 ease-out dark:bg-ink-700", isCall && "translate-x-full")}
+              className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-[10px] bg-ink-900 shadow-soft transition-transform duration-500 ease-out dark:bg-ink-700", isCall && "translate-x-full")}
             />
             {MODES.map((key) => (
               <button
@@ -115,7 +115,7 @@ const Contact = () => {
                 aria-controls="contact-panel"
                 onClick={() => onTab(key)}
                 className={cn(
-                  "relative h-11 whitespace-nowrap rounded-full px-2 text-sm font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal sm:text-[15px]",
+                  "relative h-11 whitespace-nowrap rounded-[10px] px-2 text-sm font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal sm:text-[15px]",
                   mode === key ? "text-paper" : "text-paper-dim hover:text-paper"
                 )}
               >
@@ -230,8 +230,8 @@ const Contact = () => {
                   <p
                     role="status"
                     className={cn(
-                      "rounded-[14px] px-4 py-3 text-center text-sm font-medium",
-                      status === 'success' ? "bg-signal-soft/[0.16] text-paper" : "border border-signal/60 text-paper"
+                      "rounded-[12px] px-4 py-3 text-center text-sm font-medium text-paper",
+                      status === 'success' ? "bg-ink-800" : "border border-signal"
                     )}
                   >
                     {feedback}

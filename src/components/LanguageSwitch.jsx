@@ -41,9 +41,9 @@ const LanguageSwitch = ({ inline = false }) => {
           setLanguage(lang.code);
         }}
         className={cn(
-          "rounded-full text-[14px] font-medium transition-colors duration-200",
-          inline ? "px-3 py-2" : "rounded-xl px-3 py-2.5",
-          active ? "bg-signal-soft/[0.16] text-signal-ink" : "text-paper-dim hover:bg-paper/[0.05] hover:text-paper"
+          "rounded-[10px] px-3 text-[14px] font-medium transition-colors duration-200",
+          inline ? "py-2" : "py-2.5",
+          active ? "bg-ink-800 text-paper" : "text-paper-dim hover:bg-ink-800 hover:text-paper"
         )}
       >
         {inline ? lang.label : lang.name}
@@ -61,14 +61,14 @@ const LanguageSwitch = ({ inline = false }) => {
         onClick={() => setOpen(!open)}
         aria-label={t.nav.langName}
         aria-expanded={open}
-        className="flex h-9 items-center gap-1 rounded-full pl-3 pr-2 text-[14px] font-medium uppercase text-paper-dim transition-colors duration-300 hover:bg-paper/[0.06] hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+        className="flex h-9 items-center gap-1 rounded-[10px] pl-3 pr-2 text-[14px] font-medium uppercase text-paper-dim transition-colors duration-300 hover:bg-ink-800 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
       >
         {language}
         <ChevronDown size={15} className={cn("transition-transform duration-300", open && "rotate-180")} />
       </button>
       <div
         className={cn(
-          "absolute right-0 top-full mt-6 flex w-36 origin-top-right flex-col rounded-[20px] bg-ink-900 p-1.5 shadow-card transition duration-200 ease-out",
+          "absolute right-0 top-full mt-6 flex w-36 origin-top-right flex-col rounded-[16px] bg-ink-900 p-1.5 shadow-float transition duration-200 ease-out",
           open ? "opacity-100" : "invisible -translate-y-1 scale-95 opacity-0"
         )}
       >

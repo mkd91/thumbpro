@@ -25,14 +25,14 @@ const Case = ({ creator, flip }) => {
   const headline = creator.headline[language](views(top[0]), formatSubscribers(live.subscribers(creator.client), language));
 
   return (
-    <li className="case card grid overflow-hidden rounded-[26px] md:rounded-[32px] lg:grid-cols-2" style={{ '--tint': creator.tint }}>
+    <li className="case card grid overflow-hidden md:rounded-[24px] lg:grid-cols-2">
       {/* Miejsce nad teczką jest na wachlarz, który z niej wyjeżdża */}
-      <div className={cn("case-field flex justify-center pb-12 pt-[104px] [--k:0.86] max-[359px]:[--k:0.74] sm:[--k:1.1] lg:pb-14 lg:pt-28 lg:[--k:1.04] xl:[--k:1.18]", flip && "lg:order-last")}>
+      <div className={cn("flex justify-center bg-ink-800 pb-12 pt-[104px] [--k:0.86] max-[359px]:[--k:0.74] sm:[--k:1.1] lg:pb-14 lg:pt-28 lg:[--k:1.04] xl:[--k:1.18]", flip && "lg:order-last")}>
         <Folder creator={creator} lifted={lifted} />
       </div>
 
       <div className="flex min-w-0 flex-col justify-center px-6 pb-7 pt-8 md:px-10 md:pb-10 md:pt-10 lg:px-11 xl:px-14">
-        <h3 data-reveal className="title max-w-[17ch] text-[clamp(1.6rem,2.9vw,2.375rem)] !leading-[1.08]">{headline}</h3>
+        <h3 data-reveal className="title max-w-[18ch] text-[clamp(1.5rem,2.5vw,2rem)]">{headline}</h3>
 
         <ul onPointerLeave={() => setLifted(null)} className="-mx-3 mt-5 md:mt-7">
           {top.map((video, i) => (
@@ -44,11 +44,11 @@ const Case = ({ creator, flip }) => {
                 onPointerEnter={(e) => e.pointerType === 'mouse' && setLifted(sheets.indexOf(video))}
                 onFocus={(e) => e.target.matches(':focus-visible') && setLifted(sheets.indexOf(video))}
                 onBlur={() => setLifted(null)}
-                className="flex items-center gap-3.5 rounded-2xl px-3 py-2.5 transition-colors duration-300 hover:bg-paper/[0.045] focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal md:gap-4"
+                className="flex items-center gap-3.5 rounded-[12px] px-3 py-2.5 transition-colors duration-200 hover:bg-ink-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal md:gap-4"
               >
-                <img src={videoPreview(video)} alt="" loading="lazy" className="aspect-video w-[76px] shrink-0 rounded-[9px] object-cover md:w-[88px]" />
+                <img src={videoPreview(video)} alt="" loading="lazy" className="aspect-video w-[76px] shrink-0 rounded-[8px] object-cover md:w-[88px]" />
                 <span className="line-clamp-2 min-w-0 flex-1 text-[14px] font-medium leading-snug md:text-[15px]">{video.title}</span>
-                <span className="shrink-0 text-[17px] font-bold tabular-nums tracking-[-0.025em] text-signal-ink md:text-[19px]">{formatViews(live.views(video), language)}</span>
+                <span className="shrink-0 text-[16px] font-semibold tabular-nums tracking-[-0.02em] text-signal-ink md:text-[17px]">{formatViews(live.views(video), language)}</span>
               </a>
             </li>
           ))}
@@ -72,8 +72,8 @@ const Creators = () => {
   return (
     <Section id="casos">
       <div className="container-site">
-        <SectionTitle className="max-w-[22ch]">{t.creators.title}</SectionTitle>
-        <ul className="grid gap-4 md:gap-6">
+        <SectionTitle>{t.creators.title}</SectionTitle>
+        <ul className="grid gap-4 md:gap-5">
           {creators.map((creator, i) => <Case key={creator.id} creator={creator} flip={i % 2 === 1} />)}
         </ul>
       </div>

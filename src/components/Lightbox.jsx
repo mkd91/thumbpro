@@ -111,7 +111,7 @@ const Slide = ({ v, item, alt, size, current, near, hd, shown, slides }) => {
           )}
         />
       )}
-      <div data-frame className="relative h-full w-full overflow-hidden rounded-[16px] bg-ink md:rounded-[24px]">
+      <div data-frame className="relative h-full w-full overflow-hidden rounded-[14px] bg-ink md:rounded-[20px]">
         <div data-image className="h-full w-full will-change-[opacity]">
           {/* Najpierw obrazek z siatki (już wczytany), na nim duży AVIF; starsze przeglądarki dostają WebP 960 px */}
           <img {...gridImage(item)} sizes="(min-width: 1024px) 365px, 47vw" alt={current ? alt : ''} draggable={false} className="h-full w-full object-cover" />
@@ -486,13 +486,13 @@ const Lightbox = ({ items, startIndex, getThumb, altFor, labelFor, onReach, onCl
       <button
         onClick={dismiss}
         aria-label={t.portfolio.close}
-        className={cn(round, 'absolute right-4 top-4 h-12 w-12 bg-ink-900 shadow-soft transition-[opacity,color] md:right-6 md:top-6', appear)}
+        className={cn(round, 'absolute right-4 top-4 h-12 w-12 bg-ink-900 shadow-float transition-[opacity,color] md:right-6 md:top-6', appear)}
       >
         <X size={22} />
       </button>
 
       <div className={cn('pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center transition-[opacity,transform] ease-out md:bottom-8', appear, !shown && 'translate-y-3')}>
-        <div className="pointer-events-auto flex items-center rounded-full bg-ink-900 p-1.5 shadow-card">
+        <div className="pointer-events-auto flex items-center rounded-full bg-ink-900 p-1.5 shadow-float">
           <button onClick={() => move(-1)} aria-label={t.portfolio.prev} className={cn(round, 'h-11 w-11 hover:bg-ink-800')}>
             <Previous size={21} />
           </button>

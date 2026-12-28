@@ -79,8 +79,7 @@ const Navbar = () => {
     <header style={{ viewTransitionName: 'nav' }} className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
       <nav
         className={cn(
-          "pointer-events-auto mx-auto max-w-[1080px] overflow-hidden bg-ink-900 shadow-card transition-[border-radius] duration-300 lg:overflow-visible",
-          isOpen ? "rounded-[28px]" : "rounded-[32px]"
+          "pointer-events-auto mx-auto max-w-[1080px] overflow-hidden rounded-[16px] bg-ink-900 shadow-float md:rounded-[18px] lg:overflow-visible"
         )}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 md:h-16 md:pl-6 md:pr-2.5">
@@ -89,7 +88,7 @@ const Navbar = () => {
           </a>
 
           <ul ref={listRef} onPointerLeave={() => setHovered(null)} className="relative hidden items-center lg:flex">
-            <li ref={markRef} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-full bg-signal-soft/[0.16] opacity-0 transition-all duration-500 ease-out" />
+            <li ref={markRef} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-[10px] bg-ink-800 opacity-0 transition-all duration-500 ease-out" />
             {links.map(({ id, href, label }) => (
               <li key={id}>
                 <a
@@ -98,7 +97,7 @@ const Navbar = () => {
                   aria-current={simulator && id === TOOL ? 'page' : undefined}
                   onPointerEnter={() => setHovered(id)}
                   className={cn(
-                    "relative flex h-9 items-center rounded-full px-3.5 text-[14px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal xl:px-4",
+                    "relative flex h-9 items-center rounded-[10px] px-3.5 text-[14px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal xl:px-4",
                     target === id ? "text-paper" : "text-paper-dim"
                   )}
                 >
@@ -114,18 +113,18 @@ const Navbar = () => {
               onClick={toggleTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="mr-2 grid h-9 w-9 place-items-center rounded-full text-paper-dim transition-colors duration-300 hover:bg-paper/[0.06] hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+              className="mr-2 grid h-9 w-9 place-items-center rounded-[10px] text-paper-dim transition-colors duration-300 hover:bg-ink-800 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
             >
               <ThemeIcon size={17} />
             </button>
-            <a href={sectionHref('contacto')} className="btn-primary h-11 rounded-[14px] px-5 text-[15px]">
+            <a href={sectionHref('contacto')} className="btn-primary h-11 rounded-[11px] px-5 text-[15px]">
               <Roll>{t.nav.contact}</Roll>
             </a>
           </div>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="grid h-10 w-10 place-items-center rounded-full bg-paper/[0.06] text-paper md:h-11 md:w-11 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-[10px] bg-ink-800 text-paper md:h-11 md:w-11 lg:hidden"
             aria-label="Menu"
             aria-expanded={isOpen}
           >
@@ -139,7 +138,7 @@ const Navbar = () => {
             <ul className="px-3 pt-2">
               {links.map(({ id, href, label }) => (
                 <li key={id}>
-                  <a href={href} onClick={close} className="title block rounded-2xl px-3 py-2.5 text-[26px] active:bg-signal/10">
+                  <a href={href} onClick={close} className="title block rounded-[12px] px-3 py-2.5 text-[24px] active:bg-ink-800">
                     {label}
                   </a>
                 </li>

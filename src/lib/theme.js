@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 // Motyw strony: "light" (domyślny) albo "dark". Początkowy ustawia skrypt w index.html,
 // zanim React się wczyta – dzięki temu nie ma mignięcia złych kolorów.
-const THEME_COLOR = { dark: '#0d0c0b', light: '#fff9f5' };
+const THEME_COLOR = { dark: '#0b0d10', light: '#ffffff' };
 
 export const getTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 

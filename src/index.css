@@ -10,67 +10,49 @@
 [data-theme="light"] {
   --ink: 255 255 255;
   --ink-900: 255 255 255;
-  --ink-800: 249 243 239;
-  --ink-700: 235 226 219;
-  --paper: 24 18 14;
-  --paper-dim: 96 87 80;
-  --paper-mute: 116 106 98;
+  --ink-800: 243 244 246;
+  --ink-700: 226 229 234;
+  --paper: 18 21 26;
+  --paper-dim: 91 99 110;
+  --paper-mute: 101 109 120;
   --signal: 255 92 31;
-  --signal-ink: 244 84 0;             /* pomarańcz liczb i małych napisów */
-  --signal-soft: 255 128 48;          /* jasne tło pigułek (używane z przezroczystością) */
+  --signal-ink: 202 57 8;            /* ten sam pomarańcz w małych napisach i liczbach: ciemniejszy, żeby dało się czytać */
 
-  /* Tło: bardzo jasny pomarańcz z siatką linii, a na górze strony gradient (Dawn w UI.jsx) od `a` do `b` */
-  --page: #fff9f5;
-  --dawn-a: #fff4ec;
-  --dawn-b: #ffd3b2;
-  --field-a: #fff5ed;             /* pole pod teczką twórcy: od środka do brzegów */
-  --field-b: #ffe6d5;
-  --panel: 18 16 15;
-  --guide: 90 44 16 / 0.12;
-  --cross: 60 28 10 / 0.5;
+  /* Kolor mają tylko miniatury. Strona jest biała, szare są duże płaszczyzny (--ink-800), a pomarańczowe pojedyncze rzeczy. */
+  --page: #ffffff;
+  --panel: 15 18 22;
+  --guide: 18 21 26 / 0.09;
+  --cross: 18 21 26 / 0.38;
 
-  --ghost-a: 255 255 255;
-  --ghost-b: 247 240 235;
-  --ghost-shine: 0.9;
-  --ghost-line: 96 48 20 / 0.1;
-
-  --ring: 0 0 0 1px rgb(96 48 20 / 0.06);
-  --shadow-soft: var(--ring), 0 1px 2px rgb(96 48 20 / 0.05), 0 6px 18px -8px rgb(96 48 20 / 0.12);
-  --shadow-card: var(--ring), 0 1px 2px rgb(96 48 20 / 0.04), 0 24px 48px -28px rgb(120 56 18 / 0.28);
-  --shadow-thumb: 0 2px 6px rgb(60 26 6 / 0.08), 0 28px 56px -22px rgb(60 26 6 / 0.36);
+  --ring: 0 0 0 1px rgb(18 21 26 / 0.09);
+  --shadow-soft: var(--ring);
+  --shadow-card: var(--ring), 0 1px 2px rgb(18 21 26 / 0.04);
+  --shadow-float: var(--ring), 0 10px 30px -16px rgb(18 21 26 / 0.28); /* to, co leży nad stroną: menu, listy */
+  --shadow-thumb: 0 18px 36px -22px rgb(18 21 26 / 0.45);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --ink: 13 12 11;
-  --ink-900: 23 20 18;
-  --ink-800: 34 30 27;
-  --ink-700: 50 44 40;
-  --paper: 245 240 235;
-  --paper-dim: 175 165 157;
-  --paper-mute: 138 128 120;
+  --ink: 11 13 16;
+  --ink-900: 20 23 28;
+  --ink-800: 28 32 38;
+  --ink-700: 44 49 57;
+  --paper: 240 242 245;
+  --paper-dim: 162 170 181;
+  --paper-mute: 134 142 154;
   --signal: 255 106 43;
-  --signal-ink: 255 138 58;
-  --signal-soft: 255 128 48;
+  --signal-ink: 255 134 77;
 
-  --page: #0d0c0b;
-  --dawn-a: #17110e;
-  --dawn-b: #58290f;
-  --field-a: #2c1c13;
-  --field-b: #191310;
-  --panel: 23 20 18;
-  --guide: 255 236 224 / 0.1;
-  --cross: 255 236 224 / 0.5;
+  --page: #0b0d10;
+  --panel: 20 23 28;
+  --guide: 232 238 247 / 0.09;
+  --cross: 232 238 247 / 0.4;
 
-  --ghost-a: 48 42 38;
-  --ghost-b: 35 31 28;
-  --ghost-shine: 0.1;
-  --ghost-line: 255 230 214 / 0.1;
-
-  --ring: 0 0 0 1px rgb(255 230 214 / 0.07);
-  --shadow-soft: var(--ring), 0 6px 18px -8px rgb(0 0 0 / 0.5);
-  --shadow-card: var(--ring), 0 24px 48px -28px rgb(0 0 0 / 0.8);
-  --shadow-thumb: 0 2px 6px rgb(0 0 0 / 0.3), 0 28px 56px -22px rgb(0 0 0 / 0.85);
+  --ring: 0 0 0 1px rgb(232 238 247 / 0.1);
+  --shadow-soft: var(--ring);
+  --shadow-card: var(--ring);
+  --shadow-float: var(--ring), 0 14px 34px -16px rgb(0 0 0 / 0.8);
+  --shadow-thumb: 0 18px 36px -20px rgb(0 0 0 / 0.9);
   color-scheme: dark;
 }
 
@@ -219,17 +201,22 @@ body {
 }
 
 @layer components {
-  /* Nagłówki sekcji: spokojne, normalna szerokość */
-  .title {
-    @apply font-bold tracking-[-0.036em] leading-[1.06];
-    word-spacing: 0.06em;
+  /* Nagłówki mają szerokość liter z logo (112%), a zwykły tekst normalną */
+  .title,
+  .display {
+    font-weight: 620;
+    font-variation-settings: "wdth" 112;
     text-wrap: balance;
   }
-
-  /* Wąski, najgrubszy krój – jak napisy na miniaturach. Tylko nagłówek strony i stopka. */
-  .poster {
-    font-variation-settings: "wdth" 62;
-    @apply font-black uppercase tracking-[-0.012em] leading-[0.86];
+  .title {
+    @apply tracking-[-0.045em] leading-[1.08];
+  }
+  /* Nagłówek całej strony. Polski ma ogonki i przecinek, które wchodziłyby na wyróżnione słowo. */
+  .display {
+    @apply tracking-[-0.052em] leading-none;
+  }
+  html[lang="pl"] .display {
+    @apply leading-[1.1];
   }
 
   .container-site {
@@ -237,43 +224,26 @@ body {
   }
 
   .card {
-    @apply rounded-[26px] bg-ink-900 shadow-card;
+    @apply rounded-[18px] bg-ink-900 shadow-card md:rounded-[20px];
   }
 
-  /* Przyciski: miękki prostokąt, gradient, światło od góry i kolorowy cień */
+  /* Przyciski: jednolity kolor, bez gradientów i kolorowych cieni */
   .btn {
-    @apply inline-flex h-[50px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[16px] px-7 text-[16px] font-semibold tracking-[-0.01em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), filter 0.35s var(--ease);
+    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-[12px] px-6 text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60;
   }
-  /* Pomarańczowy lakier: gradient i światło od góry. Też na małych elementach (wybrana gra, dzień rozmowy). */
-  .gloss {
-    @apply text-white;
-    background: linear-gradient(180deg, #ff8442 0%, #fb5f1c 52%, #ec4204 100%);
-    text-shadow: 0 1px 1px rgb(130 34 0 / 0.28);
-    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), inset 0 2px 5px rgb(255 214 184 / 0.45), 0 1px 2px rgb(150 40 0 / 0.3), 0 6px 14px -7px rgb(243 74 8 / 0.5);
+  /* Zaznaczone: wybrana nisza, dzień rozmowy, numer kroku */
+  .solid {
+    @apply bg-paper text-ink-900;
   }
   .btn-primary {
-    @apply btn gloss hover:-translate-y-0.5 active:translate-y-0 active:brightness-95;
-    box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.45),
-      inset 0 3px 7px rgb(255 214 184 / 0.5),
-      0 1px 2px rgb(150 40 0 / 0.3),
-      0 10px 22px -8px rgb(243 74 8 / 0.5);
+    @apply btn solid hover:bg-signal hover:text-night;
   }
-  .btn-primary:hover {
-    box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.5),
-      inset 0 4px 10px rgb(255 214 184 / 0.6),
-      0 1px 2px rgb(150 40 0 / 0.3),
-      0 18px 32px -10px rgb(243 74 8 / 0.62);
+  /* Jedyny pomarańczowy przycisk: przy najczęściej wybieranym planie */
+  .btn-accent {
+    @apply btn bg-signal text-night hover:bg-[#ff7a47];
   }
   .btn-ghost {
-    @apply btn text-paper hover:-translate-y-0.5 active:translate-y-0;
-    background: linear-gradient(180deg, rgb(var(--ghost-a)), rgb(var(--ghost-b)));
-    box-shadow: inset 0 1px 1px rgb(255 255 255 / var(--ghost-shine)), 0 0 0 1px rgb(var(--ghost-line)), 0 1px 2px rgb(96 48 20 / 0.08), 0 8px 18px -10px rgb(96 48 20 / 0.22);
-  }
-  .btn-ghost:hover {
-    box-shadow: inset 0 1px 1px rgb(255 255 255 / var(--ghost-shine)), 0 0 0 1px rgb(var(--ghost-line)), 0 1px 2px rgb(96 48 20 / 0.08), 0 16px 26px -14px rgb(96 48 20 / 0.34);
+    @apply btn bg-ink-900 text-paper shadow-soft hover:bg-ink-800;
   }
 
   /* Po najechaniu napis wyjeżdża w górę, a z dołu wjeżdża ten sam (komponent Roll) */
@@ -292,42 +262,33 @@ body {
     inset: 100% 0 auto;
   }
   @media (hover: hover) {
-    .btn:hover .roll > span,
-    .btn:hover .roll::after,
-    .btn-primary:hover .roll > span,
-    .btn-primary:hover .roll::after,
-    .btn-ghost:hover .roll > span,
-    .btn-ghost:hover .roll::after {
+    :is(.btn-primary, .btn-accent, .btn-ghost):hover .roll > span,
+    :is(.btn-primary, .btn-accent, .btn-ghost):hover .roll::after {
       transform: translateY(-100%);
     }
   }
 }
 
-/* Polski nagłówek ma ogonki, kreski i przecinek – potrzebuje większej interlinii */
-html[lang="pl"] #top .poster {
-  line-height: 1;
-}
-
 /* --- TŁO STRONY --- */
 :root {
   --edge: max(9px, calc(50% - 632px));   /* pionowe linie strony: tuż za brzegami treści */
-  --m: 8px;                              /* bloki (gradient, feed, stopka): odstęp od brzegu ekranu, róg i ich własne linie */
-  --round: 28px;
+  --m: 8px;                              /* bloki (nagłówek, feed, kontakt, stopka): odstęp od brzegu ekranu, róg i ich własne linie */
+  --round: 20px;
   --cell: max(16px, calc(50% - 632px));
   --arc-w: clamp(270px, 27vw, 560px);    /* szerokość miniatury na łuku w Hero */
 }
 @media (min-width: 768px) {
   :root {
     --m: 14px;
-    --round: 44px;
+    --round: 28px;
     --cell: max(30px, calc(50% - 632px));
   }
 }
 @layer components {
   .guides::before,
   .guides::after,
-  .dawn::before,
-  .dawn::after {
+  .slab::before,
+  .slab::after {
     content: '';
     position: absolute;
     inset-block: 0;
@@ -363,18 +324,18 @@ html[lang="pl"] #top .poster {
     display: none;
   }
 
-  /* Blok z gradientem (Dawn) i linie w nim */
-  .dawn {
+  /* Szary blok (Slab) i linie w nim */
+  .slab {
     position: absolute;
     inset: var(--m);
     z-index: -6;
     border-radius: var(--round);
-    background: linear-gradient(180deg, var(--dawn-a), var(--dawn-b));
+    background: rgb(var(--ink-800));
     pointer-events: none;
   }
-  .dawn::before { left: var(--cell); }
-  .dawn::after { right: var(--cell); }
-  .dawn-hero {
+  .slab::before { left: var(--cell); }
+  .slab::after { right: var(--cell); }
+  .slab-hero {
     bottom: calc(var(--arc-w) * 0.42);
   }
   /* Brzegi łuku miniatur. Maska na samym łuku kazałaby liczyć ją od nowa w każdej klatce, a ta warstwa rysuje się raz. */
@@ -388,7 +349,7 @@ html[lang="pl"] #top .poster {
     mask-image: linear-gradient(to right, #000, transparent 7%, transparent 93%, #000);
     pointer-events: none;
   }
-  .rule-dawn {
+  .rule-slab {
     --x: var(--cell);
     inset-inline: var(--m);
     background: rgb(var(--guide));
@@ -462,20 +423,6 @@ html[lang='pl'] .feed {
 @media (min-width: 768px) {
   .feed-veil { background: linear-gradient(to top, rgb(var(--panel)) 60px, transparent 340px); }
 }
-/* Ciepłe światło za powiększoną miniaturą */
-.feed-glow {
-  left: calc(50% - var(--w) * 0.8);
-  top: calc(var(--top) - var(--w) * 0.14);
-  width: calc(var(--w) * 1.6);
-  height: calc(var(--w) * 0.84);
-  background: radial-gradient(closest-side, rgb(255 92 31 / 0.42), rgb(255 92 31 / 0.16) 55%, transparent);
-  opacity: 0;
-  transition: opacity 1.1s ease 0.15s;
-  pointer-events: none;
-}
-.feed[data-lit] .feed-glow {
-  opacity: 1;
-}
 .feed-spot {
   position: absolute;
   left: calc(50% - var(--w) / 2);
@@ -526,12 +473,6 @@ html[lang='pl'] .feed {
 }
 @keyframes feed-bar {
   from { transform: scaleX(0); }
-}
-
-/* Pole pod teczką na stronie głównej: tło strony z odrobiną koloru twórcy (--tint) */
-.case-field {
-  background: radial-gradient(70% 62% at 50% 44%, var(--field-a), var(--field-b));
-  background: radial-gradient(75% 66% at 50% 44%, color-mix(in srgb, var(--tint) 8%, var(--page)), color-mix(in srgb, var(--tint) 25%, var(--page)));
 }
 
 /* --- TECZKA TWÓRCY --- (components/Folder.jsx)
@@ -634,40 +575,15 @@ html[lang='pl'] .feed {
   transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.86s;
 }
 
-/* Światło za pomarańczowym plusem w stopce (lib/wordmark.js) */
-.wordmark-glow {
-  position: absolute;
-  left: 95.15%;
-  top: 50%;
-  width: 66%;
-  aspect-ratio: 1.6;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgb(255 92 31 / 0.34), rgb(255 92 31 / 0.17) 34%, rgb(255 92 31 / 0.06) 66%, transparent);
-  pointer-events: none; /* światło sięga nad linki stopki */
-}
-@media (max-width: 639px) {
-  .wordmark-glow {
-    left: 89%;
-    top: 75%;
-    width: 150%;
-  }
-}
-
-/* Najczęściej wybierany plan: ciemna karta, a od dołu pomarańczowe światło, które wychodzi też pod nią */
+/* Najczęściej wybierany plan: ciemna karta, a na ciemnej stronie jaśniejsza od pozostałych */
 .plan-popular {
-  background:
-    radial-gradient(135% 70% at 50% 107%, rgb(255 104 36 / 0.7), rgb(255 104 36 / 0.34) 40%, rgb(255 104 36 / 0.1) 72%, transparent),
-    linear-gradient(180deg, #211d1a, #15110f);
-  box-shadow: 0 34px 64px -26px rgb(255 92 31 / 0.6);
+  background: rgb(var(--panel));
 }
 html[data-theme="dark"] .plan-popular {
-  box-shadow: var(--ring), 0 34px 70px -30px rgb(255 92 31 / 0.5);
+  background: rgb(var(--ink-700));
 }
 
 /* --- KROKI --- (sections/Workflow.jsx) małe sceny z jednej miniatury */
-.scene {
-  background: radial-gradient(75% 80% at 50% 45%, var(--field-a), var(--field-b));
-}
 .brief { transform: rotate(-2deg); }
 .brief-shot { transform: rotate(calc((var(--i) - 1) * 4deg)); }
 .layers {
@@ -679,11 +595,11 @@ html[data-theme="dark"] .plan-popular {
   position: absolute;
   inset: 0;
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.12);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.95);
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: 0 0 0 1px rgb(18 21 26 / 0.16);
   transform: translateZ(calc(var(--i) * var(--gap)));
 }
-.layer-base { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), -26px 34px 50px -12px rgb(60 26 6 / 0.42); }
+.layer-base { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), -22px 28px 40px -14px rgb(18 21 26 / 0.4); }
 .review { transform: translateY(12px) rotate(1.5deg); }
 /* Wersja sprzed poprawki, na wierzchu gotowej: znika, gdy poprawka jest zrobiona */
 .review-draft {
@@ -693,7 +609,7 @@ html[data-theme="dark"] .plan-popular {
 /* --- WJAZD ELEMENTÓW PRZY PRZEWIJANIU --- (klasy dodaje initReveal w lib/motion.js) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px); /* nie translate3d: każdy czekający element miałby własną warstwę na karcie graficznej */
+  transform: translateY(12px); /* nie translate3d: każdy czekający element miałby własną warstwę na karcie graficznej */
 }
 .reveal.in {
   opacity: 1;
@@ -742,23 +658,20 @@ html[data-theme="dark"] .plan-popular {
   opacity: 1;
 }
 
-/* Nagłówki wchodzą słowo po słowie: z rozmycia do ostrości */
+/* Nagłówki wchodzą słowo po słowie */
 .word {
   display: inline-block;
 }
 .reveal-words .word {
   opacity: 0;
-  filter: blur(8px);
-  transform: translateY(0.4em);
+  transform: translateY(0.35em);
 }
 .reveal-words.in .word {
   opacity: 1;
-  filter: none;
   transform: none;
   transition:
-    opacity 0.7s var(--ease) calc(var(--d, 0ms) + var(--i) * 65ms),
-    filter 0.7s var(--ease) calc(var(--d, 0ms) + var(--i) * 65ms),
-    transform 0.8s var(--ease) calc(var(--d, 0ms) + var(--i) * 65ms);
+    opacity 0.5s var(--ease) calc(var(--d, 0ms) + var(--i) * 35ms),
+    transform 0.7s var(--ease) calc(var(--d, 0ms) + var(--i) * 35ms);
 }
 
 /* Miniatury na zakrzywionym ekranie (komponent ArcStrip): jadą po wewnętrznej stronie walca */

@@ -119,7 +119,7 @@ const Feed = () => {
   }, [active, value, reduced]);
 
   const slots = SLOTS[cols];
-  // Miniatury idą na zmianę z każdej niszy (homeWall). Od dziewiątej, bo pierwsze widać już w portfolio.
+  // Od dziewiątej, bo pierwsze widać już w nagłówku i w portfolio
   const cards = Array.from({ length: cols * ROWS }, (_, i) => feedPool[(i + 9) % feedPool.length]);
   const running = visible && !held && !chosen && !reduced;
 
@@ -132,10 +132,9 @@ const Feed = () => {
             return <FeedCard key={i} src={src} slot={spot >= 0} slotRef={(el) => spot >= 0 && (slotRefs.current[spot] = el)} />;
           })}
         </div>
-        <span aria-hidden="true" className="feed-glow absolute" />
         <span aria-hidden="true" className="feed-veil pointer-events-none absolute inset-0" />
 
-        <h2 data-reveal="words" className="title relative z-[4] mx-auto max-w-[24ch] px-3 pt-[52px] text-center text-[min(7vw,2.25rem)] md:max-w-[36ch] md:px-5 md:pt-[72px] md:text-[clamp(2rem,3.5vw,2.875rem)]">
+        <h2 data-reveal="words" className="title relative z-[4] mx-auto max-w-[24ch] px-3 pt-[52px] text-center text-[min(6.2vw,2.25rem)] md:max-w-[34ch] md:px-5 md:pt-[72px] md:text-[clamp(1.75rem,3.1vw,2.5rem)]">
           <Words text={t.feed.title} />
         </h2>
 
@@ -160,7 +159,7 @@ const Feed = () => {
               }}
               onPointerEnter={(e) => e.pointerType === 'mouse' && on && setHeld(true)}
               onPointerLeave={() => setHeld(false)}
-              className="feed-spot block aspect-video overflow-hidden rounded-[16px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[24px]"
+              className="feed-spot block aspect-video overflow-hidden rounded-[12px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:rounded-[18px]"
             >
               <img {...videoImage(video)} sizes="(min-width: 1600px) 1160px, (min-width: 768px) 940px, 92vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </a>
@@ -176,7 +175,7 @@ const Feed = () => {
                   <span className="line-clamp-2 text-[14px] font-semibold text-paper md:line-clamp-1 md:text-lg">{video.title}</span>
                   <span className="mt-0.5 hidden truncate text-[15px] text-paper-dim md:block">{video.channel}</span>
                 </p>
-                <ViewsPill live>
+                <ViewsPill large>
                   <span ref={(el) => (countRefs.current[i] = el)}>{views[i]}</span> {t.results.views(live.views(video))}
                 </ViewsPill>
               </div>
