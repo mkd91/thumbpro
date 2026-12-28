@@ -25,7 +25,7 @@ const Pricing = () => {
       <div className="container-site">
         <SectionTitle>{t.services.title}</SectionTitle>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
+        <div className="plans">
           {PLANS.map((key, i) => {
             const plan = t.services[key];
             const popular = key === POPULAR;
@@ -36,52 +36,46 @@ const Pricing = () => {
                 data-reveal
                 {...(popular && { 'data-theme': 'dark' })}
                 style={{ '--d': `${i * 80}ms` }}
-                className={cn(
-                  "card flex flex-col p-6",
-                  // Najczęściej wybierany plan jest ciemny
-                  popular && "plan-popular text-paper"
-                )}
+                className={cn("plan card", popular && "plan-popular text-paper")}
               >
                 <div className="flex min-h-[28px] items-center justify-between gap-3">
                   <h3 className="text-[17px] font-semibold tracking-[-0.015em]">{plan.title}</h3>
-                  {popular && (
-                    <span className="whitespace-nowrap rounded-full bg-signal-soft/[0.17] px-3 py-1 text-xs font-bold text-signal-ink">{t.services.popular}</span>
-                  )}
+                  {popular && <span className="accent whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-semibold">{t.services.popular}</span>}
                 </div>
 
-                <p className="mt-5 flex items-baseline gap-2">
-                  <span className={cn("title", plan.price.length > 9 ? "text-[30px] !leading-[46px]" : "whitespace-nowrap text-[44px] !leading-[46px]")}>{plan.price}</span>
-                  {plan.monthly && <span className="whitespace-nowrap text-sm text-paper-dim">{t.services.perMonth}</span>}
+                <p className="mt-4 flex items-baseline gap-2">
+                  <span className={cn("title whitespace-nowrap", plan.price.length > 9 ? "text-[29px] !leading-[46px]" : "text-[42px] !leading-[46px]")}>{plan.price}</span>
+                  {plan.monthly && <span className="whitespace-nowrap text-[15px] text-paper-dim">{t.services.perMonth}</span>}
                 </p>
-                <p className="mt-1 text-[14px] font-medium text-paper-dim sm:min-h-[21px]">{plan.each}</p>
-
-                <ul className="mt-6 flex-1 space-y-3 text-[15px] leading-snug">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex gap-3">
-                      <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-signal-soft/[0.17] text-signal-ink">
-                        <Check size={12} strokeWidth={3} />
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                {plan.each && <p className="tint mt-3 h-fit w-fit whitespace-nowrap px-3 py-1 text-[14px]">{plan.each}</p>}
+                {/* Plan bez ceny za miniaturę zaczyna opis w jej miejscu */}
+                <p className={cn("text-pretty text-[15px] leading-relaxed text-paper-dim", plan.each ? "mt-4" : "mt-3 row-span-2")}>{plan.desc}</p>
 
                 <OrderButton
                   // Plan "a medida" uzgadniamy w rozmowie, pozostałe idą prosto do formularza
                   {...(key === 'sub' ? { href: '#llamada' } : { onClick: () => handleOrder(key) })}
-                  className={cn("mt-8 w-full", popular ? "btn-primary" : "btn-ghost")}
+                  className={cn("mt-6 w-full self-end", popular ? "btn-accent" : "btn-ghost")}
                 >
                   <Roll>{plan.btn}</Roll>
                 </OrderButton>
+
+                <ul className={cn("mt-6 space-y-3 border-t pt-6 text-[15px] leading-snug", popular ? "border-white/[0.13]" : "border-ink-700")}>
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex gap-3">
+                      <span className="accent mt-px grid h-5 w-5 shrink-0 place-items-center rounded-[6px]"><Check size={13} strokeWidth={3.2} /></span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
               </article>
             );
           })}
         </div>
 
-        <ul data-reveal className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2.5 text-[15px] text-paper-dim md:mt-10">
+        <ul data-reveal className="mx-auto mt-8 grid w-fit gap-x-8 gap-y-2.5 text-[15px] text-paper-dim sm:flex sm:w-auto sm:flex-wrap sm:justify-center md:mt-10">
           {t.services.facts.map((fact) => (
-            <li key={fact} className="flex items-center gap-2">
-              <Check size={15} strokeWidth={2.6} className="shrink-0 text-signal-ink" />
+            <li key={fact} className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="accent h-[7px] w-[7px] shrink-0 rounded-full" />
               {fact}
             </li>
           ))}

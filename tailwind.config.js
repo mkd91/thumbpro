@@ -23,9 +23,13 @@ export default {
         signal: {
           DEFAULT: "rgb(var(--signal) / <alpha-value>)",      // jedyny kolor akcentu
           ink: "rgb(var(--signal-ink) / <alpha-value>)",      // ten sam akcent jako mały tekst
-          soft: "rgb(var(--signal-soft) / <alpha-value>)",    // jasne tło pigułek
+          on: "rgb(var(--signal-on) / <alpha-value>)",        // napis na akcencie
         },
-        night: "#1a0d05",                                     // stały ciemny (tekst na pomarańczowym)
+        night: "#0d1425",                                     // stały ciemny (napisy na białych etykietach na obrazkach)
+      },
+      // Obwódka fokusu: jasny pomarańczowy słabo widać na jasnym tle
+      outlineColor: {
+        signal: "rgb(var(--signal-ink) / <alpha-value>)",
       },
       fontFamily: {
         sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
@@ -36,6 +40,7 @@ export default {
       boxShadow: {
         soft: "var(--shadow-soft)",
         card: "var(--shadow-card)",
+        float: "var(--shadow-float)",
         thumb: "var(--shadow-thumb)",
       },
       transitionTimingFunction: {
@@ -44,8 +49,8 @@ export default {
       keyframes: {
         // Słowa w nagłówku strony (reszta nagłówków: .reveal-words w index.css)
         'word-in': {
-          from: { opacity: '0', filter: 'blur(12px)', transform: 'translate3d(0, 0.35em, 0)' },
-          to: { opacity: '1', filter: 'blur(0)', transform: 'none' },
+          from: { opacity: '0', transform: 'translate3d(0, 0.3em, 0)' },
+          to: { opacity: '1', transform: 'none' },
         },
         fade: {
           from: { opacity: '0', transform: 'translate3d(0, 14px, 0)' },
@@ -67,24 +72,6 @@ export default {
           '84%': { transform: 'scale(0.84)' },
           to: { opacity: '1', transform: 'none' },
         },
-        // Przełączanie obrazków w podglądzie
-        'swap-in-next': {
-          from: { opacity: '0', transform: 'translateX(6%) scale(1.04)' },
-          to: { opacity: '1', transform: 'none' },
-        },
-        'swap-in-prev': {
-          from: { opacity: '0', transform: 'translateX(-6%) scale(1.04)' },
-          to: { opacity: '1', transform: 'none' },
-        },
-        'swap-out-next': {
-          to: { opacity: '0', transform: 'translateX(-6%) scale(0.98)' },
-        },
-        'swap-out-prev': {
-          to: { opacity: '0', transform: 'translateX(6%) scale(0.98)' },
-        },
-        // Poświata (tryb ambientowy) w podglądzie
-        'ambient-in': { from: { opacity: '0' }, to: { opacity: '1' } },
-        'ambient-out': { from: { opacity: '1' }, to: { opacity: '0' } },
       },
       animation: {
         'word-in': 'word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both',
@@ -92,12 +79,6 @@ export default {
         pop: 'pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both',
         press: 'press 0.32s ease-in-out both',
         'cursor-in': 'cursor-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both',
-        'swap-in-next': 'swap-in-next 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
-        'swap-in-prev': 'swap-in-prev 0.55s cubic-bezier(0.2, 0.9, 0.1, 1) both',
-        'swap-out-next': 'swap-out-next 0.45s ease both',
-        'swap-out-prev': 'swap-out-prev 0.45s ease both',
-        'ambient-in': 'ambient-in 0.9s ease both',
-        'ambient-out': 'ambient-out 0.9s ease both',
       },
     },
   },

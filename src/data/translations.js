@@ -11,8 +11,8 @@ export const translations = {
   es: {
     meta: {
       // Tytuł do ok. 60 znaków, opis do ok. 155 – dłuższe Google ucina
-      title: "Diseñador de miniaturas de YouTube para gaming | ThumbPro+",
-      description: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 y vlogs. Entrega en 24–48 h y revisiones incluidas. 5 miniaturas por 150 €.",
+      title: "Diseñador de miniaturas de YouTube | ThumbPro+",
+      description: "Miniaturas de YouTube para cualquier canal: negocios, tecnología, salud, lifestyle, educación, noticias o gaming. Entrega en 24–48 h. 5 por 150 €.",
       service: "Diseño de miniaturas de YouTube"
     },
     nav: {
@@ -32,7 +32,7 @@ export const translations = {
     hero: {
       title: ["Miniaturas", "que hacen"],
       highlight: "click",
-      desc: "Miniaturas de YouTube para Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 y vlogs. Entrega en 24–\u206048 h.",
+      desc: "Diseñadas para captar la atención y potenciar la imagen de tu canal. Entrega en 24–\u206048 h.",
       btnPrimary: "Pedir miniatura",
       btnSecondary: "Ver portfolio"
     },
@@ -43,7 +43,7 @@ export const translations = {
       delivery: "de entrega"
     },
     feed: {
-      title: "En un feed lleno, gana la que se ve primero"
+      title: "Una buena miniatura no es la más bonita, es la que hace que tu dedo pare"
     },
     results: {
       // "636 K visitas", ale "1,2 M de visitas" (tak jak na hiszpańskim YouTube)
@@ -52,9 +52,9 @@ export const translations = {
     },
     // Teczki twórców na stronie głównej i ich strony (/creadores/black)
     creators: {
-      title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
+      title: "Creadores que repiten",
       made: (count) => `+${count} miniaturas`,
-      see: "Ver sus miniaturas",
+      see: "Abrir carpeta",
       heading: "Miniaturas para",
       all: "Creadores",
       more: "Más creadores",
@@ -70,24 +70,20 @@ export const translations = {
       example: (n) => `Ver ejemplo ${n}`
     },
     portfolio: {
-      title: "Portfolio",
+      title: (count) => `Más de ${count} miniaturas.\nEstas son algunas`,
       all: "Todo",
-      showAll: "Ver todas",
+      more: "Cargar más",
       open: "Ampliar",
       close: "Cerrar",
       prev: "Anterior",
       next: "Siguiente"
     },
-    about: {
-      text: "Una buena miniatura no es la más bonita, es la que hace que tu dedo pare."
-    },
     workflow: {
       title: "Así nace una miniatura",
-      note: "¿Más brillo en el rango?", // poprawka na obrazku trzeciego kroku
       steps: [
-        { title: "Brief", desc: "Me pasas el título y tus capturas." },
-        { title: "Diseño", desc: "La tienes en 24–\u206048 h." },
-        { title: "Revisión", desc: "La ajusto hasta que te convenza." }
+        { title: "Brief", desc: "Nos pasas el título y tu idea." },
+        { title: "Diseño", desc: "Realizamos tu miniatura en 24–\u206048 h." },
+        { title: "Revisión", desc: "Ajustamos y modificamos todo a tu gusto." }
       ]
     },
     services: {
@@ -97,6 +93,7 @@ export const translations = {
       facts: ["JPG en Full HD y 4K", "Factura en todos los pedidos", "Transferencia, PayPal o tarjeta", "Cancela cuando quieras"],
       starter: {
         title: "Starter",
+        desc: "Un pack suelto, sin suscripción.",
         price: "150 €",
         each: "30 € por miniatura",
         btn: "Elegir Starter",
@@ -109,6 +106,7 @@ export const translations = {
       },
       growth: {
         title: "Growth",
+        desc: "Para canales que suben dos o tres vídeos por semana.",
         price: "280 €",
         each: "28 € por miniatura",
         monthly: true,
@@ -124,6 +122,7 @@ export const translations = {
       },
       studio: {
         title: "Studio",
+        desc: "Para canales que suben un vídeo al día.",
         price: "750 €",
         each: "25 € por miniatura",
         monthly: true,
@@ -139,6 +138,7 @@ export const translations = {
       },
       sub: {
         title: "ThumbPro+",
+        desc: "Miniaturas sin límite y toda la imagen de tu canal.",
         price: "A medida",
         btn: "Pedir llamada",
         features: [
@@ -175,6 +175,10 @@ export const translations = {
         a: "Un pack suelto de 5 miniaturas cuesta 150 €, es decir, 30 € cada una. Con los planes mensuales sale a 28 € (Growth) o 25 € (Studio) por miniatura."
       },
       questions: [
+        {
+          q: "¿Haces miniaturas de cualquier tema?",
+          a: "Sí. Negocios, tecnología, salud, educación, noticias, viajes, gaming o lo que lleve tu canal. Con el título del vídeo y un par de miniaturas que te gusten tengo para empezar."
+        },
         {
           q: "¿Cuánto tarda un pedido?",
           a: "Entre 24 y 48 horas desde que tengo todo el material, según la complejidad de la miniatura."
@@ -263,8 +267,8 @@ export const translations = {
   // --- ANGIELSKI (EN) ---
   en: {
     meta: {
-      title: "YouTube Thumbnail Designer for Gaming Channels | ThumbPro+",
-      description: "Custom YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 and vlogs. 24–48h delivery, revisions included. 5 thumbnails for $175.",
+      title: "YouTube Thumbnail Designer for Any Channel | ThumbPro+",
+      description: "Custom YouTube thumbnails for any channel: business, tech, health, lifestyle, education, news or gaming. 24–48h delivery. 5 thumbnails for $175.",
       service: "YouTube thumbnail design"
     },
     nav: {
@@ -284,7 +288,7 @@ export const translations = {
     hero: {
       title: ["Thumbnails", "that get"],
       highlight: "clicks",
-      desc: "YouTube thumbnails for Valorant, Overwatch 2, Marvel Rivals, Deadlock, CS2 and vlogs. Delivered in 24–\u206048h.",
+      desc: "Designed to grab attention and strengthen your channel's image. Delivered in 24–\u206048h.",
       btnPrimary: "Order a thumbnail",
       btnSecondary: "See portfolio"
     },
@@ -295,16 +299,16 @@ export const translations = {
       delivery: "turnaround"
     },
     feed: {
-      title: "In a crowded feed, the one seen first wins"
+      title: "A good thumbnail isn't the prettiest one, it's the one that stops your thumb"
     },
     results: {
       views: () => "views",
       subscribers: "subscribers"
     },
     creators: {
-      title: (count) => `Over ${count} thumbnails.\nHere are a few`,
+      title: "Creators who keep coming back",
       made: (count) => `${count}+ thumbnails`,
-      see: "See the thumbnails",
+      see: "Open folder",
       heading: "Thumbnails for",
       all: "Creators",
       more: "More creators",
@@ -320,24 +324,20 @@ export const translations = {
       example: (n) => `Show example ${n}`
     },
     portfolio: {
-      title: "Portfolio",
+      title: (count) => `Over ${count} thumbnails.\nHere are a few`,
       all: "All",
-      showAll: "Show all",
+      more: "Load more",
       open: "Enlarge",
       close: "Close",
       prev: "Previous",
       next: "Next"
     },
-    about: {
-      text: "A good thumbnail isn't the prettiest one, it's the one that stops your thumb."
-    },
     workflow: {
       title: "How a thumbnail is made",
-      note: "More glow on the rank?",
       steps: [
-        { title: "Brief", desc: "You send me the title and your screenshots." },
-        { title: "Design", desc: "Yours in 24–\u206048h." },
-        { title: "Revisions", desc: "I adjust it until you're happy." }
+        { title: "Brief", desc: "Send us the title and your idea." },
+        { title: "Design", desc: "We make your thumbnail in 24–\u206048h." },
+        { title: "Revisions", desc: "We tweak and change anything you like." }
       ]
     },
     services: {
@@ -347,6 +347,7 @@ export const translations = {
       facts: ["JPG in Full HD and 4K", "Invoice with every order", "Bank transfer, PayPal or card", "Cancel anytime"],
       starter: {
         title: "Starter",
+        desc: "A one-off pack, no subscription.",
         price: "$175",
         each: "$35 per thumbnail",
         btn: "Choose Starter",
@@ -359,6 +360,7 @@ export const translations = {
       },
       growth: {
         title: "Growth",
+        desc: "For channels posting two or three videos a week.",
         price: "$330",
         each: "$33 per thumbnail",
         monthly: true,
@@ -374,6 +376,7 @@ export const translations = {
       },
       studio: {
         title: "Studio",
+        desc: "For channels posting a video every day.",
         price: "$885",
         each: "$29.50 per thumbnail",
         monthly: true,
@@ -389,6 +392,7 @@ export const translations = {
       },
       sub: {
         title: "ThumbPro+",
+        desc: "No limit on thumbnails, plus your channel's whole look.",
         price: "Custom",
         btn: "Request a call",
         features: [
@@ -424,6 +428,10 @@ export const translations = {
         a: "A one-off pack of 5 thumbnails is $175, so $35 each. On a monthly plan it comes down to $33 (Growth) or $29.50 (Studio) per thumbnail."
       },
       questions: [
+        {
+          q: "Do you make thumbnails on any topic?",
+          a: "Yes. Business, tech, health, education, news, travel, gaming or whatever your channel covers. The video title and a couple of thumbnails you like are enough to get started."
+        },
         {
           q: "Do you work with creators in the US and the UK?",
           a: "Yes. Everything happens online, so it doesn't matter where you're based. Prices are in US dollars."
@@ -515,8 +523,8 @@ export const translations = {
   // --- POLSKI (PL) ---
   pl: {
     meta: {
-      title: "Miniatury na YouTube dla twórców gamingowych | ThumbPro+",
-      description: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, Deadlocka, CS2 i vlogów. Realizacja w 24–48 h, poprawki w cenie. 5 miniatur za 650 zł.",
+      title: "Miniatury na YouTube dla każdego kanału | ThumbPro+",
+      description: "Miniatury na YouTube dla każdego kanału: biznes, technologia, zdrowie, lifestyle, edukacja, wiadomości czy gaming. Realizacja w 24–48 h. 5 za 650 zł.",
       service: "Projektowanie miniatur na YouTube"
     },
     nav: {
@@ -536,7 +544,7 @@ export const translations = {
     hero: {
       title: ["Miniatury,", "w które się"],
       highlight: "klika",
-      desc: "Miniatury na YouTube do Valoranta, Overwatcha 2, Marvel Rivals, Deadlocka, CS2 i vlogów. Gotowe w 24–\u206048 h.",
+      desc: "Zaprojektowane, by przyciągać uwagę i wzmacniać wizerunek Twojego kanału. Gotowe w 24–\u206048 h.",
       btnPrimary: "Zamów miniaturę",
       btnSecondary: "Zobacz portfolio"
     },
@@ -547,16 +555,16 @@ export const translations = {
       delivery: "czas realizacji"
     },
     feed: {
-      title: "W zatłoczonym feedzie wygrywa ta, którą widać pierwszą"
+      title: "Dobra miniatura to nie ta najładniejsza, tylko ta, przy której zatrzymujesz kciuk"
     },
     results: {
       views: () => "wyświetleń",
       subscribers: "subskrypcji"
     },
     creators: {
-      title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
+      title: "Twórcy, którzy wracają po kolejne",
       made: (count) => `${count}+ miniatur`,
-      see: "Zobacz miniatury",
+      see: "Otwórz teczkę",
       heading: "Miniatury dla kanału",
       all: "Twórcy",
       more: "Więcej twórców",
@@ -572,24 +580,20 @@ export const translations = {
       example: (n) => `Pokaż przykład ${n}`
     },
     portfolio: {
-      title: "Portfolio",
+      title: (count) => `Ponad ${count} miniatur.\nOto kilka z nich`,
       all: "Wszystkie",
-      showAll: "Pokaż wszystkie",
+      more: "Pokaż więcej",
       open: "Powiększ",
       close: "Zamknij",
       prev: "Poprzednia",
       next: "Następna"
     },
-    about: {
-      text: "Dobra miniatura to nie ta najładniejsza, tylko ta, przy której zatrzymujesz kciuk."
-    },
     workflow: {
       title: "Jak powstaje miniatura",
-      note: "Więcej blasku na randze?",
       steps: [
-        { title: "Brief", desc: "Podsyłasz tytuł i zrzuty ekranu." },
-        { title: "Projekt", desc: "Gotowa w 24–\u206048 h." },
-        { title: "Poprawki", desc: "Poprawiam, aż będzie Ci pasować." }
+        { title: "Brief", desc: "Podsyłasz nam tytuł i swój pomysł." },
+        { title: "Projekt", desc: "Robimy miniaturę w 24–\u206048 h." },
+        { title: "Poprawki", desc: "Poprawiamy i zmieniamy wszystko pod Ciebie." }
       ]
     },
     services: {
@@ -599,6 +603,7 @@ export const translations = {
       facts: ["JPG w Full HD i 4K", "Faktura do każdego zamówienia", "Przelew, PayPal lub karta", "Rezygnujesz, kiedy chcesz"],
       starter: {
         title: "Starter",
+        desc: "Jednorazowa paczka, bez abonamentu.",
         price: "650 zł",
         each: "130 zł za miniaturę",
         btn: "Wybieram Starter",
@@ -611,6 +616,7 @@ export const translations = {
       },
       growth: {
         title: "Growth",
+        desc: "Dla kanałów z dwoma, trzema filmami w tygodniu.",
         price: "1190 zł",
         each: "119 zł za miniaturę",
         monthly: true,
@@ -626,6 +632,7 @@ export const translations = {
       },
       studio: {
         title: "Studio",
+        desc: "Dla kanałów z filmem każdego dnia.",
         price: "3190 zł",
         each: "ok. 106 zł za miniaturę",
         monthly: true,
@@ -641,6 +648,7 @@ export const translations = {
       },
       sub: {
         title: "ThumbPro+",
+        desc: "Miniatury bez limitu i cały wygląd Twojego kanału.",
         price: "Indywidualnie",
         btn: "Umów rozmowę",
         features: [
@@ -676,6 +684,10 @@ export const translations = {
         a: "Pakiet 5 miniatur kosztuje 650 zł, czyli 130 zł za sztukę. W pakietach miesięcznych wychodzi 119 zł (Growth) albo około 106 zł (Studio) za miniaturę."
       },
       questions: [
+        {
+          q: "Robisz miniatury na każdy temat?",
+          a: "Tak. Biznes, technologia, zdrowie, edukacja, wiadomości, podróże, gaming albo cokolwiek, o czym jest Twój kanał. Na start wystarczą mi tytuł filmu i parę miniatur, które Ci się podobają."
+        },
         {
           q: "Ile trwa realizacja zamówienia?",
           a: "Od 24 do 48 godzin od momentu, gdy mam wszystkie materiały, zależnie od złożoności miniatury."

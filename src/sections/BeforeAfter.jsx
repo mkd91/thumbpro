@@ -55,7 +55,7 @@ const createLine = (draw) => {
 };
 
 const Label = ({ className, children }) => (
-  <span aria-hidden="true" className={cn("absolute bottom-3 rounded-full bg-night/75 px-3 py-1 text-[13px] font-semibold leading-5 text-white md:bottom-5 md:px-4 md:py-1.5 md:text-[15px]", className)}>
+  <span aria-hidden="true" className={cn("absolute bottom-3 rounded-[8px] bg-white/90 px-2.5 py-1 text-[13px] font-medium leading-5 text-night md:bottom-5 md:px-3 md:py-1.5 md:text-[14px]", className)}>
     {children}
   </span>
 );
@@ -175,7 +175,7 @@ const BeforeAfter = () => {
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerCancel}
             // Na niskim ekranie węższy, żeby cały kadr mieścił się naraz
-            className="relative mx-auto aspect-video w-full max-w-[calc((100svh-150px)*16/9)] cursor-ew-resize touch-pan-y select-none rounded-[18px] shadow-thumb [--x:50%] md:rounded-[26px]"
+            className="relative mx-auto aspect-video w-full max-w-[calc((100svh-150px)*16/9)] cursor-ew-resize touch-pan-y select-none rounded-[14px] [--x:50%] md:rounded-[20px]"
           >
             <div className="absolute inset-0 overflow-hidden rounded-[inherit] bg-ink-800">
               <div ref={pairsRef}>
@@ -192,7 +192,7 @@ const BeforeAfter = () => {
                 <Side><Label className="right-3 md:right-5">{t.beforeAfter.after}</Label></Side>
                 <Side before><Label className="left-3 md:left-5">{t.beforeAfter.before}</Label></Side>
                 <span aria-hidden="true" className="absolute inset-0 will-change-transform [transform:translateX(var(--x))]">
-                  <span className="absolute inset-y-0 -left-px w-0.5 bg-white shadow-[0_0_12px_rgb(0_0_0/0.45)]" />
+                  <span className="absolute inset-y-0 -left-px w-0.5 bg-white" />
                 </span>
               </div>
             </div>
@@ -208,10 +208,10 @@ const BeforeAfter = () => {
                   aria-valuemax={100}
                   aria-valuenow={MIDDLE}
                   onKeyDown={onKeyDown}
-                  className="gloss pointer-events-auto absolute left-0 top-1/2 -ml-[21px] -mt-[21px] flex h-[42px] w-[42px] items-center justify-center rounded-full focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white md:-ml-7 md:-mt-7 md:h-14 md:w-14"
+                  className="pointer-events-auto absolute left-0 top-1/2 -ml-[21px] -mt-[21px] flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-night shadow-[0_2px_10px_rgb(13_20_37/0.3)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white md:-ml-6 md:-mt-6 md:h-12 md:w-12"
                 >
-                  <ChevronLeft strokeWidth={2.6} className="-mr-1 h-[18px] w-[18px] md:h-[22px] md:w-[22px]" />
-                  <ChevronRight strokeWidth={2.6} className="-ml-1 h-[18px] w-[18px] md:h-[22px] md:w-[22px]" />
+                  <ChevronLeft strokeWidth={2.6} className="-mr-1 h-[18px] w-[18px] md:h-5 md:w-5" />
+                  <ChevronRight strokeWidth={2.6} className="-ml-1 h-[18px] w-[18px] md:h-5 md:w-5" />
                 </span>
               </span>
             </span>
@@ -226,8 +226,8 @@ const BeforeAfter = () => {
                   aria-label={t.beforeAfter.example(i + 1)}
                   aria-pressed={i === active}
                   className={cn(
-                    "block w-[25vw] max-w-[168px] overflow-hidden rounded-[10px] transition-[opacity,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:rounded-[14px]",
-                    i === active ? "shadow-soft" : "opacity-45 hover:opacity-90"
+                    "block w-[25vw] max-w-[168px] overflow-hidden rounded-[10px] transition-[opacity,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:rounded-[12px]",
+                    i !== active && "opacity-40 hover:opacity-90"
                   )}
                 >
                   <img src={`/antes-despues/${name}-despues-320.webp`} alt="" loading="lazy" draggable={false} className="aspect-video w-full object-cover" />

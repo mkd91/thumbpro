@@ -84,7 +84,7 @@ const weight = (bytes, language) =>
   `${(bytes / 1024 ** 2).toLocaleString(language, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}\u00a0MB`;
 
 const field =
-  "w-full rounded-[12px] border border-transparent bg-ink-800 px-3.5 py-2.5 text-[15px] text-paper outline-none transition duration-300 placeholder:text-paper-mute focus:border-signal/60 focus:bg-ink-900 focus:shadow-[0_0_0_4px_rgb(var(--signal)/0.12)]";
+  "w-full rounded-[12px] border border-transparent bg-ink-800 px-3.5 py-2.5 text-[15px] text-paper outline-none transition duration-300 placeholder:text-paper-mute focus:border-paper focus:bg-ink-900";
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
 
 const Toggle = ({ on, onClick, icon: Icon, label, children }) => (
@@ -228,7 +228,7 @@ const Simulator = () => {
               {`${current.width}×${current.height}, ${weight(current.bytes, language)}`}
             </p>
           ) : (
-            <button type="button" onClick={() => choose(0)} className="btn-primary mt-3 hidden h-11 w-full rounded-[14px] text-[15px] [@media(pointer:fine)]:inline-flex">{t.choose}</button>
+            <button type="button" onClick={() => choose(0)} className="btn-primary mt-3 hidden h-11 w-full text-[15px] [@media(pointer:fine)]:inline-flex">{t.choose}</button>
           )}
           {warning && (
             <p role="status" className="mt-1.5 flex gap-1.5 px-1 text-[13px] font-medium leading-snug text-signal-ink">
@@ -297,7 +297,7 @@ const Simulator = () => {
             </div>
           </div>
 
-          <a href="#contacto" className={cn("group mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-signal-soft/[0.14] px-4 py-3 text-[14px] font-semibold leading-snug", focusRing)}>
+          <a href="#contacto" className={cn("group mt-4 flex items-center justify-between gap-3 rounded-[12px] bg-ink-800 px-4 py-3 text-[14px] font-semibold leading-snug", focusRing)}>
             <span>
               {t.cta}
               <span className="block text-signal-ink">{t.order}</span>
@@ -318,7 +318,7 @@ const Simulator = () => {
                 role="tab"
                 aria-selected={view === key}
                 onClick={() => setView(key)}
-                className={cn("h-10 whitespace-nowrap rounded-full px-3 text-[14px] font-semibold transition-colors duration-300 sm:px-4", focusRing, view === key ? "gloss" : "text-paper-dim hover:text-paper")}
+                className={cn("h-10 whitespace-nowrap rounded-[10px] px-3 text-[14px] font-semibold transition-colors duration-200 sm:px-4", focusRing, view === key ? "solid" : "text-paper-dim hover:text-paper")}
               >
                 {t.views[key]}
               </button>
@@ -339,7 +339,7 @@ const Simulator = () => {
           </div>
 
           {dragging && (
-            <div className="absolute inset-0 bg-signal/90 pt-[190px] text-center font-sans text-white md:pt-[230px]">
+            <div className="absolute inset-0 bg-signal/90 pt-[190px] text-center font-sans text-signal-on md:pt-[230px]">
               <p className="title text-[clamp(1.75rem,4vw,3rem)]">{t.dropHere}</p>
             </div>
           )}

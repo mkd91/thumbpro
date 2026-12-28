@@ -1,17 +1,19 @@
-import { creators } from '../data/data';
+import { creators, visibleNiches } from '../data/data';
 import { LANGUAGES } from '../data/translations';
 import { GAMES, games } from '../data/games';
 import { LEGAL, LEGAL_SLUG } from '../data/legal';
+import { niches } from '../data/niches';
 import { SIMULATOR_SLUG } from '../data/simulator';
 import { legalReady } from '../data/titular';
 
 const CREATORS = { es: 'creadores', en: 'creators', pl: 'tworcy' };
 
-// Każdy język, każda gra, każdy twórca i symulator mają własny adres, żeby Google mógł pokazać właściwą stronę:
-// /, /en, /pl, np. /miniaturas-valorant i /en/valorant-thumbnails, /creadores/black i /pl/tworcy/black, /simulador-miniaturas.
-export const pathFor = (language, { game, creator, simulator, legal } = {}) => {
+// Każdy język, każda nisza, każda gra, każdy twórca i symulator mają własny adres, żeby Google mógł pokazać właściwą stronę:
+// /, /en, /pl, np. /miniaturas-gaming, /miniaturas-valorant i /en/valorant-thumbnails, /creadores/black i /pl/tworcy/black, /simulador-miniaturas.
+export const pathFor = (language, { niche, game, creator, simulator, legal } = {}) => {
   const home = LANGUAGES.find((l) => l.code === language).path;
   const page =
+    (niche && niches[niche].slug[language]) ||
     (game && games[game].slug[language]) ||
     (creator && `${CREATORS[language]}/${creator}`) ||
     (simulator && SIMULATOR_SLUG[language]) ||
@@ -21,6 +23,7 @@ export const pathFor = (language, { game, creator, simulator, legal } = {}) => {
 
 const PAGES = [
   {},
+  ...visibleNiches.map((niche) => ({ niche })),
   ...GAMES.map((game) => ({ game })),
   ...creators.map(({ id }) => ({ creator: id })),
   { simulator: true },

@@ -1,3 +1,5 @@
+import { niches } from './niches';
+
 // --- STATYSTYKI ---
 export const stats = [
   { key: "thumbnails", value: { es: "5.000+", en: "5,000+", pl: "5000+" } },
@@ -20,32 +22,26 @@ export const callUrl = null;
 export const analytics = null;
 
 // --- MINIATURY ---
-// Pliki w /public/miniaturas: <gra>-<nr>-400/640/960.webp (ściana i siatka) oraz -1600.avif (podgląd).
+// Pliki w /public/miniaturas: <zestaw>-<nr>-400/640/960.webp (ściana i siatka) oraz -1600.avif (podgląd).
 // Nowe miniatury: dodaj pliki z kolejnym numerem i zwiększ liczbę. Najmocniejsze mają najniższe numery.
-const gallery = (game, count) =>
+const gallery = (set, count, topic) =>
   Array.from({ length: count }, (_, i) => {
-    const id = `${game}-${String(i + 1).padStart(2, '0')}`;
-    return { id, game, src: `/miniaturas/${id}` };
+    const id = `${set}-${String(i + 1).padStart(2, '0')}`;
+    return { id, ...topic, src: `/miniaturas/${id}` };
   });
 
-export const galleries = {
-  valorant: gallery('valorant', 52),
-  'overwatch-2': gallery('overwatch-2', 41),
-  'marvel-rivals': gallery('marvel-rivals', 31),
-  deadlock: gallery('deadlock', 16),
-  cs2: gallery('cs2', 8),
-  vlogs: gallery('vlogs', 14),
+const games = {
+  valorant: gallery('valorant', 52, { niche: 'gaming', game: 'valorant' }),
+  'overwatch-2': gallery('overwatch-2', 41, { niche: 'gaming', game: 'overwatch-2' }),
+  'marvel-rivals': gallery('marvel-rivals', 31, { niche: 'gaming', game: 'marvel-rivals' }),
+  deadlock: gallery('deadlock', 16, { niche: 'gaming', game: 'deadlock' }),
+  cs2: gallery('cs2', 8, { niche: 'gaming', game: 'cs2' }),
 };
+const vlogs = gallery('vlogs', 14, { niche: 'entertainment' });
 
-const byId = Object.fromEntries(Object.values(galleries).flat().map((item) => [item.id, item]));
-
-// Wybór na stronę główną (całość jest na stronach gier)
-export const homeSelection = [
-  'valorant-02', 'overwatch-2-01', 'marvel-rivals-01',
-  'vlogs-02', 'valorant-01', 'overwatch-2-07',
-  'marvel-rivals-11', 'cs2-01', 'valorant-03',
-  'deadlock-04', 'vlogs-01', 'overwatch-2-08',
-].map((id) => byId[id]);
+const byId = Object.fromEntries([...Object.values(games), vlogs].flat().map((item) => [item.id, item]));
+// Podane miniatury na początek, a potem reszta zestawu
+const startWith = (ids, items) => [...ids.map((id) => byId[id]), ...items.filter(({ id }) => !ids.includes(id))];
 
 // Rozkłada kilka list równomiernie, żeby obok siebie nie było samych miniatur z jednej gry
 const spread = (lists) =>
@@ -54,19 +50,59 @@ const spread = (lists) =>
     .sort((a, b) => a[0] - b[0])
     .map(([, item]) => item);
 
+// Te idą pierwsze: na stronie głównej, w pasku pod nagłówkiem i na stronie swojej niszy
+const bestOfVlogs = ['vlogs-02', 'vlogs-04', 'vlogs-01', 'vlogs-12', 'vlogs-09', 'vlogs-06'];
+const bestOfGames = [
+  'valorant-02', 'deadlock-01', 'overwatch-2-16', 'marvel-rivals-01', 'cs2-04', 'valorant-29',
+  'overwatch-2-01', 'marvel-rivals-10', 'valorant-42', 'deadlock-06', 'overwatch-2-03', 'valorant-01',
+  'marvel-rivals-11', 'overwatch-2-08',
+];
+
+// Miniatury każdej gry i każdej niszy (teksty: games.js i niches.js).
+// Nowa nisza: gallery('finanzas', 6, { niche: 'business' }) i pliki finanzas-01-400.webp… Ta sama miniatura może być w dwóch.
+export const galleries = {
+  ...games,
+  business: gallery('finanzas', 0, { niche: 'business' }),
+  tech: gallery('tech', 0, { niche: 'tech' }),
+  health: [byId['vlogs-01'], ...gallery('salud', 0, { niche: 'health' })],
+  entertainment: startWith(bestOfVlogs, vlogs),
+  education: gallery('educacion', 0, { niche: 'education' }),
+  news: gallery('noticias', 0, { niche: 'news' }),
+  gaming: startWith(bestOfGames, spread(Object.values(games))),
+};
+
+// Nisza jest na stronie (zakładka, własna strona, stopka, mapa strony), gdy ma czym się pokazać.
+// Budowanie z HUECOS=1 pokazuje wszystkie, z pustymi miejscami na miniatury: tylko do kopii próbnej, nie na prawdziwą stronę.
+const ENOUGH = 3;
+export const PREVIEW_SLOTS = import.meta.env.HUECOS ? 6 : 0;
+export const hasNiche = (niche) => galleries[niche].length >= ENOUGH;
+export const visibleNiches = Object.keys(niches).filter((niche) => PREVIEW_SLOTS || hasNiche(niche));
+
+// Strona główna pokazuje nisze po równo: po jednej miniaturze z każdej, w kółko, także z tych dodanych później.
+// Gier jest najwięcej, ale dostają tylko co trzecie miejsce. `place` mówi, które w danej trójce.
+const others = visibleNiches.filter((niche) => niche !== 'gaming' && hasNiche(niche)).map((niche) => galleries[niche]);
+const inTurns = [...new Set(others.flat().flatMap((_, i) => others.map((list) => list[i])).filter(Boolean))];
+const mix = (count, place) =>
+  Array.from({ length: Math.min(count, Math.floor(inTurns.length / 2) * 3) / 3 }, (_, i) => {
+    const trio = inTurns.slice(i * 2, i * 2 + 2);
+    trio.splice(place(i), 0, galleries.gaming[i]);
+    return trio;
+  }).flat();
+
+// Zakładka "Todo" na stronie głównej: po `STEP` miniatur, kolejne po kliknięciu "Cargar más". W kolejnych rzędach gra jest
+// w innej kolumnie. Gdy skończą się inne nisze, ostatnią porcję dopełniają gry.
+export const STEP = 12;
+const mixed = mix(Infinity, (row) => [2, 0, 1][row % 3]);
+export const homeSelection = [...new Set([...mixed, ...galleries.gaming])].slice(0, Math.ceil(mixed.length / STEP) * STEP);
+
 // Suwak "antes / después" na stronie głównej. Każda para to dwa obrazki tego samego kadru:
 // /antes-despues/<n>-antes-{640,1200,1920}.webp i <n>-despues-{320,640,1200,1920}.webp
 export const beforeAfter = ['1', '2', '3'];
 
-// Miniatury na zakrzywionym ekranie w Hero i w udawanym feedzie
-export const homeWall = spread([
-  galleries.valorant.slice(0, 14),
-  galleries['overwatch-2'].slice(0, 11),
-  galleries['marvel-rivals'].slice(0, 9),
-  galleries.deadlock.slice(0, 5),
-  galleries.vlogs.slice(0, 5),
-  galleries.cs2.slice(0, 3),
-]);
+// Miniatury na zakrzywionym ekranie w Hero i w udawanym feedzie. Trzy ostatnie na początku, żeby na środku ekranu
+// (to piąte miejsce, patrz ArcStrip) były od razu te najlepsze.
+const wall = mix(30, () => 2);
+export const homeWall = [...wall.slice(-3), ...wall.slice(0, -3)];
 
 // --- KANAŁY KLIENTÓW ---
 // Wyświetlenia i subskrypcje: stan z 23.12.2026, na stronie podmieniane na bieżące z YouTube.
@@ -252,7 +288,6 @@ export const featuredCase = {
 // `headline`: nagłówek przy teczce na stronie głównej. Dostaje wyświetlenia najpopularniejszego filmu ("1,2 M de visitas")
 //   i subskrypcje kanału ("11,8 K"), zawsze bieżące.
 // `made`: ile miniatur dla niego powstało, np. 1200 (na stronie "+1.200 miniaturas"; null – nic).
-// `tint`: kolor pola, na którym teczka leży na stronie głównej (widać go tylko trochę).
 // `colors`: tył teczki od góry do dołu (ostatni to też kolor cienia).
 // `glass`: szkło z przodu teczki u góry i u dołu, półprzezroczyste; `onGlass` – kolor napisów na nim.
 // `panel`: nagłówek strony twórcy u góry i u dołu; `onPanel` – kolor napisów na nim.
@@ -270,7 +305,6 @@ export const creators = [
       pl: (views) => `${views} jednego filmu`,
     },
     quote: black.quote,
-    tint: '#f5203a',
     colors: ['#ff4a5a', '#f5203a', '#b90a1d'],
     glass: ['rgb(255 122 132 / 0.6)', 'rgb(214 12 36 / 0.86)'],
     onGlass: '#ffffff',
@@ -298,12 +332,11 @@ export const creators = [
     client: clients[1],
     made: 1200,
     headline: {
-      es: () => "Sus dos canales: Overwatch 2 y Marvel Rivals",
-      en: () => "Both of his channels: Overwatch 2 and Marvel Rivals",
-      pl: () => "Oba jego kanały: Overwatch 2 i Marvel Rivals",
+      es: () => "Más de 4 años trabajando con él",
+      en: () => "Working with him for over 4 years",
+      pl: () => "Ponad 4 lata współpracy",
     },
     quote: tonikiRivals.quote,
-    tint: '#f4923f',
     colors: ['#ffb670', '#f4923f', '#c9661c'],
     glass: ['rgb(255 214 170 / 0.62)', 'rgb(240 142 62 / 0.86)'],
     onGlass: '#1a0d05',
@@ -348,16 +381,15 @@ export const creators = [
     client: clients[2],
     made: 1000,
     headline: {
-      es: (views) => `${views} con una guía de ARC Raiders`,
-      en: (views) => `${views} on an ARC Raiders guide`,
-      pl: (views) => `${views} poradnika do ARC Raiders`,
+      es: (views) => `${views} con una guía para principiantes`,
+      en: (views) => `${views} on a beginner's guide`,
+      pl: (views) => `${views} poradnika dla początkujących`,
     },
     quote: {
       es: "Trabajar con este equipo de miniaturas es, sin exagerar, una de las mejores decisiones que he tomado como creador de contenido.",
       en: "Working with this thumbnail team is, without exaggeration, one of the best decisions I've made as a content creator.",
       pl: "Współpraca z tym zespołem od miniatur to bez przesady jedna z najlepszych decyzji, jakie podjąłem jako twórca.",
     },
-    tint: '#4a3f39',
     colors: ['#5d524d', '#3a322e', '#1a1614'],
     glass: ['rgb(140 126 119 / 0.55)', 'rgb(34 28 25 / 0.88)'],
     onGlass: '#ffffff',
@@ -407,7 +439,6 @@ export const creators = [
       en: (views, subscribers) => `${views} with ${subscribers} subscribers`,
       pl: (views, subscribers) => `${views} przy ${subscribers} subskrypcji`,
     },
-    tint: '#6f9a8b',
     colors: ['#ffffff', '#e9e5e0', '#bdb6ae'],
     glass: ['rgb(255 255 255 / 0.58)', 'rgb(240 236 231 / 0.88)'],
     onGlass: '#18120e',

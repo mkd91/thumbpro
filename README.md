@@ -1,34 +1,47 @@
 # thumbpro.es
 
-Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por juego, otra por creador y un simulador de miniaturas. Hecha con React, Vite y Tailwind.
+Web de ThumbPro+ en español (`/`), inglés (`/en`) y polaco (`/pl`), con una página por nicho (y una por juego dentro de gaming), otra por creador y un simulador de miniaturas. Hecha con React, Vite y Tailwind.
 
 ## Publicar
 
 Cada cambio que entra en la rama `main` se publica solo en https://www.thumbpro.es (Vercel). Los cambios se preparan en otra rama y se unen a `main` cuando están aprobados.
+
+## Estilo
+
+El ambiente es un mismo azul a distintas intensidades: la página, las tarjetas, las líneas, las sombras y hasta los negros. Encima va el naranja del logo, solo en lo que hay que mirar: la palabra destacada, los números, las marcas y el plan más elegido. Los botones principales son azul noche. Los degradados van siempre de arriba abajo y del tono claro al oscuro. Como el ambiente es frío, las miniaturas (caras, rojos, amarillos) saltan hacia delante. Sin luces ni brillos alrededor de las cosas: la única luz es la naranja, suave, que entra por arriba en la tarjeta de Growth.
+
+La web de antes de este cambio está guardada entera en la rama `copia/web-2026-12-27`.
 
 ## Dónde está cada cosa
 
 | Qué | Archivo |
 | --- | --- |
 | Textos de la web en los tres idiomas | `src/data/translations.js` |
+| Nichos del portfolio y sus páginas: nombres, textos, dirección y preguntas | `src/data/niches.js` |
 | Páginas de cada juego: textos, dirección y preguntas | `src/data/games.js` |
 | Carpetas y páginas de creadores, casos por canal, cifras, selección de portada y número de miniaturas | `src/data/data.js` |
 | Simulador: textos y preguntas | `src/data/simulator.js` |
 | Simulador: vídeos de alrededor y tamaños de YouTube | `src/simulator/data.js` |
 | Títulos y descripciones para Google | `src/data/meta.js` |
 | Colores (claro y oscuro), fondo y sombras | principio de `src/index.css` |
-| Degradado de la cabecera y del contacto | `--dawn-a` (arriba) y `--dawn-b` (abajo), al principio de `src/index.css` |
+| Color de acento | `--signal`, `--signal-ink` (textos pequeños), `--accent` (degradado) y `--tint` (fondo de las pastillas); están dos veces (claro y oscuro) al principio de `src/index.css` |
+| Tarjetas de los planes: tamaño de Growth y su luz naranja | `.plans`, `.plan` y `.plan-popular` en `src/index.css` |
+| Degradados de los bloques grandes, las tarjetas, los botones y los bloques oscuros | `--slab`, `--card`, `--button` y `--panel-wash`, en el mismo sitio |
+| Bloques de la cabecera y del contacto | `Slab` en `src/components/UI.jsx` y `.slab` en `src/index.css` |
 | Líneas y cruces del fondo | `Rule` en `src/components/UI.jsx` y `.guides` / `.rule` en `src/index.css` |
 | Antes y después | `src/sections/BeforeAfter.jsx` |
 | Redes sociales del pie y botones de contacto directo | `social`, en `src/data/data.js` |
 | Tira curva de miniaturas de la portada | `src/components/ArcStrip.jsx`; su tamaño, `--arc-w`, en `src/index.css` |
-| Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js`; la luz naranja de detrás, `.wordmark-glow`, en `src/index.css` |
+| Logo grande del pie, hecho de cruces: colores y efecto al pasar el ratón | `src/lib/wordmark.js` |
 | Vídeos que se encienden en la feed oscura de la portada | `spotlight`, en `src/data/data.js`; el movimiento, en `src/sections/Feed.jsx` y `.feed` en `src/index.css` |
-| Tarjeta de cada creador en la portada: titular y color de fondo | `headline` y `tint`, en `creators` (`src/data/data.js`); la tarjeta, en `src/sections/Creators.jsx` |
+| Tarjeta de cada creador en la portada: titular | `headline`, en `creators` (`src/data/data.js`); la tarjeta, en `src/sections/Creators.jsx` |
 | Carpeta de cristal de un creador (se abre al pasar el ratón) | `src/components/Folder.jsx`; sus colores, `colors` y `glass`, en `creators` (`src/data/data.js`) |
 | Animación al entrar en una carpeta y al volver | `::view-transition` en `src/index.css` y el script de `index.html` |
-| Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso`; su fondo, `--field-a` y `--field-b` en `src/index.css` |
-| Luz naranja del plan más elegido | `.plan-popular`, en `src/index.css` |
+| Escenas de «Así nace una miniatura» | `src/sections/Workflow.jsx`; las imágenes, en `public/proceso` |
+| Precios: los tres planes y la tarjeta «A medida» | `src/sections/Pricing.jsx`; la tarjeta oscura del más elegido, `.plan-popular` en `src/index.css` |
+| Frase subrayada en cada opinión | `key`, en `testimonials` (`src/data/translations.js`): tiene que ser un trozo exacto del texto |
+| Preguntas frecuentes: tarjetas y animación | `src/sections/FAQ.jsx` y `.qa` en `src/index.css` |
+| Cuántas miniaturas salen antes de «Cargar más» | `STEP`, en `src/data/data.js` |
 | Miniaturas | `public/miniaturas` |
 | Imagen que sale al compartir un enlace (1200×630) | `public/og` |
 | Dominio | `SITE_URL` en `src/data/seo.js` |
@@ -42,7 +55,17 @@ Cada miniatura son cuatro archivos en `public/miniaturas`, sacados de la origina
 - `valorant-53-960.webp`, calidad 76
 - `valorant-53-1600.avif`, calidad 58 (la que se ve al ampliar)
 
-Después se sube el número de ese juego en `galleries`, dentro de `src/data/data.js`. Los números más bajos salen primero, así que las mejores van delante. La web no enseña cuántas hay de cada juego.
+Después se sube el número de ese juego en `src/data/data.js` (principio de «MINIATURY»). Los números más bajos salen primero, así que las mejores van delante. La web no enseña cuántas hay de cada juego.
+
+### Nichos
+
+Los nichos son Finanzas, Tech & AI, Salud, Lifestyle, Educación, Noticias y Gaming. Sus miniaturas se llaman `finanzas-01`, `tech-01`, `salud-01`, `vlogs-01` (lifestyle), `educacion-01` y `noticias-01`, y su número se cambia en `galleries`.
+
+- Un nicho sale en la web cuando tiene al menos tres miniaturas: aparece su pestaña, su página, su enlace en el pie y su sitio en el mapa para Google. Con menos no sale en ningún lado.
+- La portada enseña los nichos a partes iguales y deja a los juegos uno de cada tres sitios.
+- Para verlos todos en una copia de prueba, con los huecos marcados: `HUECOS=1 npm run build`. Nunca en la web de verdad.
+- Un nicho nuevo necesita sus textos en `src/data/niches.js`, su línea en `galleries` y su imagen para compartir en `public/og`.
+- Las miniaturas de juegos que van delante en la portada y en la página de gaming son las de `bestOfGames`, y las de lifestyle, las de `bestOfVlogs`.
 
 ## Añadir un antes y después
 

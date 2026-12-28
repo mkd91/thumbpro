@@ -1,31 +1,27 @@
-// Wielki napis w stopce: litery "THUMBPRO" z setek małych plusów, takich jak ten w logo. Oświetla je duży pomarańczowy plus.
-// Pod myszą plusy zapalają się i obracają, a kliknięcie puszcza przez napis falę.
+// Wielkie logo w stopce: litery z setek małych plusów, takich jak ten na jego końcu.
+// Pod myszą plusy zapalają się w kolorze akcentu i obracają, a kliknięcie puszcza przez napis falę.
 // Wszystko jest na jednym canvasie. W spoczynku nic się nie rysuje, a w ruchu tylko te plusy, które się zmieniają.
 import { clamp, prefersReducedMotion } from './motion';
 
-// Litery kroju "poster" zamienione na krzywe: lewy brzeg, prawy brzeg i kształt
+// Litery z logo (Archivo, szerokość 112%, grubość 800) zamienione na krzywe: lewy brzeg, prawy brzeg i kształt
 const LETTERS = {
-  T: [0, 96.3, 'M28.6 151.5V36.8H0V2.6H96.3V36.8H68.2V151.5Z'],
-  H: [105.7, 199.4, 'M105.7 151.5V2.6H145.3V59.1H159.8V2.6H199.4V151.5H159.8V93.1H145.3V151.5Z'],
-  U: [213, 306.8, 'M260 154.1Q245.5 154.1 234.9 149.3Q224.3 144.4 218.7 132.9Q213 121.5 213 101.8V2.6H252.7V103.9Q252.7 111.5 253.7 115.9Q254.8 120.4 259.6 120.4Q264.6 120.4 265.9 115.9Q267.2 111.5 267.2 103.9V2.6H306.8V101.8Q306.8 121.5 301.1 132.9Q295.5 144.4 285.1 149.3Q274.7 154.1 260 154.1Z'],
-  M: [320.4, 455.7, 'M320.4 151.5V2.6H375L383 55.2Q383.6 59.5 384.5 65.8Q385.4 72.1 386.3 78.5Q387.3 84.9 388 89.8H390.1Q390.8 85.7 391.6 79.7Q392.5 73.6 393.4 67.2Q394.2 60.8 394.9 55.4L402.5 2.6H455.7V151.5H418.3V108.7Q418.3 97 418.7 87.2Q419.1 77.5 419.6 70.5Q420 63.4 420 60.4H418.1Q417.6 63 417 66.6Q416.3 70.1 415.8 73.4Q415.2 76.6 414.8 78.8L403.1 151.5H373L361.3 78.8Q361.1 76.6 360.5 73.4Q359.8 70.1 359.3 66.6Q358.7 63 358.3 60.4H356.4Q356.8 65.8 357.1 73.9Q357.4 82.1 357.7 91.1Q357.9 100.2 357.9 108.7V151.5Z'],
-  B: [470.4, 567.4, 'M470.4 151.5V2.6H526.1Q537.8 2.6 546.5 6.7Q555.3 10.8 560.2 18.7Q565.1 26.6 565.1 38.5Q565.1 47.8 562.2 54.7Q559.4 61.5 554.6 66.1Q549.7 70.8 543.4 73.8V74.7Q550.1 77.1 555.5 81Q560.9 84.9 564.2 91.6Q567.4 98.3 567.4 108.9Q567.4 121.9 561.8 131.5Q556.2 141.2 546.2 146.4Q536.3 151.5 523.5 151.5ZM509.2 116.9H519.6Q523.3 116.9 525.7 113.4Q528 110 528 103.1Q528 99.8 527 97.1Q525.9 94.4 523.9 92.9Q522 91.4 519.6 91.4H509.2ZM509.2 60.6H518.3Q520.9 60.6 522.8 59Q524.8 57.4 525.8 54.3Q526.7 51.3 526.7 46.8Q526.7 42 524.4 38.6Q522 35.3 518.3 35.3H509.2Z'],
-  P: [575.7, 670.9, 'M575.7 151.5V2.6H632.2Q646.2 2.6 654.8 8.8Q663.3 14.9 667.1 26.2Q670.9 37.5 670.9 52.6Q670.9 68.2 666.8 80Q662.7 91.8 654 98.5Q645.4 105.2 631.5 105.2H615.3V151.5ZM615.3 73H623.3Q628.1 73 629.6 67.4Q631.1 61.9 631.1 53.9Q631.1 48.5 630.5 44.3Q630 40.1 628.3 37.7Q626.5 35.3 623.3 35.3H615.3Z'],
-  R: [678.1, 779.2, 'M678.1 151.5V2.6H732Q748.6 2.6 758 8.7Q767.3 14.7 771.1 25.1Q774.8 35.5 774.8 48.3Q774.8 60 772.5 70.3Q770.1 80.5 762.7 88.1L779.2 151.5H738.3L728.1 101.5H717.7V151.5ZM717.7 70.1H726.8Q732 70.1 733.6 64.6Q735.2 59.1 735.2 52.2Q735.2 47.4 734.5 43.6Q733.7 39.8 732 37.5Q730.2 35.1 726.8 35.1H717.7Z'],
-  O: [783.5, 890.5, 'M837 154.1Q818.8 154.1 807 146.4Q795.2 138.6 789.3 121.6Q783.5 104.6 783.5 77.1Q783.5 49.6 789.3 32.6Q795.2 15.6 807 7.8Q818.8 0 837 0Q855.2 0 867.1 7.8Q879 15.6 884.7 32.6Q890.5 49.6 890.5 77.1Q890.5 104.6 884.7 121.6Q879 138.6 867.1 146.4Q855.2 154.1 837 154.1ZM837 120.2Q841.5 120.2 844.1 118.2Q846.7 116.3 848 112.7Q849.3 109.1 849.8 104Q850.2 98.9 850.2 92.7V61.5Q850.2 55.2 849.8 50.2Q849.3 45.2 848 41.6Q846.7 37.9 844.1 35.9Q841.5 34 837 34Q832.4 34 829.8 35.9Q827.2 37.9 825.9 41.6Q824.6 45.2 824.2 50.2Q823.8 55.2 823.8 61.5V92.7Q823.8 98.9 824.2 104Q824.6 109.1 825.9 112.7Q827.2 116.3 829.8 118.2Q832.4 120.2 837 120.2Z'],
+  T: [0, 117.5, 'M42.9 120.1V31.8H0V6.1H117.5V31.8H74.6V120.1Z'],
+  h: [124.8, 218.4, 'M124.8 120.1V0H153.6V42.9H154.8Q158.4 38.7 163.2 36Q168 33.4 173.5 32Q179 30.7 184.7 30.7Q195.7 30.7 203.2 34.4Q210.7 38.2 214.5 45.7Q218.4 53.3 218.4 64.8V120.1H189.5V68.8Q189.5 64.7 188.5 61.7Q187.4 58.7 185.4 56.7Q183.3 54.7 180.4 53.7Q177.4 52.7 173.5 52.7Q167.9 52.7 163.4 55.2Q158.9 57.6 156.2 61.9Q153.6 66.1 153.6 71.6V120.1Z'],
+  u: [231.3, 324.9, 'M265 122.1Q248.5 122.1 239.9 113.6Q231.3 105.1 231.3 88V32.7H260.1V84Q260.1 88 261.2 91Q262.2 94 264.3 96Q266.3 98 269.3 99Q272.3 100 276.1 100Q281.8 100 286.3 97.6Q290.8 95.1 293.4 90.8Q296 86.5 296 81.1V32.7H324.9V120.1H301.4L299.5 106.6H298.2Q294.4 111.8 289.1 115.3Q283.8 118.7 277.6 120.4Q271.5 122.1 265 122.1Z'],
+  m: [338.5, 491.4, 'M338.5 120.1V32.7H362L364.1 46.1H365.4Q369.1 40.8 374.1 37.4Q379.1 34 385 32.3Q390.9 30.7 397 30.7Q407.6 30.7 414.9 34.5Q422.1 38.3 425.7 46.1H427.1Q430.8 40.8 435.8 37.4Q440.9 34 446.8 32.3Q452.8 30.7 458.9 30.7Q469.5 30.7 476.7 34.4Q483.9 38.1 487.6 45.6Q491.4 53.1 491.4 64.5V120.1H462.5V68.7Q462.5 64.7 461.5 61.6Q460.6 58.6 458.7 56.7Q456.8 54.7 454.1 53.7Q451.3 52.7 447.9 52.7Q442.7 52.7 438.4 55.2Q434.2 57.6 431.8 61.9Q429.3 66.1 429.3 71.6V120.1H400.5V68.7Q400.5 64.7 399.6 61.6Q398.6 58.6 396.7 56.7Q394.8 54.7 392.1 53.7Q389.3 52.7 385.9 52.7Q380.6 52.7 376.4 55.2Q372.2 57.6 369.8 61.9Q367.3 66.1 367.3 71.6V120.1Z'],
+  b: [504.7, 602.9, 'M562.2 122.1Q553 122.1 545 118.6Q537 115.2 531.6 107.3H530.4L528.1 120.1H504.7V0H533.5V42.3H534.7Q537.9 38.4 542.3 35.8Q546.8 33.2 552 31.9Q557.3 30.7 562.8 30.7Q574.6 30.7 583.7 35.6Q592.7 40.5 597.8 50.6Q602.9 60.7 602.9 76.3Q602.9 91.9 597.8 102.1Q592.7 112.2 583.6 117.1Q574.4 122.1 562.2 122.1ZM553.5 100.1Q560.5 100.1 565 97.5Q569.4 95 571.6 90.1Q573.7 85.3 573.7 78.6V74.3Q573.7 67.5 571.6 62.7Q569.4 57.9 565 55.3Q560.6 52.7 553.6 52.7Q548.5 52.7 544.6 54.3Q540.8 56 538.3 58.9Q535.8 61.9 534.6 66Q533.3 70.1 533.3 75.2V77.8Q533.3 84.4 535.5 89.5Q537.7 94.5 542.2 97.3Q546.7 100.1 553.5 100.1Z'],
+  P: [615.2, 727.1, 'M615.2 120.1V6.1H690Q701.4 6.1 709.7 11Q718 15.8 722.6 24.3Q727.1 32.9 727.1 44.3Q727.1 55.7 722.5 64.4Q717.8 73.1 709.4 77.9Q701 82.7 689.6 82.7H646.9V120.1ZM646.9 58.8H681.4Q688.6 58.8 692.4 55Q696.2 51.3 696.2 44.4Q696.2 39.8 694.5 36.6Q692.8 33.5 689.6 31.8Q686.3 30.2 681.4 30.2H646.9Z'],
+  r: [733.8, 795.1, 'M733.8 120.1V32.7H757.3L759.3 46.8H760.6Q762.8 41.9 766.3 38.2Q769.8 34.5 774.4 32.6Q779.1 30.6 784.6 30.6Q787.8 30.6 790.5 31.1Q793.2 31.6 795.1 32.4V56.4H783.7Q778.1 56.4 774.2 58Q770.2 59.6 767.6 62.7Q765.1 65.7 763.8 69.8Q762.6 74 762.6 79V120.1Z'],
+  o: [795.6, 899.4, 'M847.5 122.1Q831.5 122.1 819.9 117Q808.3 112 801.9 101.9Q795.6 91.7 795.6 76.4Q795.6 60.9 801.9 50.8Q808.3 40.7 819.9 35.7Q831.5 30.7 847.5 30.7Q863.5 30.7 875.1 35.7Q886.8 40.7 893.1 50.8Q899.4 60.9 899.4 76.4Q899.4 91.7 893.1 101.9Q886.8 112 875.1 117Q863.5 122.1 847.5 122.1ZM847.5 101.8Q855.2 101.8 860.2 99.1Q865.1 96.3 867.5 91.1Q869.9 86 869.9 78.8V74Q869.9 66.8 867.5 61.6Q865.1 56.4 860.2 53.7Q855.2 50.9 847.5 50.9Q839.8 50.9 834.8 53.7Q829.9 56.4 827.5 61.6Q825.1 66.8 825.1 74V78.8Q825.1 86 827.5 91.1Q829.9 96.3 834.8 99.1Q839.8 101.8 847.5 101.8Z'],
 };
 export const LETTER_SHAPES = Object.values(LETTERS).map(([, , shape]) => shape).join('');
-const TOP = 2.6;       // górny brzeg liter
-const TALL = 148.9;    // ich wysokość
-const SPACE = 11.5;    // odstęp między literami
-const PLUS = { size: 98, bar: 29 }; // duży plus: długość i grubość ramion
-const WIDE = ['THUMBPRO+'];
-const NARROW = ['THUMB', 'PRO+']; // na telefonie w dwóch liniach
-const GAP = 0.035;                // odstęp między nimi (część szerokości)
+const TALL = 122.1;    // wysokość liter
+const SPACE = 11;      // odstęp między nimi
+const PLUS = { size: 88.5, bar: 19.2, y: 0.6 }; // duży plus: długość i grubość ramion oraz środek (część wysokości liter)
+const WIDE = ['ThumbPro+'];
+const NARROW = ['Thumb', 'Pro+']; // na telefonie w dwóch liniach
+const GAP = 0.05;                 // odstęp między nimi (część szerokości)
 
-const LIGHT = [250, 240, 232];
-const HOT = [255, 112, 42];
-const REACH = 0.17;    // jak daleko sięga pomarańczowe światło dużego plusa (część szerokości)
 const POINTER = 0.062; // promień zapalania pod myszą (część szerokości)
 
 // Wielkość oczka siatki -> długość i grubość plusa, w pikselach ekranu. Tylko pary, w których wypada on równo co do piksela.
@@ -37,12 +33,15 @@ const easeOutBack = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 export const drawWordmark = (canvas) => {
   const ctx = canvas.getContext('2d');
   const still = prefersReducedMotion();
+  const colorOf = (name) => getComputedStyle(canvas).getPropertyValue(name).trim().split(/\s+/).map(Number);
 
+  let light = [];        // kolory z motywu (index.css): litery i akcent
+  let hot = [];
   let width = 0;
   let cell = 8;
-  let dots = [];         // { x, y, arm, bar, rgb, alpha, turn, far, p }
+  let dots = [];         // { x, y, arm, bar, alpha, turn, far, p }
   let heat = new Float32Array(0);
-  let lamp = null;       // { x, y, arm, bar, fill }
+  let lamp = null;       // duży plus: { x, y, arm, bar }
   let frame = 0;
   let last = 0;
   let shownAt = still ? -Infinity : null; // kiedy napis wjechał na ekran (null: jeszcze nie)
@@ -58,7 +57,7 @@ export const drawWordmark = (canvas) => {
     const s = sample.getContext('2d', { willReadFrequently: true });
     const kx = sample.width / (to - from);
     const ky = sample.height / TALL;
-    s.setTransform(kx, 0, 0, ky, -from * kx, -TOP * ky);
+    s.setTransform(kx, 0, 0, ky, -from * kx, 0);
     s.fill(new Path2D(shape));
     const pixels = s.getImageData(0, 0, sample.width, sample.height).data;
     const [length, thick] = SIZES[cell];
@@ -79,13 +78,6 @@ export const drawWordmark = (canvas) => {
       }
     }
   };
-  const addLamp = (x, y, arm, bar) => {
-    const fill = ctx.createLinearGradient(0, y - arm, 0, y + arm);
-    fill.addColorStop(0, '#ff8a45');
-    fill.addColorStop(0.52, '#fb5f1c');
-    fill.addColorStop(1, '#ec4204');
-    lamp = { x, y, arm, bar, fill };
-  };
 
   // --- UKŁAD --- które oczka siatki leżą w literach
   const layout = () => {
@@ -93,6 +85,8 @@ export const drawWordmark = (canvas) => {
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     width = Math.round(box.width * dpr);
     if (!width) return false;
+    light = colorOf('--paper');
+    hot = colorOf('--signal');
     canvas.width = width;
     canvas.height = Math.round(box.height * dpr);
     const lines = (box.width > box.height * 3 ? WIDE : NARROW).map((text) => {
@@ -113,18 +107,16 @@ export const drawWordmark = (canvas) => {
       signs.forEach((sign, n) => {
         const x = Math.round(left);
         if (LETTERS[sign]) addLetter(LETTERS[sign], x, top, sizes[n] / cell, rows);
-        else addLamp(x + sizes[n] / 2, top + (rows * cell) / 2, sizes[n] / 2, (PLUS.bar * scale) / 2);
+        else lamp = { x: x + sizes[n] / 2, y: top + rows * cell * PLUS.y, arm: sizes[n] / 2, bar: (PLUS.bar * scale) / 2 };
         left += sizes[n] + space;
       });
       top += Math.round(rows * cell + GAP * width);
     });
 
-    // Kolor w spoczynku: jasny u góry i gasnący ku dołowi, a przy dużym plusie pomarańczowy
+    // W spoczynku litery są jasne u góry i gasną ku dołowi
     dots.forEach((dot) => {
       dot.far = Math.hypot(dot.x - lamp.x, dot.y - lamp.y) / width;
-      const glow = Math.exp(-dot.far / REACH);
-      dot.rgb = LIGHT.map((v, i) => v + (HOT[i] - v) * clamp(glow * 1.3));
-      dot.alpha = clamp(1 - dot.down * 0.8 + glow * 0.4, 0.14, 1);
+      dot.alpha = 0.92 - dot.down * 0.72;
     });
     heat = new Float32Array(dots.length);
     return true;
@@ -137,7 +129,7 @@ export const drawWordmark = (canvas) => {
     if (size <= 0) return;
     const c = clamp(h * 1.35);
     const alpha = dot.alpha + (1 - dot.alpha) * c;
-    ctx.fillStyle = `rgb(${dot.rgb.map((v, i) => Math.round(v + (HOT[i] - v) * c)).join(' ')} / ${alpha.toFixed(3)})`;
+    ctx.fillStyle = `rgb(${light.map((v, i) => Math.round(v + (hot[i] - v) * c)).join(' ')} / ${alpha.toFixed(3)})`;
     let { arm, bar } = dot;
     if (h > 0.004 || size !== 1) {
       const a = (h * Math.PI * dot.turn) / 2;
@@ -153,19 +145,18 @@ export const drawWordmark = (canvas) => {
   };
 
   const drawLamp = (size) => {
-    const { x, y, arm, bar, fill } = lamp;
+    const { x, y, arm, bar } = lamp;
     const edge = arm * 1.15; // zapas na odbicie przy wejściu
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(x - edge, y - edge, edge * 2, edge * 2);
     if (size <= 0) return;
-    // Obraca się kształt, a gradient zostaje na miejscu
     const c = Math.cos(spin.angle) * size;
     const s = Math.sin(spin.angle) * size;
     const points = [[-bar, -arm], [bar, -arm], [bar, -bar], [arm, -bar], [arm, bar], [bar, bar], [bar, arm], [-bar, arm], [-bar, bar], [-arm, bar], [-arm, -bar], [-bar, -bar]];
     ctx.beginPath();
     points.forEach(([px, py]) => ctx.lineTo(x + px * c - py * s, y + px * s + py * c));
     ctx.closePath();
-    ctx.fillStyle = fill;
+    ctx.fillStyle = `rgb(${hot.join(' ')})`;
     ctx.fill();
   };
 

@@ -8,12 +8,12 @@ const Proof = () => {
   const { language, t } = useLanguage();
 
   return (
-    <section className="container-site pb-4 pt-10 md:pt-6">
+    <section className="container-site pb-14 pt-10 md:pb-20 md:pt-6">
       <dl className="mx-auto grid max-w-[940px] grid-cols-2 gap-y-8 text-center md:grid-cols-4">
         {stats.map((stat, i) => (
           <div key={stat.key} data-reveal style={{ '--d': `${i * 80}ms` }} className="flex flex-col-reverse">
             <dt className="mt-2 text-[14px] text-paper-dim md:text-[15px]">{t.stats[stat.key]}</dt>
-            <dd className="title text-[clamp(2.25rem,4.4vw,3.25rem)] tabular-nums">
+            <dd className="title text-[clamp(1.875rem,3.4vw,2.625rem)] tabular-nums">
               <CountUp value={stat.value[language] ?? stat.value} />
             </dd>
           </div>

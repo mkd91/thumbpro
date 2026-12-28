@@ -1,50 +1,48 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
-import { Section, SectionTitle, cn } from '../components/UI';
-import { games } from '../data/games';
+import { ChevronDown } from 'lucide-react';
+import { Section, SectionTitle } from '../components/UI';
 import { useLanguage } from '../context/LanguageContext';
 
-// Na stronach gier pierwsze pytania dotyczą tej gry, reszta jest wspólna. Symulator ma własne pytania (`questions`).
-const FAQ = ({ game, questions: own }) => {
-  const { language, t } = useLanguage();
-  const [open, setOpen] = useState(0);
+// Każde pytanie to osobna karta; otwarta ciemnieje (style: .qa w index.css).
+// Na stronach nisz i gier (`page`) pierwsze pytania dotyczą tego tematu, reszta jest wspólna. Symulator ma własne pytania (`questions`).
+const FAQ = ({ page, questions: own }) => {
+  const { t } = useLanguage();
+  const [open, setOpen] = useState([0]);
 
-  const page = game && games[game][language];
   const questions = own ?? [
     page ? { q: page.price, a: t.faq.price.a } : t.faq.price,
     ...(page?.insight ? [page.insight] : []),
     ...t.faq.questions,
   ];
+  const toggle = (i) => setOpen((list) => (list.includes(i) ? list.filter((n) => n !== i) : [...list, i]));
 
   return (
     <Section id="faq">
       <div className="container-site">
         <SectionTitle>{t.faq.title}</SectionTitle>
 
-        <ul data-reveal className="card mx-auto max-w-[780px] divide-y divide-ink-700/80 px-5 py-1.5 md:px-8 md:py-2">
+        <ul className="mx-auto grid max-w-[760px] gap-3">
           {questions.map((item, i) => {
-            const isOpen = open === i;
+            const isOpen = open.includes(i);
             return (
-              <li key={item.q}>
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="group flex w-full items-center justify-between gap-6 rounded-xl py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
-                >
-                  <span className="text-[16px] font-semibold tracking-[-0.015em] md:text-[17px]">{item.q}</span>
-                  <span
-                    className={cn(
-                      "grid h-8 w-8 shrink-0 place-items-center rounded-full transition duration-300 ease-out",
-                      isOpen ? "gloss" : "bg-signal-soft/[0.16] text-signal-ink group-hover:bg-signal-soft/30"
-                    )}
-                  >
-                    <Plus size={16} strokeWidth={2.5} className={cn("transition-transform duration-300 ease-out", isOpen && "rotate-45")} />
-                  </span>
-                </button>
-                <div className={cn("grid transition-[grid-template-rows] duration-300 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-                  <p className="overflow-hidden pr-12 leading-relaxed text-paper-dim">
-                    <span className="block pb-6">{item.a}</span>
-                  </p>
+              <li key={item.q} data-reveal style={{ '--d': `${Math.min(i, 5) * 60}ms` }}>
+                <div data-open={isOpen || undefined} className="qa card">
+                  {/* Motyw na środku, a nie na karcie: jej tło ma przygasać płynnie */}
+                  <div data-theme={isOpen ? 'dark' : undefined} className="text-paper transition-colors duration-300">
+                    <button
+                      onClick={() => toggle(i)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-6 rounded-[16px] px-5 py-[19px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-signal md:px-6"
+                    >
+                      <span className="text-[16px] font-semibold tracking-[-0.015em] md:text-[17px]">{item.q}</span>
+                      <ChevronDown size={20} strokeWidth={2.4} className="qa-arrow shrink-0" />
+                    </button>
+                    <div className="qa-body">
+                      <p className="overflow-hidden pl-5 pr-12 text-[16px] leading-relaxed text-paper-dim md:pl-6 md:pr-16">
+                        <span className="block pb-6">{item.a}</span>
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </li>
             );

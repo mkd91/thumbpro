@@ -24,7 +24,7 @@ const Slot = ({ items, index }) => {
         alt=""
         draggable={false}
         decoding="async"
-        className="aspect-video w-full rounded-[calc(var(--w)*0.045)] object-cover shadow-[0_2px_5px_rgb(60_26_6/0.08),0_20px_30px_-16px_rgb(60_26_6/0.4)]"
+        className="aspect-video w-full rounded-[calc(var(--w)*0.045)] object-cover shadow-[0_16px_28px_-18px_rgb(13_20_37/0.5)]"
       />
     </div>
   );

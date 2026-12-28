@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { creators, social } from '../data/data';
-import { GAMES, games } from '../data/games';
+import { creators, social, visibleNiches } from '../data/data';
 import { LEGAL, legal } from '../data/legal';
+import { niches } from '../data/niches';
 import { simulator } from '../data/simulator';
 import { legalReady } from '../data/titular';
 import { useLanguage } from '../context/LanguageContext';
@@ -34,11 +34,10 @@ const Wordmark = () => {
   useEffect(() => drawWordmark(ref.current), []);
 
   return (
-    <div aria-hidden="true" className="relative mt-12 aspect-[1/0.655] select-none sm:mt-14 sm:aspect-[1000/153] md:mt-20">
-      <span className="wordmark-glow" />
+    <div aria-hidden="true" className="relative mt-12 aspect-[1/0.565] select-none sm:mt-14 sm:aspect-[1000/123] md:mt-24">
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
       <noscript>
-        <svg viewBox="0 0 1000 154" className="absolute inset-x-0 top-0 w-full fill-paper"><path d={LETTER_SHAPES} /></svg>
+        <svg viewBox="0 0 1000 123" className="absolute inset-x-0 top-0 w-full fill-paper"><path d={LETTER_SHAPES} /></svg>
       </noscript>
     </div>
   );
@@ -72,8 +71,8 @@ const Footer = () => {
               ))}
             </ul>
             <ul className="max-sm:col-span-2 max-sm:columns-2 max-sm:gap-x-8">
-              {GAMES.map((game) => (
-                <FooterLink key={game} href={pathFor(language, { game })}>{games[game][language].link}</FooterLink>
+              {visibleNiches.map((niche) => (
+                <FooterLink key={niche} href={pathFor(language, { niche })}>{niches[niche][language].link}</FooterLink>
               ))}
             </ul>
           </nav>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dawn, Rule } from '../components/UI';
+import { Slab, Rule } from '../components/UI';
 import { legal } from '../data/legal';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -9,10 +9,10 @@ const LegalPage = () => {
 
   return (
     <section id="top" className="relative pb-20 pt-[100px] md:pb-28 md:pt-[122px]">
-      <Dawn className="bottom-auto h-[230px] md:h-[280px]" />
-      <Rule className="rule-dawn top-[84px] md:top-[104px]" />
+      <Slab className="bottom-auto h-[230px] md:h-[280px]" />
+      <Rule className="rule-slab top-[84px] md:top-[104px]" />
       <header className="container-site text-center">
-        <h1 className="title text-[clamp(2rem,3.4vw,2.75rem)]">{title}</h1>
+        <h1 className="title text-[clamp(1.75rem,3.4vw,2.5rem)]">{title}</h1>
         <p className="mt-3 text-[15px] text-paper-dim">{legal[language].updated}</p>
       </header>
       <div className="mx-auto mt-24 max-w-[700px] space-y-10 px-5 text-[16px] leading-relaxed text-paper-dim md:mt-40">
